@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import ruler from '../../../data/ruler.json';
+import { RULER_LABELS } from '../../../data/content';
+import { UPSTREAM_URL } from '../../../data/site';
+import { absUrl, breadcrumbSchema } from '../../../lib/seo';
+
+const entries = Object.entries(ruler.categories);
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'The 52-Photo Real Light Ruler: Quantitative Shadows, Color & Sharpness',
+  description: 'Empirical min/median/max statistics across 52 real smartphone photographs explaining why 3D renders and AI visuals look synthetic.',
+  author: { '@type': 'Person', name: 'Gary 曹淦 (source dataset)' },
+  publisher: { '@type': 'Organization', name: 'RealPhone Lab' },
+  mainEntityOfPage: absUrl('/en/guides/real-photo-light-ruler/'),
+  inLanguage: 'en',
+};
+---
+<BaseLayout
+  title="52-Photo Real Light Ruler: Empirical Phone Camera Metrics | RealPhone Lab"
+  description="Verified min/median/max luminance, shadow %, Lab color cast, HSV saturation, sharpness, and edge density from 52 real smartphone photos (CC BY 4.0)."
+  lang="en"
+  pathEn="/en/guides/real-photo-light-ruler/"
+  pathRu="/ru/guides/linejka-realnyh-foto/"
+  type="article"
+  schemas={[
+    articleSchema,
+    breadcrumbSchema([
+      { name: 'Home', url: '/en/' },
+      { name: 'Real Photo Light Ruler', url: '/en/guides/real-photo-light-ruler/' },
+    ]),
+  ]}
+>
+  <article class="wrap hero">
+    <Breadcrumbs items={[{ name: 'Home', href: '/en/' }, { name: 'Real Photo Light Ruler' }]} />
+    <span class="eyebrow">Original Research Data · CC BY 4.0 Attribution</span>
+    <h1>The 52-Photo Real Light Ruler</h1>
+    <p class="lead">
+      <strong>Direct answer:</strong> Real smartphone photographs have lighter, cooler sky-lit shadows (only 0.7–1.8 stops darker than sunlit patches on white walls), keep median HSV saturation around 15%–23%, and leave 12%–46% of indoor frames near-black.
+    </p>
+
+    <div class="callout">
+      <strong>Source &amp; attribution:</strong> Quantitative ranges computed verbatim from <code>review/photo_stats.csv</code> ({ruler.total_photos} photos across {entries.length} scene categories) published under CC BY 4.0 by Gary 曹淦 in <a href={UPSTREAM_URL} target="_blank" rel="noopener">garycaogan/gary-hometown-3d</a>.
+    </div>
+
+    <h2 style="margin-top:28px;">Empirical envelopes by scene category (min / median / max)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Category (n)</th>
+            <th>Clipped ≥250 %</th>
+            <th>Dark &lt;40 %</th>
+            <th>Median Luma (p50)</th>
+            <th>Sat S50 %</th>
+            <th>Lab b*</th>
+            <th>Sharp hf50</th>
+            <th>Edges %</th>
+          </tr>
+        </thead>
+        <tbody>
+          {entries.map(([key, cat]: [string, any]) => {
+            const m = cat.metrics;
+            return (
+              <tr>
+                <td><strong>{RULER_LABELS[key]?.en || key}</strong> <span class="mono">({cat.count})</span></td>
+                <td class="mono">{m.over.min} / {m.over.median} / {m.over.max}</td>
+                <td class="mono">{m.d40.min} / {m.d40.median} / {m.d40.max}</td>
+                <td class="mono">{m.p50.min} / {m.p50.median} / {m.p50.max}</td>
+                <td class="mono">{m.S50.min} / {m.S50.median} / {m.S50.max}</td>
+                <td class="mono">{m.b.min} / {m.b.median} / {m.b.max}</td>
+                <td class="mono">{m.hf50.min} / {m.hf50.median} / {m.hf50.max}</td>
+                <td class="mono">{m.edge.min} / {m.edge.median} / {m.edge.max}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 style="margin-top:32px;">Five most common tells that expose CGI &amp; AI renders</h2>
+    <ol>
+      <li><strong>Shadows too black and too yellow:</strong> Uncalibrated 3D sun rigs drop shadows 4 stops with warm bounce; sky-lit real walls stay 0.7–1.8 stops darker and slightly blue.</li>
+      <li><strong>Uniform synthetic dirt &amp; noise:</strong> Real staining follows gravity (eaves, sills, rising damp) while clean patches remain in between.</li>
+      <li><strong>Every object fully framed:</strong> Showroom spacing screams fake; real rooms overlap and crop props naturally.</li>
+      <li><strong>Smooth color without micro-texture:</strong> Zero-noise walls and flat gradients fall apart within half a meter.</li>
+      <li><strong>Global oversaturation:</strong> Vivid chroma belongs on small plastics or red paper, not entire frames.</li>
+    </ol>
+
+    <div class="btn-row" style="margin-top:24px;">
+      <a class="btn btn-primary" href="/en/tools/ai-photo-realism-audit/">Test your photo on this ruler →</a>
+      <a class="btn" href="/ru/guides/linejka-realnyh-foto/">Читать на русском</a>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { GITHUB_FORK_URL, PRICING_TIERS, TG_BOT_URL } from '../../data/site';
+import { breadcrumbSchema } from '../../lib/seo';
+---
+<BaseLayout
+  title="Тарифы — бесплатная веб-студия и пакеты Telegram Stars | RealPhone Lab"
+  description="Бесплатный аудит и превью прямо в браузере. Пакеты чистых HD-фото и видео до 15 сек через Telegram Stars от 150 ⭐ (~$3–$5)."
+  lang="ru"
+  pathEn="/en/pricing/"
+  pathRu="/ru/pricing/"
+  schemas={[breadcrumbSchema([{ name: 'Главная', url: '/ru/' }, { name: 'Тарифы', url: '/ru/pricing/' }])]}
+>
+  <section class="wrap hero">
+    <Breadcrumbs items={[{ name: 'Главная', href: '/ru/' }, { name: 'Тарифы' }]} />
+    <span class="eyebrow">CPU-экономика · Без скрытых подписок</span>
+    <h1>Простые тарифы — браузер бесплатно, оплата только за HD и видео</h1>
+    <p class="lead">До оплаты всегда доступно превью с водяным знаком — вы не сжигаете кредиты впустую. При любой ошибке кредит возвращается автоматически.</p>
+
+    <div class="grid-4">
+      {PRICING_TIERS.map((tier) => (
+        <div class={`card ${tier.featured ? 'featured' : ''}`}>
+          <span class="meta-line">{tier.credits}</span>
+          <h2 style="font-size:1.28rem;margin:6px 0 4px;">{tier.ru.name}</h2>
+          <p class="muted" style="margin:0;font-size:0.86rem;">{tier.ru.tagline}</p>
+          <div class="price-tag">{tier.priceStars}</div>
+          <div class="meta-line">{tier.priceApprox}</div>
+          <ul class="check-list">
+            {tier.ru.features.map((f) => <li>{f}</li>)}
+          </ul>
+          <a
+            class={`btn ${tier.featured ? 'btn-primary' : ''}`}
+            style="width:100%;"
+            href={tier.id === 'free' ? '/ru/' : tier.id === 'studio' ? GITHUB_FORK_URL : TG_BOT_URL}
+            target={tier.id === 'free' ? undefined : '_blank'}
+            rel={tier.id === 'free' ? undefined : 'noopener'}
+          >
+            {tier.ru.cta}
+          </a>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

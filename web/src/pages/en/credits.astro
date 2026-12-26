@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { GITHUB_FORK_URL, UPSTREAM_URL } from '../../data/site';
+import { breadcrumbSchema } from '../../lib/seo';
+---
+<BaseLayout
+  title="Credits, MIT & CC BY 4.0 Attribution | RealPhone Lab"
+  description="Open-source attribution and licensing details for RealPhone Lab and upstream garycaogan/gary-hometown-3d."
+  lang="en"
+  pathEn="/en/credits/"
+  pathRu="/ru/credits/"
+  schemas={[breadcrumbSchema([{ name: 'Home', url: '/en/' }, { name: 'Credits', url: '/en/credits/' }])]}
+>
+  <section class="wrap hero" style="max-width:820px;">
+    <Breadcrumbs items={[{ name: 'Home', href: '/en/' }, { name: 'Credits' }]} />
+    <h1>Credits &amp; Licenses</h1>
+    <p class="lead">RealPhone Lab builds openly and respectfully on the work of Gary 曹淦 and open-access contributors.</p>
+    <ul>
+      <li><strong>Upstream Repository:</strong> <a href={UPSTREAM_URL} target="_blank" rel="noopener">garycaogan/gary-hometown-3d</a> — <em>«江南老家，Gary 曹淦»</em> / <em>«照着 AI 视频建三维，Gary 曹淦»</em>.</li>
+      <li><strong>Code License (MIT):</strong> <code>realphone/</code>, <code>post/phone.py</code>, <code>review/tools/*.py</code>, <code>bl.py</code>, <code>v2s.py</code>, and <code>bot/</code> preserve <code>Copyright (c) 2026 Gary (曹淦)</code>.</li>
+      <li><strong>Reference Data, Docs &amp; Demo Images (CC BY 4.0):</strong> <code>review/photo_stats.csv</code>, <code>ruler.json</code>, and the cropped 3D internet café demo frame (<code>cafe-original.jpg</code>) are licensed CC BY 4.0 with attribution to Gary 曹淦.</li>
+      <li><strong>RealPhone Lab Fork &amp; Web Service:</strong> <a href={GITHUB_FORK_URL} target="_blank" rel="noopener">homgorn/gary-hometown-3d-example</a>.</li>
+    </ul>
+  </section>
+</BaseLayout>

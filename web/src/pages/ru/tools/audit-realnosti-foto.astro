@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import LiveStudio from '../../../components/LiveStudio.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { absUrl, breadcrumbSchema, webAppSchema } from '../../../lib/seo';
+---
+<BaseLayout
+  title="Аудит реализма фото онлайн — линейка из 52 реальных снимков | RealPhone Lab"
+  description="Проверьте тени, точку чёрного, Lab-сдвиг цвета, насыщенность, резкость и плотность контуров против 52 реальных фото со смартфонов. Бесплатно в браузере."
+  lang="ru"
+  pathEn="/en/tools/ai-photo-realism-audit/"
+  pathRu="/ru/tools/audit-realnosti-foto/"
+  schemas={[
+    webAppSchema('ru', absUrl('/ru/tools/audit-realnosti-foto/')),
+    breadcrumbSchema([{ name: 'Главная', url: '/ru/' }, { name: 'Аудит реализма', url: '/ru/tools/audit-realnosti-foto/' }]),
+  ]}
+>
+  <section class="wrap hero">
+    <Breadcrumbs items={[{ name: 'Главная', href: '/ru/' }, { name: 'Аудит реализма' }]} />
+    <span class="eyebrow">Бесплатный инструмент · Техническая линейка</span>
+    <h1>Аудит реализма AI-фото и 3D-рендеров</h1>
+    <p class="lead">
+      Мгновенное сравнение с 52 реальными снимками со смартфонов (глубина теней, матовый чёрный, Lab b*, насыщенность и «пластиковые» гладкие области) — не чёрный ящик, а прозрачные цифры.
+    </p>
+    <LiveStudio lang="ru" defaultPreset="pixel8_walk" />
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <h2>Какие метрики считает линейка</h2>
+      <p>Алгоритм опирается на открытую таблицу <code>review/photo_stats.csv</code> (CC BY 4.0, Gary 曹淦) и проверяет главные признаки синтетики:</p>
+      <ul>
+        <li><strong>Доля глубоких теней (&lt;40/255)</strong> — в реальных интерьерах 12%–46% кадра остаётся почти чёрным; чрезмерно «студийные» сцены выглядят ненатурально.</li>
+        <li><strong>Насыщенность HSV (S50/S90)</strong> — медиана реальных кадров обычно 15%–23%.</li>
+        <li><strong>Оттенок Lab b*</strong> — тени от неба слегка прохладные, а не грязно-жёлтые.</li>
+        <li><strong>Плоские блоки и резкость</strong> — идеально гладкие стены без шума сразу выдают CGI.</li>
+      </ul>
+      <p><a class="btn" href="/ru/guides/linejka-realnyh-foto/">Открыть полные таблицы 52 фото →</a></p>
+    </div>
+  </section>
+</BaseLayout>

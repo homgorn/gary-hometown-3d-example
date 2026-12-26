@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import LiveStudio from '../../../components/LiveStudio.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { breadcrumbSchema, webAppSchema, absUrl } from '../../../lib/seo';
+---
+<BaseLayout
+  title="AI Photo Realism Audit — 52-Photo Quantitative Ruler | RealPhone Lab"
+  description="Measure brightness, near-black shadow %, Lab color cast, HSV saturation, sharpness, and edge density against 52 real smartphone photos. Free, zero-upload."
+  lang="en"
+  pathEn="/en/tools/ai-photo-realism-audit/"
+  pathRu="/ru/tools/audit-realnosti-foto/"
+  schemas={[
+    webAppSchema('en', absUrl('/en/tools/ai-photo-realism-audit/')),
+    breadcrumbSchema([{ name: 'Home', url: '/en/' }, { name: 'Realism Audit', url: '/en/tools/ai-photo-realism-audit/' }]),
+  ]}
+>
+  <section class="wrap hero">
+    <Breadcrumbs items={[{ name: 'Home', href: '/en/' }, { name: 'Realism Audit' }]} />
+    <span class="eyebrow">Free browser tool · Technical ruler</span>
+    <h1>AI Photo & 3D Render Realism Audit</h1>
+    <p class="lead">
+      Instant numerical comparison against 52 real smartphone photographs (shadows, black floor, Lab b* cast, saturation, and flat-block noise) — not a vague black-box detector.
+    </p>
+    <LiveStudio lang="en" defaultPreset="pixel8_walk" />
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <h2>What this audit measures</h2>
+      <p>Directly adapted from the open-source Jiangnan 52-photo ruler (<code>review/photo_stats.csv</code>, CC BY 4.0 by Gary 曹淦), the audit evaluates six measurable tells that separate synthetic CGI from real phone captures:</p>
+      <ul>
+        <li><strong>Near-black ratio (&lt;40/255)</strong> — real indoor halls keep 12%–46% near-black; overly flat "studio-lit" renders look fake immediately.</li>
+        <li><strong>HSV saturation (S50/S90)</strong> — real scenes stay muted (median 15%–23%) except isolated plastics/signage.</li>
+        <li><strong>Lab b* cast</strong> — real shadows are sky-lit and cool/neutral, not muddy yellow.</li>
+        <li><strong>Flat-block % &amp; Laplacian sharpness</strong> — zero-noise smooth gradients expose CGI immediately.</li>
+      </ul>
+      <p><a class="btn" href="/en/guides/real-photo-light-ruler/">Read full 52-photo empirical tables →</a></p>
+    </div>
+  </section>
+</BaseLayout>

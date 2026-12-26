@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import ruler from '../../../data/ruler.json';
+import { RULER_LABELS } from '../../../data/content';
+import { UPSTREAM_URL } from '../../../data/site';
+import { absUrl, breadcrumbSchema } from '../../../lib/seo';
+
+const entries = Object.entries(ruler.categories);
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Линейка из 52 реальных фото: реальные тени, цвет Lab и резкость смартфона',
+  description: 'Эмпирические минимумы, медианы и максимумы по 52 реальным снимкам со смартфонов, объясняющие почему CGI и AI выглядят искусственно.',
+  author: { '@type': 'Person', name: 'Gary 曹淦 (исходный датасет)' },
+  publisher: { '@type': 'Organization', name: 'RealPhone Lab' },
+  mainEntityOfPage: absUrl('/ru/guides/linejka-realnyh-foto/'),
+  inLanguage: 'ru',
+};
+---
+<BaseLayout
+  title="Линейка из 52 реальных фото: свет, тени и цвет смартфона | RealPhone Lab"
+  description="Замеры яркости, доли теней, сдвига Lab b*, насыщенности и резкости по 52 реальным снимкам (CC BY 4.0)."
+  lang="ru"
+  pathEn="/en/guides/real-photo-light-ruler/"
+  pathRu="/ru/guides/linejka-realnyh-foto/"
+  type="article"
+  schemas={[
+    articleSchema,
+    breadcrumbSchema([
+      { name: 'Главная', url: '/ru/' },
+      { name: 'Линейка реальных фото', url: '/ru/guides/linejka-realnyh-foto/' },
+    ]),
+  ]}
+>
+  <article class="wrap hero">
+    <Breadcrumbs items={[{ name: 'Главная', href: '/ru/' }, { name: 'Линейка реальных фото' }]} />
+    <span class="eyebrow">Реальные замеры · Атрибуция CC BY 4.0</span>
+    <h1>Линейка из 52 реальных фото</h1>
+    <p class="lead">
+      <strong>Короткий ответ:</strong> на реальных снимках со смартфона тени на светлой стене всего на 0.7–1.8 стопа темнее солнца и слегка отдают холодным небом, медианная насыщенность держится около 15%–23%, а 12%–46% кадра в комнате остаётся почти чёрным.
+    </p>
+
+    <div class="callout">
+      <strong>Источник и лицензия:</strong> диапазоны рассчитаны напрямую из <code>review/photo_stats.csv</code> ({ruler.total_photos} фото, {entries.length} категорий), опубликованного под лицензией CC BY 4.0 автором Gary 曹淦 в <a href={UPSTREAM_URL} target="_blank" rel="noopener">garycaogan/gary-hometown-3d</a>.
+    </div>
+
+    <h2 style="margin-top:28px;">Диапазоны по категориям (мин / медиана / макс)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Категория (n)</th>
+            <th>Пересвет ≥250 %</th>
+            <th>Тени &lt;40 %</th>
+            <th>Медиана (p50)</th>
+            <th>Sat S50 %</th>
+            <th>Lab b*</th>
+            <th>Резкость hf50</th>
+            <th>Края %</th>
+          </tr>
+        </thead>
+        <tbody>
+          {entries.map(([key, cat]: [string, any]) => {
+            const m = cat.metrics;
+            return (
+              <tr>
+                <td><strong>{RULER_LABELS[key]?.ru || key}</strong> <span class="mono">({cat.count})</span></td>
+                <td class="mono">{m.over.min} / {m.over.median} / {m.over.max}</td>
+                <td class="mono">{m.d40.min} / {m.d40.median} / {m.d40.max}</td>
+                <td class="mono">{m.p50.min} / {m.p50.median} / {m.p50.max}</td>
+                <td class="mono">{m.S50.min} / {m.S50.median} / {m.S50.max}</td>
+                <td class="mono">{m.b.min} / {m.b.median} / {m.b.max}</td>
+                <td class="mono">{m.hf50.min} / {m.hf50.median} / {m.hf50.max}</td>
+                <td class="mono">{m.edge.min} / {m.edge.median} / {m.edge.max}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 style="margin-top:32px;">Пять главных признаков, выдающих CGI и AI</h2>
+    <ol>
+      <li><strong>Слишком чёрные и жёлтые тени:</strong> без калибровки 3D-тени проваливаются на 4 стопа вместо 0.7–1.8 и желтят.</li>
+      <li><strong>Равномерная «процедурная» грязь и шум:</strong> в жизни подтёки идут от карнизов и окон, а середина стены остаётся чистой.</li>
+      <li><strong>Каждая вещь в кадре целиком:</strong> «музейная» расстановка сразу выдаёт постановку — в жизни предметы перекрывают друг друга.</li>
+      <li><strong>Цвет без микрофактуры:</strong> гладкие градиенты без зерна разваливаются при первом же приближении.</li>
+      <li><strong>Перенасыщенный весь кадр:</strong> яркими в реальности бывают отдельные пластики и вывески, а не весь снимок.</li>
+    </ol>
+
+    <div class="btn-row" style="margin-top:24px;">
+      <a class="btn btn-primary" href="/ru/tools/audit-realnosti-foto/">Проверить своё фото по линейке →</a>
+      <a class="btn" href="/en/guides/real-photo-light-ruler/">Read in English</a>
+    </div>
+  </article>
+</BaseLayout>

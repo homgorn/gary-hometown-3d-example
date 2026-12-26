@@ -1,0 +1,30 @@
+# RealPhone Lab
+
+> Physics-inspired smartphone camera ISP simulation and quantitative 52-photo realism audit for 3D renders, VFX, UGC ad creatives, and AI imagery. Instant zero-upload browser studio + CPU-first Python library + Telegram bot.
+
+## Core Facts
+- **Website**: https://realphone.r00m.ru/
+- **Languages**: English (`/en/`), Russian (`/ru/`)
+- **Open-Source Repository**: https://github.com/homgorn/gary-hometown-3d-example
+- **Upstream Attribution**: Derived from MIT-licensed code (`post/phone.py`, `review/tools/stats.py`) and CC BY 4.0 research (`review/photo_stats.csv`) by Gary 曹淦 (`https://github.com/garycaogan/gary-hometown-3d`).
+- **Privacy**: Free browser-side studio runs 100% locally in the user's browser with zero server uploads. Future paid API/bot jobs delete uploaded files within 10 minutes.
+- **Positioning**: Creative camera realism, 3D render finishing (Blender/Unreal), VFX, and photography aesthetics. Not for fraud, KYC/ID bypass, or deceptive impersonation.
+
+## Tools & Pages (English)
+- [Home & Free Browser Studio](https://realphone.r00m.ru/en/): Upload any photo locally for instant Realism Audit + 6 live smartphone camera presets with before/after slider.
+- [AI Photo Realism Audit](https://realphone.r00m.ru/en/tools/ai-photo-realism-audit/): Objective Lab/HSV/edge/sharpness ruler benchmarked against 52 real smartphone photos.
+- [iPhone Look Filter](https://realphone.r00m.ru/en/tools/iphone-look-filter/): Calibrated lens softness, bloom, ISO shot noise, local tone mapping, and edge halo simulation.
+- [Camera Presets](https://realphone.r00m.ru/en/presets/): Six calibrated presets (`iphone14-day`, `pixel8-walk`, `night-corridor`, `messenger-2x`, `old-android`, `subtle-raw`).
+- [Real Photo Light Ruler Guide](https://realphone.r00m.ru/en/guides/real-photo-light-ruler/): Empirical luminance, shadow, saturation, and sharpness tables from 52 real photographs.
+- [Pricing](https://realphone.r00m.ru/en/pricing/): Free browser studio & audit; Starter (150 Telegram Stars / ~$3–$5), Creator (490 Stars / ~$12–$19), Studio (1290 Stars).
+- [FAQ](https://realphone.r00m.ru/en/faq/): Technical, pricing, privacy, and licensing answers.
+
+## Tools & Pages (Russian)
+- [Главная и браузерная студия](https://realphone.r00m.ru/ru/): Бесплатный аудит реализма и 6 пресетов камеры смартфона прямо в браузере без загрузки на сервер.
+- [Аудит реализма фото](https://realphone.r00m.ru/ru/tools/audit-realnosti-foto/): Количественный разбор по 52 реальным снимкам.
+- [Эффект снято на iPhone](https://realphone.r00m.ru/ru/tools/effekt-iphone-na-foto/): Оптика, шум ISO, локальный тон-маппинг и мягкое сжатие.
+- [Линейка реальных фото (гайд)](https://realphone.r00m.ru/ru/guides/linejka-realnyh-foto/): Таблицы реальных замеров света, теней, цвета Lab и резкости.
+- [Тарифы](https://realphone.r00m.ru/ru/pricing/): Бесплатный веб-аудит и превью; пакеты HD-экспорта и видео через Telegram Stars.
+
+## Extended Reference
+- [llms-full.txt](https://realphone.r00m.ru/llms-full.txt): Detailed preset specifications, empirical reference ranges, CLI commands, and FAQ.

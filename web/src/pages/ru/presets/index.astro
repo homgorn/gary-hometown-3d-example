@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import CompareSlider from '../../../components/CompareSlider.astro';
+import { PRESETS } from '../../../data/presets';
+import { breadcrumbSchema } from '../../../lib/seo';
+---
+<BaseLayout
+  title="6 калиброванных пресетов камеры смартфона | RealPhone Lab"
+  description="Сравните все 6 пресетов RealPhone Lab — iPhone 14 Pro, Pixel 8, Ночь ISO 1600, Переслано в мессенджере, Android 2014 и Деликатный Raw."
+  lang="ru"
+  pathEn="/en/presets/"
+  pathRu="/ru/presets/"
+  schemas={[breadcrumbSchema([{ name: 'Главная', url: '/ru/' }, { name: 'Пресеты', url: '/ru/presets/' }])]}
+>
+  <section class="wrap hero">
+    <Breadcrumbs items={[{ name: 'Главная', href: '/ru/' }, { name: 'Пресеты' }]} />
+    <h1>Калиброванные пресеты камеры смартфона</h1>
+    <p class="lead">Каждый пресет доступен одновременно в открытом MIT-пакете <code>realphone/presets/</code> и прямо в браузерной студии без загрузки файлов.</p>
+    <div class="grid-2">
+      {PRESETS.map((p) => (
+        <div class="card">
+          <CompareSlider
+            id={`idx-ru-${p.slug}`}
+            beforeSrc="/demos/cafe-original.jpg"
+            afterSrc={`/demos/cafe-${p.id}.jpg`}
+            beforeLabel="ОРИГИНАЛ"
+            afterLabel={p.ru.short.toUpperCase()}
+            alt={p.ru.name}
+          />
+          <div style="margin-top:14px;">
+            <span class="meta-line">ISO {p.iso} · {p.shutter} · JPEG q{p.jpegQuality} ({p.recompressPasses}×)</span>
+            <h2 style="font-size:1.3rem;margin:6px 0;"><a href={`/ru/presets/${p.slug}/`}>{p.ru.name}</a></h2>
+            <p class="muted" style="margin:0 0 10px;font-size:0.92rem;">{p.ru.desc}</p>
+            <a class="btn" href={`/ru/presets/${p.slug}/`}>Открыть пресет и тест →</a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

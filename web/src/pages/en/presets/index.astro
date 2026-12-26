@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import CompareSlider from '../../../components/CompareSlider.astro';
+import { PRESETS } from '../../../data/presets';
+import { breadcrumbSchema } from '../../../lib/seo';
+---
+<BaseLayout
+  title="6 Calibrated Smartphone Camera Presets | RealPhone Lab"
+  description="Compare all six RealPhone Lab ISP presets — iPhone 14 Pro, Pixel 8, Night ISO 1600, Messenger 2x, 2014 Android, and Subtle Raw."
+  lang="en"
+  pathEn="/en/presets/"
+  pathRu="/ru/presets/"
+  schemas={[breadcrumbSchema([{ name: 'Home', url: '/en/' }, { name: 'Presets', url: '/en/presets/' }])]}
+>
+  <section class="wrap hero">
+    <Breadcrumbs items={[{ name: 'Home', href: '/en/' }, { name: 'Presets' }]} />
+    <h1>Calibrated Smartphone Camera Presets</h1>
+    <p class="lead">Every preset ships identically as JSON inside our open-source MIT Python package (<code>realphone/presets/</code>) and live inside the zero-upload browser studio.</p>
+    <div class="grid-2">
+      {PRESETS.map((p) => (
+        <div class="card">
+          <CompareSlider
+            id={`idx-${p.slug}`}
+            beforeSrc="/demos/cafe-original.jpg"
+            afterSrc={`/demos/cafe-${p.id}.jpg`}
+            beforeLabel="ORIGINAL"
+            afterLabel={p.en.short.toUpperCase()}
+            alt={p.en.name}
+          />
+          <div style="margin-top:14px;">
+            <span class="meta-line">ISO {p.iso} · {p.shutter} · JPEG q{p.jpegQuality} ({p.recompressPasses}×)</span>
+            <h2 style="font-size:1.3rem;margin:6px 0;"><a href={`/en/presets/${p.slug}/`}>{p.en.name}</a></h2>
+            <p class="muted" style="margin:0 0 10px;font-size:0.92rem;">{p.en.desc}</p>
+            <a class="btn" href={`/en/presets/${p.slug}/`}>Open preset &amp; live test →</a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

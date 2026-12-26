@@ -1,0 +1,36 @@
+---
+import { BRAND, NAV_LINKS, TG_BOT_URL, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  pathEn: string;
+  pathRu: string;
+}
+
+const { lang, pathEn, pathRu } = Astro.props;
+const currentPath = Astro.url.pathname;
+const links = NAV_LINKS[lang];
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href={`/${lang}/`}>
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>{BRAND}</span>
+    </a>
+    <nav class="nav" aria-label={lang === 'ru' ? 'Основная навигация' : 'Primary navigation'}>
+      {links.map((item) => (
+        <a href={item.href} aria-current={currentPath === item.href ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))}
+      <a class="btn btn-dark" style="padding:5px 11px;font-size:0.84rem;" href={TG_BOT_URL} target="_blank" rel="noopener">
+        {lang === 'ru' ? 'TG / CLI' : 'TG / CLI'}
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <a href={pathEn} class={lang === 'en' ? 'active' : ''} hreflang="en">EN</a>
+        <a href={pathRu} class={lang === 'ru' ? 'active' : ''} hreflang="ru">RU</a>
+      </div>
+    </nav>
+  </div>
+</header>

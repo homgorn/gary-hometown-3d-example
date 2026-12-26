@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import LiveStudio from '../../../components/LiveStudio.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { absUrl, breadcrumbSchema, webAppSchema } from '../../../lib/seo';
+---
+<BaseLayout
+  title="Эффект «снято на iPhone» онлайн — оптика и шум матрицы | RealPhone Lab"
+  description="Добавьте на JPG/PNG/WebP калиброванную оптику iPhone 14 Pro и Pixel 8, живой шум ISO, мягкий блум и матовый чёрный прямо в браузере без загрузки на сервер."
+  lang="ru"
+  pathEn="/en/tools/iphone-look-filter/"
+  pathRu="/ru/tools/effekt-iphone-na-foto/"
+  schemas={[
+    webAppSchema('ru', absUrl('/ru/tools/effekt-iphone-na-foto/')),
+    breadcrumbSchema([{ name: 'Главная', url: '/ru/' }, { name: 'Эффект iPhone', url: '/ru/tools/effekt-iphone-na-foto/' }]),
+  ]}
+>
+  <section class="wrap hero">
+    <Breadcrumbs items={[{ name: 'Главная', href: '/ru/' }, { name: 'Эффект iPhone' }]} />
+    <span class="eyebrow">Локальный рендер · Без водяных знаков</span>
+    <h1>Эффект «снято на iPhone и Pixel» — глубже обычных LUT</h1>
+    <p class="lead">
+      Вместо плоской цветокоррекции RealPhone Lab имитирует мягкость объектива, хроматические аберрации, шум по ISO, приподнятый чёрный и тонкий ореол резкости прямо на вашем устройстве.
+    </p>
+    <LiveStudio lang="ru" defaultPreset="iphone14_day" />
+  </section>
+</BaseLayout>

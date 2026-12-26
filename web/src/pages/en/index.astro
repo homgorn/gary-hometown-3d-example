@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LiveStudio from '../../components/LiveStudio.astro';
+import CompareSlider from '../../components/CompareSlider.astro';
+import FaqList from '../../components/FaqList.astro';
+import { FAQ_ITEMS, USE_CASES } from '../../data/content';
+import { PRESETS } from '../../data/presets';
+import { absUrl, faqSchema, webAppSchema } from '../../lib/seo';
+
+const faq = FAQ_ITEMS.en;
+---
+<BaseLayout
+  title="RealPhone Lab — Realistic Smartphone Look & AI Photo Realism Audit"
+  description="Free zero-upload browser studio to audit AI renders and 3D images against 52 real smartphone photos and apply 6 calibrated phone camera ISP presets."
+  lang="en"
+  pathEn="/en/"
+  pathRu="/ru/"
+  schemas={[webAppSchema('en', absUrl('/en/')), faqSchema(faq)]}
+>
+  <section class="wrap hero">
+    <span class="eyebrow">Zero-upload browser ISP · MIT Python Core</span>
+    <h1>Make clean renders & AI visuals look shot on a real phone</h1>
+    <p class="lead">
+      Drop any JPG, PNG, or WebP below for an instant objective <strong>Realism Audit</strong> (calibrated on 52 real photos) and live <strong>before/after camera presets</strong>. Your photo never leaves your device.
+    </p>
+    <LiveStudio lang="en" defaultPreset="iphone14_day" />
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Real Python ISP output — before & after</h2>
+      <p class="lead">Every preview below was processed by our actual open-source <code>realphone</code> Python engine (lens softness, shot noise, black-floor lift, tone mapping, sharpening halos, lossy JPEG 4:2:0) — not CSS filters.</p>
+      <div class="grid-2">
+        <div>
+          <CompareSlider
+            id="demo-iphone"
+            beforeSrc="/demos/cafe-original.jpg"
+            afterSrc="/demos/cafe-iphone14_day.jpg"
+            beforeLabel="ORIGINAL"
+            afterLabel="IPHONE 14 PRO"
+            alt="3D internet café scene before and after iPhone 14 Pro preset"
+          />
+          <p class="meta-line" style="margin:8px 0 0;">Preset: <strong>iphone14_day</strong> · ISO 64 · calibrated edge halo</p>
+        </div>
+        <div>
+          <CompareSlider
+            id="demo-night"
+            beforeSrc="/demos/cafe-original.jpg"
+            afterSrc="/demos/cafe-night_corridor.jpg"
+            beforeLabel="ORIGINAL"
+            afterLabel="NIGHT ISO 1600"
+            alt="3D internet café scene before and after Night Corridor ISO 1600 preset"
+          />
+          <p class="meta-line" style="margin:8px 0 0;">Preset: <strong>night_corridor</strong> · ISO 1600 · lifted matte black floor</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Six calibrated smartphone presets</h2>
+      <div class="grid-3">
+        {PRESETS.map((p) => (
+          <a href={`/en/presets/${p.slug}/`} class="card" style="text-decoration:none;display:block;">
+            <span class="meta-line">ISO {p.iso} · {p.shutter} · {p.recompressPasses}× JPEG</span>
+            <h3 style="margin-top:6px;">{p.en.name}</h3>
+            <p class="muted" style="margin:0;font-size:0.9rem;">{p.en.desc}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Built for creators, 3D artists & UGC teams</h2>
+      <div class="grid-3">
+        {USE_CASES.map((u) => (
+          <a href={`/en/use-cases/${u.slugEn}/`} class="card" style="text-decoration:none;display:block;">
+            <h3>{u.en.h1}</h3>
+            <p class="muted" style="margin:0;font-size:0.9rem;">{u.en.desc}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Frequently asked questions</h2>
+      <FaqList items={faq} />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { breadcrumbSchema } from '../../lib/seo';
+---
+<BaseLayout
+  title="Privacy & Acceptable Use Policy | RealPhone Lab"
+  description="Client-side zero-upload architecture, 10-minute ephemeral deletion for future bot/API jobs, and responsible creative-use policy."
+  lang="en"
+  pathEn="/en/privacy/"
+  pathRu="/ru/privacy/"
+  schemas={[breadcrumbSchema([{ name: 'Home', url: '/en/' }, { name: 'Privacy', url: '/en/privacy/' }])]}
+>
+  <section class="wrap hero" style="max-width:820px;">
+    <Breadcrumbs items={[{ name: 'Home', href: '/en/' }, { name: 'Privacy' }]} />
+    <h1>Privacy &amp; Acceptable Use</h1>
+    <h2>Free Browser Studio: Zero Uploads</h2>
+    <p>All photo audits and preset previews executed on <code>realphone.r00m.ru</code> run strictly inside your browser using HTML5 Canvas. We do not transmit, store, or inspect your images.</p>
+    <h2>Telegram Bot / Paid API: 10-Minute TTL</h2>
+    <p>When using the Telegram bot or API for full Python HD photo/video processing, files are written to an isolated per-job temporary folder and deleted automatically in a <code>finally</code> block (with periodic 10-minute TTL cleanup).</p>
+    <h2>Responsible Creative Use</h2>
+    <p>RealPhone Lab is built for 3D artists, VFX workflows, photography finishing, and clearly disclosed creative marketing. It must not be used for fraud, identity/KYC verification bypass, or deceptive impersonation.</p>
+  </section>
+</BaseLayout>

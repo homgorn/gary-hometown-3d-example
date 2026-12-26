@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { GITHUB_FORK_URL, PRICING_TIERS, TG_BOT_URL } from '../../data/site';
+import { breadcrumbSchema } from '../../lib/seo';
+---
+<BaseLayout
+  title="Pricing — Free Browser Studio & Telegram Stars Packs | RealPhone Lab"
+  description="Free unlimited zero-upload browser realism audit & preview. Optional pay-as-you-go HD photo & video packs via Telegram Stars starting at 150 Stars (~$3–$5)."
+  lang="en"
+  pathEn="/en/pricing/"
+  pathRu="/ru/pricing/"
+  schemas={[breadcrumbSchema([{ name: 'Home', url: '/en/' }, { name: 'Pricing', url: '/en/pricing/' }])]}
+>
+  <section class="wrap hero">
+    <Breadcrumbs items={[{ name: 'Home', href: '/en/' }, { name: 'Pricing' }]} />
+    <span class="eyebrow">CPU-First Unit Economics · No Auto-Renewals</span>
+    <h1>Simple pricing — free in browser, pay only for HD &amp; video</h1>
+    <p class="lead">Preview every photo with a watermark first so you never waste a credit. Failed jobs are refunded automatically.</p>
+
+    <div class="grid-4">
+      {PRICING_TIERS.map((tier) => (
+        <div class={`card ${tier.featured ? 'featured' : ''}`}>
+          <span class="meta-line">{tier.credits}</span>
+          <h2 style="font-size:1.28rem;margin:6px 0 4px;">{tier.en.name}</h2>
+          <p class="muted" style="margin:0;font-size:0.86rem;">{tier.en.tagline}</p>
+          <div class="price-tag">{tier.priceStars}</div>
+          <div class="meta-line">{tier.priceApprox}</div>
+          <ul class="check-list">
+            {tier.en.features.map((f) => <li>{f}</li>)}
+          </ul>
+          <a
+            class={`btn ${tier.featured ? 'btn-primary' : ''}`}
+            style="width:100%;"
+            href={tier.id === 'free' ? '/en/' : tier.id === 'studio' ? GITHUB_FORK_URL : TG_BOT_URL}
+            target={tier.id === 'free' ? undefined : '_blank'}
+            rel={tier.id === 'free' ? undefined : 'noopener'}
+          >
+            {tier.en.cta}
+          </a>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,49 @@
+---
+import { BRAND } from '../data/site';
+import { absUrl, orgSchema } from '../lib/seo';
+import '../styles/global.css';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{BRAND} — Realistic Smartphone Look & AI Photo Realism Audit (EN / RU)</title>
+    <meta name="description" content="Free zero-upload browser studio to measure photo realism against 52 real smartphone photos and apply calibrated iPhone/Pixel camera optics. English & Russian." />
+    <link rel="canonical" href={absUrl('/en/')} />
+    <link rel="alternate" hreflang="en" href={absUrl('/en/')} />
+    <link rel="alternate" hreflang="ru" href={absUrl('/ru/')} />
+    <link rel="alternate" hreflang="x-default" href={absUrl('/en/')} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:title" content={`${BRAND} — EN / RU`} />
+    <meta property="og:description" content="Smartphone camera ISP emulation & 52-photo quantitative realism audit. Free in browser." />
+    <meta property="og:image" content={absUrl('/og-en.jpg')} />
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema())} />
+  </head>
+  <body>
+    <main class="wrap" style="min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:48px 20px;">
+      <span class="eyebrow">RealPhone Lab · Cloudflare Edge</span>
+      <h1 style="max-width:20ch;">Smartphone camera realism & 52-photo audit</h1>
+      <p class="lead">
+        Free zero-upload browser studio + MIT Python engine + Telegram bot pipeline. Choose your language:
+      </p>
+      <div class="btn-row" style="margin-bottom:28px;">
+        <a class="btn btn-primary" href="/en/">English Studio →</a>
+        <a class="btn btn-dark" href="/ru/">Русская студия →</a>
+      </div>
+      <div class="grid-2" style="max-width:760px;">
+        <div class="card">
+          <h3>English</h3>
+          <p class="muted" style="margin:0 0 10px;">Audit AI renders, preview 6 calibrated phone presets, and read the 52-photo light ruler.</p>
+          <a href="/en/" class="mono">/en/</a>
+        </div>
+        <div class="card">
+          <h3>Русский</h3>
+          <p class="muted" style="margin:0 0 10px;">Аудит реализма по 52 фото, 6 калиброванных пресетов смартфона прямо в браузере и тарифы в Stars.</p>
+          <a href="/ru/" class="mono">/ru/</a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

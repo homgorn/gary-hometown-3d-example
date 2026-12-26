@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FaqList from '../../components/FaqList.astro';
+import { FAQ_ITEMS } from '../../data/content';
+import { breadcrumbSchema, faqSchema } from '../../lib/seo';
+---
+<BaseLayout
+  title="Частые вопросы — технологии, приватность и лицензии | RealPhone Lab"
+  description="Ответы о том, чем RealPhone Lab отличается от LUT, как работает приватность без загрузки, лицензиях MIT/CC BY 4.0 и возвратах Telegram Stars."
+  lang="ru"
+  pathEn="/en/faq/"
+  pathRu="/ru/faq/"
+  schemas={[
+    faqSchema(FAQ_ITEMS.ru),
+    breadcrumbSchema([{ name: 'Главная', url: '/ru/' }, { name: 'FAQ', url: '/ru/faq/' }]),
+  ]}
+>
+  <section class="wrap hero" style="max-width:860px;">
+    <Breadcrumbs items={[{ name: 'Главная', href: '/ru/' }, { name: 'FAQ' }]} />
+    <h1>Частые вопросы</h1>
+    <p class="lead">Всё о пайплайне ISP, приватности, коммерческом использовании кода и пакетах кредитов.</p>
+    <FaqList items={FAQ_ITEMS.ru} />
+  </section>
+</BaseLayout>

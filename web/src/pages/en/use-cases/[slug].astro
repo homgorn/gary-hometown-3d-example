@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import LiveStudio from '../../../components/LiveStudio.astro';
+import { USE_CASES } from '../../../data/content';
+import { breadcrumbSchema } from '../../../lib/seo';
+
+export function getStaticPaths() {
+  return USE_CASES.map((item) => ({ params: { slug: item.slugEn }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const presetId = item.en.preset.replace('-', '_');
+---
+<BaseLayout
+  title={`${item.en.title} | RealPhone Lab`}
+  description={item.en.desc}
+  lang="en"
+  pathEn={`/en/use-cases/${item.slugEn}/`}
+  pathRu={`/ru/use-cases/${item.slugRu}/`}
+  schemas={[
+    breadcrumbSchema([
+      { name: 'Home', url: '/en/' },
+      { name: item.en.title, url: `/en/use-cases/${item.slugEn}/` },
+    ]),
+  ]}
+>
+  <section class="wrap hero">
+    <Breadcrumbs items={[{ name: 'Home', href: '/en/' }, { name: item.en.h1 }]} />
+    <span class="eyebrow">Use case · Recommended: {item.en.preset}</span>
+    <h1>{item.en.h1}</h1>
+    <p class="lead">{item.en.intro}</p>
+    <ul class="check-list" style="max-width:720px;margin-bottom:24px;">
+      {item.en.bullets.map((b) => <li>{b}</li>)}
+    </ul>
+    <LiveStudio lang="en" defaultPreset={presetId} />
+  </section>
+</BaseLayout>

@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import LiveStudio from '../../../components/LiveStudio.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { breadcrumbSchema, webAppSchema, absUrl } from '../../../lib/seo';
+---
+<BaseLayout
+  title="iPhone Look Filter Online — Real Camera Optics & Shot Noise | RealPhone Lab"
+  description="Apply calibrated iPhone 14 Pro & Pixel 8 camera optics, shot noise, highlight bloom, and matte black floor to any JPG/PNG/WebP privately in your browser."
+  lang="en"
+  pathEn="/en/tools/iphone-look-filter/"
+  pathRu="/ru/tools/effekt-iphone-na-foto/"
+  schemas={[
+    webAppSchema('en', absUrl('/en/tools/iphone-look-filter/')),
+    breadcrumbSchema([{ name: 'Home', url: '/en/' }, { name: 'iPhone Look Filter', url: '/en/tools/iphone-look-filter/' }]),
+  ]}
+>
+  <section class="wrap hero">
+    <Breadcrumbs items={[{ name: 'Home', href: '/en/' }, { name: 'iPhone Look Filter' }]} />
+    <span class="eyebrow">Instant local rendering · No watermarks</span>
+    <h1>iPhone & Pixel Look Filter — Beyond Flat LUTs</h1>
+    <p class="lead">
+      Instead of slapping a color preset on top of sterile pixels, RealPhone Lab simulates lens softness, corner chromatic aberration, ISO-scaled noise, black-floor lift, and subtle sharpening halos directly on your device.
+    </p>
+    <LiveStudio lang="en" defaultPreset="iphone14_day" />
+  </section>
+</BaseLayout>

@@ -1,0 +1,61 @@
+---
+import { BRAND, GITHUB_FORK_URL, TG_BOT_URL, UPSTREAM_URL, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isRu = lang === 'ru';
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h2 class="footer-heading">{BRAND}</h2>
+      <p style="margin:0 0 10px;">
+        {isRu
+          ? 'Физическая эмуляция оптики смартфона и количественная линейка реализма по 52 реальным фото. Бесплатная веб-студия без загрузки файлов + открытый MIT Python-движок.'
+          : 'Physics-inspired smartphone camera ISP simulation and a 52-photo quantitative realism ruler. Free zero-upload web studio + open-source MIT Python engine.'}
+      </p>
+      <p class="meta-line" style="margin:0;">
+        {isRu ? 'Основано на ' : 'Built on '}
+        <a href={UPSTREAM_URL} target="_blank" rel="noopener">garycaogan/gary-hometown-3d</a>
+        {' '}(MIT / CC BY 4.0, Gary 曹淦).
+      </p>
+    </div>
+
+    <div>
+      <h2 class="footer-heading">{isRu ? 'Инструменты' : 'Tools'}</h2>
+      <ul>
+        <li><a href={`/${lang}/`}>{isRu ? 'Веб-студия' : 'Browser Studio'}</a></li>
+        <li><a href={isRu ? '/ru/tools/audit-realnosti-foto/' : '/en/tools/ai-photo-realism-audit/'}>{isRu ? 'Аудит реализма' : 'Realism Audit'}</a></li>
+        <li><a href={isRu ? '/ru/tools/effekt-iphone-na-foto/' : '/en/tools/iphone-look-filter/'}>{isRu ? 'Эффект iPhone' : 'iPhone Look Filter'}</a></li>
+        <li><a href={`/${lang}/presets/`}>{isRu ? 'Все 6 пресетов' : 'All 6 Presets'}</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="footer-heading">{isRu ? 'Сценарии и гайды' : 'Use Cases & Guides'}</h2>
+      <ul>
+        <li><a href={isRu ? '/ru/use-cases/ugc-reklama/' : '/en/use-cases/ugc-ads/'}>{isRu ? 'UGC-реклама' : 'UGC Ads'}</a></li>
+        <li><a href={`/${lang}/use-cases/blender-3d/`}>Blender & 3D</a></li>
+        <li><a href={`/${lang}/use-cases/ai-video/`}>AI Video</a></li>
+        <li><a href={isRu ? '/ru/guides/linejka-realnyh-foto/' : '/en/guides/real-photo-light-ruler/'}>{isRu ? 'Линейка реальных фото' : 'Real Photo Light Ruler'}</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="footer-heading">{isRu ? 'Проект' : 'Project'}</h2>
+      <ul>
+        <li><a href={`/${lang}/pricing/`}>{isRu ? 'Тарифы' : 'Pricing'}</a></li>
+        <li><a href={`/${lang}/faq/`}>FAQ</a></li>
+        <li><a href={`/${lang}/privacy/`}>{isRu ? 'Приватность' : 'Privacy'}</a></li>
+        <li><a href={`/${lang}/credits/`}>{isRu ? 'Лицензии и авторы' : 'Credits & Licenses'}</a></li>
+        <li><a href={GITHUB_FORK_URL} target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href={TG_BOT_URL} target="_blank" rel="noopener">Telegram / Bot</a></li>
+        <li><a href="/llms.txt">llms.txt</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

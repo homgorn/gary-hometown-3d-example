@@ -1,0 +1,75 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { absUrl, orgSchema, type SeoProps } from '../lib/seo';
+import { BRAND } from '../data/site';
+import '../styles/global.css';
+
+interface Props extends SeoProps {}
+
+const {
+  title,
+  description,
+  lang,
+  pathEn,
+  pathRu,
+  ogImage,
+  type = 'website',
+  noindex = false,
+  schemas = [],
+} = Astro.props;
+
+const canonical = absUrl(lang === 'ru' ? pathRu : pathEn);
+const hrefEn = absUrl(pathEn);
+const hrefRu = absUrl(pathRu);
+const ogImg = absUrl(ogImage || (lang === 'ru' ? '/og-ru.jpg' : '/og-en.jpg'));
+const allSchemas = [orgSchema(), ...schemas];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={hrefEn} />
+    <link rel="alternate" hreflang="ru" href={hrefRu} />
+    <link rel="alternate" hreflang="x-default" href={hrefEn} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#121417" />
+    {noindex && <meta name="robots" content="noindex,follow" />}
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={BRAND} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImg} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === 'ru' ? 'ru_RU' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'ru' ? 'en_US' : 'ru_RU'} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImg} />
+
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs summary" />
+
+    {allSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <Header lang={lang} pathEn={pathEn} pathRu={pathRu} />
+    <main>
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

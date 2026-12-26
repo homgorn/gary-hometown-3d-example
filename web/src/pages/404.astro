@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="404 — Page Not Found | RealPhone Lab"
+  description="Requested page was not found. Open the RealPhone Lab studio in English or Russian."
+  lang="en"
+  pathEn="/en/"
+  pathRu="/ru/"
+  noindex={true}
+>
+  <section class="wrap hero">
+    <span class="eyebrow">HTTP 404</span>
+    <h1>Page not found</h1>
+    <p class="lead">This URL moved or does not exist. Jump back to the free browser studio:</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="/en/">Open English Studio</a>
+      <a class="btn btn-dark" href="/ru/">Открыть русскую студию</a>
+    </div>
+  </section>
+</BaseLayout>

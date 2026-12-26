@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LiveStudio from '../../components/LiveStudio.astro';
+import CompareSlider from '../../components/CompareSlider.astro';
+import FaqList from '../../components/FaqList.astro';
+import { FAQ_ITEMS, USE_CASES } from '../../data/content';
+import { PRESETS } from '../../data/presets';
+import { absUrl, faqSchema, webAppSchema } from '../../lib/seo';
+
+const faq = FAQ_ITEMS.ru;
+---
+<BaseLayout
+  title="RealPhone Lab — Вид «снято на телефон» и аудит реализма фото"
+  description="Бесплатная браузерная студия без загрузки файлов на сервер: аудит фото по 52 реальным снимкам и 6 калиброванных пресетов камеры смартфона."
+  lang="ru"
+  pathEn="/en/"
+  pathRu="/ru/"
+  schemas={[webAppSchema('ru', absUrl('/ru/')), faqSchema(faq)]}
+>
+  <section class="wrap hero">
+    <span class="eyebrow">Браузерный ISP без загрузки · MIT Python-ядро</span>
+    <h1>Сделайте AI-кадры и 3D-рендеры похожими на живое фото с телефона</h1>
+    <p class="lead">
+      Перетащите JPG, PNG или WebP ниже — получите мгновенный <strong>аудит реализма</strong> (по линейке из 52 реальных фото) и живой слайдер <strong>6 пресетов смартфона</strong>. Фото не покидает ваше устройство.
+    </p>
+    <LiveStudio lang="ru" defaultPreset="iphone14_day" />
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Реальные примеры из нашего Python-движка «до и после»</h2>
+      <p class="lead">Каждый кадр ниже обработан настоящим движком <code>realphone</code> (оптика, шум матрицы, подъём точки чёрного, тонмаппинг, ореолы шарпа и JPEG 4:2:0) — никаких имитаций на CSS.</p>
+      <div class="grid-2">
+        <div>
+          <CompareSlider
+            id="demo-ru-iphone"
+            beforeSrc="/demos/cafe-original.jpg"
+            afterSrc="/demos/cafe-iphone14_day.jpg"
+            beforeLabel="ОРИГИНАЛ"
+            afterLabel="IPHONE 14 PRO"
+            alt="3D-сцена интернет-кафе до и после пресета iPhone 14 Pro"
+          />
+          <p class="meta-line" style="margin:8px 0 0;">Пресет: <strong>iphone14_day</strong> · ISO 64 · калиброванный ореол резкости</p>
+        </div>
+        <div>
+          <CompareSlider
+            id="demo-ru-night"
+            beforeSrc="/demos/cafe-original.jpg"
+            afterSrc="/demos/cafe-night_corridor.jpg"
+            beforeLabel="ОРИГИНАЛ"
+            afterLabel="НОЧЬ ISO 1600"
+            alt="3D-сцена интернет-кафе до и после пресета Тёмный коридор ISO 1600"
+          />
+          <p class="meta-line" style="margin:8px 0 0;">Пресет: <strong>night_corridor</strong> · ISO 1600 · матовый приподнятый чёрный</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Шесть калиброванных пресетов смартфона</h2>
+      <div class="grid-3">
+        {PRESETS.map((p) => (
+          <a href={`/ru/presets/${p.slug}/`} class="card" style="text-decoration:none;display:block;">
+            <span class="meta-line">ISO {p.iso} · {p.shutter} · {p.recompressPasses}× JPEG</span>
+            <h3 style="margin-top:6px;">{p.ru.name}</h3>
+            <p class="muted" style="margin:0;font-size:0.9rem;">{p.ru.desc}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Для креаторов, 3D-художников и UGC-команд</h2>
+      <div class="grid-3">
+        {USE_CASES.map((u) => (
+          <a href={`/ru/use-cases/${u.slugRu}/`} class="card" style="text-decoration:none;display:block;">
+            <h3>{u.ru.h1}</h3>
+            <p class="muted" style="margin:0;font-size:0.9rem;">{u.ru.desc}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Частые вопросы</h2>
+      <FaqList items={faq} />
+    </div>
+  </section>
+</BaseLayout>

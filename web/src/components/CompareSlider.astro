@@ -1,0 +1,47 @@
+---
+interface Props {
+  beforeSrc: string;
+  afterSrc: string;
+  beforeLabel: string;
+  afterLabel: string;
+  alt: string;
+  id: string;
+}
+
+const { beforeSrc, afterSrc, beforeLabel, afterLabel, alt, id } = Astro.props;
+---
+
+<div class="canvas-compare" data-slider={id} style="aspect-ratio:16/10;border:1px solid var(--line);">
+  <img src={beforeSrc} alt={`${alt} — ${beforeLabel}`} loading="lazy" decoding="async" />
+  <div class="compare-after-wrap" data-after>
+    <img src={afterSrc} alt={`${alt} — ${afterLabel}`} loading="lazy" decoding="async" />
+  </div>
+  <span class="compare-badge left">{beforeLabel}</span>
+  <span class="compare-badge right">{afterLabel}</span>
+  <div class="compare-line" data-line></div>
+  <input
+    class="compare-range"
+    type="range"
+    min="0"
+    max="100"
+    value="50"
+    aria-label={`${beforeLabel} / ${afterLabel}`}
+    data-input
+  />
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-slider]').forEach((root) => {
+    const input = root.querySelector<HTMLInputElement>('[data-input]');
+    const after = root.querySelector<HTMLElement>('[data-after]');
+    const line = root.querySelector<HTMLElement>('[data-line]');
+    if (!input || !after || !line) return;
+    const update = () => {
+      const pct = Number(input.value);
+      after.style.clipPath = `inset(0 0 0 ${pct}%)`;
+      line.style.left = `${pct}%`;
+    };
+    input.addEventListener('input', update);
+    update();
+  });
+</script>

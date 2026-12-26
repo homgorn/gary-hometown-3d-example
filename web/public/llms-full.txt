@@ -1,0 +1,55 @@
+# RealPhone Lab — Full Reference for Generative & Search Engines
+
+Canonical site: https://realphone.r00m.ru/
+Source fork: https://github.com/homgorn/gary-hometown-3d-example
+Upstream original: https://github.com/garycaogan/gary-hometown-3d (Gary 曹淦)
+License split: Code MIT (commercial SaaS/bot allowed with copyright notice); docs/scenes/textures/reference data CC BY 4.0.
+
+## What RealPhone Lab Solves
+Overly clean 3D renders (Blender, Unreal, Godot) and generative AI images/videos often look "plastic" because they lack real camera ISP behavior: lens barrel distortion, lateral chromatic aberration, highlight bloom/glare, ISO-scaled Poisson shot noise, luminance/chroma denoise smear, local tone mapping shadow lift, black-floor pedestal (~3–10/255), asymmetric edge-sharpening halos, and lossy H.264/JPEG 4:2:0 re-encoding.
+
+RealPhone Lab solves this in two ways:
+1. **Free client-side browser studio** (`https://realphone.r00m.ru/en/` and `/ru/`): Instant Canvas 2D realism audit and live preset preview with zero server uploads (`$0` server cost, full user privacy).
+2. **CPU-only Python SDK & CLI (`realphone`)**: Exact ported ISP math (`post/phone.py`) extended beyond linear `.exr` to support SDR `.jpg`/`.png`/`.webp` photos, streaming `.mp4`/`.mov`/`.webm` short videos (via `ffmpeg`), quantitative audits, and a SQLite + Telegram Stars bot backend.
+
+## Six Calibrated Smartphone Presets
+1. **iPhone 14 Pro Daylight (`iphone14_day`)**: Outdoor daylight baseline, ISO 64, shutter 1/833s, barrel 0.006, CA 0.5px, vignette 0.3 EV, gentle bloom, 1.3px edge transition, JPEG q90.
+2. **Pixel 8 Handheld (`pixel8_walk`)**: Handheld video character, ISO 125, shutter 1/200s, wider ~1.8px edge transition, cooler shadows, sat 0.96, light motion blur, JPEG q89.
+3. **Dim Corridor / Night ISO (`night_corridor`)**: Low-light indoor, ISO 1600, shutter 1/50s, lifted matte black floor (0.035–0.042), visible shot+read noise, chroma NR smear and blotches, stronger LTM shadow lift (0.42), JPEG q85.
+4. **Messenger Forwarded 2x (`messenger_2x`)**: Shared Telegram/WhatsApp character, ISO 200, 3 lossy JPEG 4:2:0 re-compression passes (q76 -> q68), softer edges to break sterile AI gloss.
+5. **2014 Budget Android (`old_android`)**: Stronger barrel distortion (0.016), corner CA (1.3px), narrower dynamic range (clip 4.2), oversharpened halos, heavier grain, JPEG q74.
+6. **Subtle Raw Realism (`subtle_raw`)**: Minimal optical finishing for Blender/Unreal and product photography, ISO 50, clean shadows, JPEG q94.
+
+## Key Empirical Findings from the 52-Photo Reference Ruler (`review/photo_stats.csv`)
+- Real shadows on old white walls are only 0.7–1.8 stops darker than sunlit patches and slightly cool/blue (sky-lit), whereas uncalibrated 3D renders often drop 4 stops and shift yellow.
+- Real indoor halls show 12.2%–45.8% near-black pixels (`Y < 40/255`, median ~32%), with median brightness 54–123/255.
+- Dark interiors facing bright doorways show 32.0%–82.2% near-black pixels (`Y < 40`, median 67.4%), while clipped highlights (`>= 250`) stay at only 0.1%–9.4%.
+- Median HSV saturation across most non-foliage real photos is only 15%–23% — vivid colors cluster on small objects (red paper, plastics, laundry).
+- Reference edge measurements: iPhone 14 Pro Max 1080p downscale 1.2–1.4 px edge width (6–8% sharpening overshoot); Pixel 8 walking 1080p 1.7–2.3 px (0–7% overshoot).
+
+## CLI Quick Reference
+```bash
+python -m realphone presets --lang en
+python -m realphone photo input.jpg output.jpg --preset iphone14_day --compare cmp.jpg
+python -m realphone audit input.jpg --lang ru --json
+python -m realphone video clip.mp4 out.mp4 --preset pixel8_walk --max-sec 15
+```
+
+## Pricing Hypothesis (HD Batch / Video / Telegram Stars)
+- **Free**: Unlimited client-side Realism Audit, instant browser preview, watermarked Telegram preview.
+- **Starter Pack**: 25 HD photo exports (or 5 short clips) — 150 Telegram Stars (~$3–$5).
+- **Creator Pack**: 100 HD photo exports (or 20 short clips) — 490 Telegram Stars (~$12–$19).
+- **Studio Pack**: 300 HD photo exports (or 60 short clips) — 1290 Telegram Stars.
+
+## Frequently Asked Questions
+**Q: Is Realism Score a forensic AI detector?**
+A: No. It measures technical distance against the 52-photo Jiangnan smartphone reference ruler (brightness, shadows, Lab cast, saturation, sharpness, edge density). It guides artistic finishing and lighting fixes.
+
+**Q: Are uploaded photos sent to a server on the website?**
+A: No. The free web studio processes images entirely in your browser memory via HTML5 Canvas. Paid HD/video bot jobs run in ephemeral folders deleted automatically within 10 minutes.
+
+**Q: Can I use the open-source Python library commercially?**
+A: Yes. Code files (`realphone/`, `post/phone.py`, `review/tools/*.py`, launchers) are MIT-licensed with original copyright preserved. Reference data, docs, and sample images remain CC BY 4.0 requiring attribution to Gary 曹淦.
+
+**Q: Does RealPhone Lab support Windows?**
+A: Yes. Unlike the upstream Bash-only launchers, this fork ships cross-platform `bl.py`, `v2s.py`, Unicode-safe image I/O, and lazy `OpenEXR` imports tested on Windows 11 + Python 3.12.

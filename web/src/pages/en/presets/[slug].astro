@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import CompareSlider from '../../../components/CompareSlider.astro';
+import LiveStudio from '../../../components/LiveStudio.astro';
+import { PRESETS, type PresetMeta } from '../../../data/presets';
+import { breadcrumbSchema } from '../../../lib/seo';
+
+export function getStaticPaths() {
+  return PRESETS.map((preset) => ({ params: { slug: preset.slug }, props: { preset } }));
+}
+
+interface Props { preset: PresetMeta }
+const { preset } = Astro.props;
+---
+<BaseLayout
+  title={`${preset.en.name} — Camera ISP Preset | RealPhone Lab`}
+  description={preset.en.desc}
+  lang="en"
+  pathEn={`/en/presets/${preset.slug}/`}
+  pathRu={`/ru/presets/${preset.slug}/`}
+  schemas={[
+    breadcrumbSchema([
+      { name: 'Home', url: '/en/' },
+      { name: 'Presets', url: '/en/presets/' },
+      { name: preset.en.name, url: `/en/presets/${preset.slug}/` },
+    ]),
+  ]}
+>
+  <section class="wrap hero">
+    <Breadcrumbs items={[{ name: 'Home', href: '/en/' }, { name: 'Presets', href: '/en/presets/' }, { name: preset.en.name }]} />
+    <span class="eyebrow">Preset ID: {preset.id} · ISO {preset.iso} · {preset.shutter}</span>
+    <h1>{preset.en.name}</h1>
+    <p class="lead">{preset.en.desc}</p>
+
+    <div class="grid-2" style="align-items:start;margin-bottom:28px;">
+      <CompareSlider
+        id={`p-${preset.slug}`}
+        beforeSrc="/demos/cafe-original.jpg"
+        afterSrc={`/demos/cafe-${preset.id}.jpg`}
+        beforeLabel="ORIGINAL"
+        afterLabel={preset.en.short.toUpperCase()}
+        alt={`Before and after ${preset.en.name}`}
+      />
+      <div class="card">
+        <h3>Technical characteristics</h3>
+        <ul class="check-list">
+          {preset.en.notes.map((n) => <li>{n}</li>)}
+          <li>JPEG quality: q{preset.jpegQuality} ({preset.recompressPasses} pass{preset.recompressPasses > 1 ? 'es' : ''})</li>
+        </ul>
+        <p style="margin:0 0 12px;"><strong>Best for:</strong> {preset.en.bestFor}</p>
+        <p class="meta-line" style="background:var(--surface-alt);padding:10px;border-radius:6px;margin:0;">
+          python -m realphone photo in.jpg out.jpg --preset {preset.id}
+        </p>
+      </div>
+    </div>
+
+    <h2>Try {preset.en.short} on your own photo</h2>
+    <LiveStudio lang="en" defaultPreset={preset.id} />
+  </section>
+</BaseLayout>

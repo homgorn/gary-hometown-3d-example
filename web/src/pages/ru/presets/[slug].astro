@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import CompareSlider from '../../../components/CompareSlider.astro';
+import LiveStudio from '../../../components/LiveStudio.astro';
+import { PRESETS, type PresetMeta } from '../../../data/presets';
+import { breadcrumbSchema } from '../../../lib/seo';
+
+export function getStaticPaths() {
+  return PRESETS.map((preset) => ({ params: { slug: preset.slug }, props: { preset } }));
+}
+
+interface Props { preset: PresetMeta }
+const { preset } = Astro.props;
+---
+<BaseLayout
+  title={`${preset.ru.name} — пресет камеры | RealPhone Lab`}
+  description={preset.ru.desc}
+  lang="ru"
+  pathEn={`/en/presets/${preset.slug}/`}
+  pathRu={`/ru/presets/${preset.slug}/`}
+  schemas={[
+    breadcrumbSchema([
+      { name: 'Главная', url: '/ru/' },
+      { name: 'Пресеты', url: '/ru/presets/' },
+      { name: preset.ru.name, url: `/ru/presets/${preset.slug}/` },
+    ]),
+  ]}
+>
+  <section class="wrap hero">
+    <Breadcrumbs items={[{ name: 'Главная', href: '/ru/' }, { name: 'Пресеты', href: '/ru/presets/' }, { name: preset.ru.name }]} />
+    <span class="eyebrow">ID пресета: {preset.id} · ISO {preset.iso} · {preset.shutter}</span>
+    <h1>{preset.ru.name}</h1>
+    <p class="lead">{preset.ru.desc}</p>
+
+    <div class="grid-2" style="align-items:start;margin-bottom:28px;">
+      <CompareSlider
+        id={`p-ru-${preset.slug}`}
+        beforeSrc="/demos/cafe-original.jpg"
+        afterSrc={`/demos/cafe-${preset.id}.jpg`}
+        beforeLabel="ОРИГИНАЛ"
+        afterLabel={preset.ru.short.toUpperCase()}
+        alt={`До и после: ${preset.ru.name}`}
+      />
+      <div class="card">
+        <h3>Технические особенности</h3>
+        <ul class="check-list">
+          {preset.ru.notes.map((n) => <li>{n}</li>)}
+          <li>Качество JPEG: q{preset.jpegQuality} (проходов: {preset.recompressPasses})</li>
+        </ul>
+        <p style="margin:0 0 12px;"><strong>Лучше всего для:</strong> {preset.ru.bestFor}</p>
+        <p class="meta-line" style="background:var(--surface-alt);padding:10px;border-radius:6px;margin:0;">
+          python -m realphone photo in.jpg out.jpg --preset {preset.id}
+        </p>
+      </div>
+    </div>
+
+    <h2>Проверить «{preset.ru.short}» на вашем фото</h2>
+    <LiveStudio lang="ru" defaultPreset={preset.id} />
+  </section>
+</BaseLayout>

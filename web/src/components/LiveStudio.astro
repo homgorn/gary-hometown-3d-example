@@ -1,0 +1,242 @@
+---
+import { PRESETS } from '../data/presets';
+import { TG_BOT_URL, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  defaultPreset?: string;
+}
+
+const { lang, defaultPreset = 'iphone14_day' } = Astro.props;
+const isRu = lang === 'ru';
+const serializedPresets = JSON.stringify(
+  PRESETS.map((p) => ({
+    id: p.id,
+    name: isRu ? p.ru.name : p.en.name,
+    short: isRu ? p.ru.short : p.en.short,
+    client: p.client,
+  })),
+);
+---
+
+<section class="studio-shell" aria-label={isRu ? 'Браузерная студия RealPhone Lab' : 'RealPhone Lab Browser Studio'} data-studio data-lang={lang} data-default-preset={defaultPreset} data-presets={serializedPresets}>
+  <div class="drop-zone" data-drop>
+    <input type="file" accept="image/jpeg,image/png,image/webp" hidden data-file />
+    <p style="margin:0;font-weight:600;">
+      {isRu ? 'Перетащите фото (JPG / PNG / WebP) или нажмите для выбора' : 'Drop any photo (JPG / PNG / WebP) or click to select'}
+    </p>
+    <p style="margin:4px 0 0;font-size:0.82rem;color:#9ba3af;">
+      {isRu
+        ? '100% в браузере · файл не загружается на сервер · ниже загружен реальный 3D-кадр для мгновенной проверки'
+        : '100% in your browser · zero server upload · preloaded with a real 3D sample frame so you can try immediately'}
+    </p>
+  </div>
+
+  <div class="preset-pills" role="group" aria-label={isRu ? 'Пресеты камеры' : 'Camera presets'} data-pills>
+    {PRESETS.map((p) => (
+      <button
+        type="button"
+        class={`pill ${p.id === defaultPreset ? 'active' : ''}`}
+        data-preset-id={p.id}
+      >
+        {isRu ? p.ru.short : p.en.short}
+      </button>
+    ))}
+  </div>
+
+  <div class="studio-grid">
+    <div>
+      <div class="canvas-compare" data-compare-box>
+        <canvas data-before></canvas>
+        <div class="compare-after-wrap" data-after-wrap>
+          <canvas data-after></canvas>
+        </div>
+        <span class="compare-badge left">{isRu ? 'ДО' : 'BEFORE'}</span>
+        <span class="compare-badge right" data-right-label>AFTER</span>
+        <div class="compare-line" data-split-line></div>
+        <input type="range" min="0" max="100" value="50" class="compare-range" aria-label={isRu ? 'Слайдер сравнения до и после' : 'Before and after comparison slider'} data-split-input />
+      </div>
+
+      <div class="ctrl-row" style="margin-top:14px;">
+        <label for="rp-strength">{isRu ? 'Интенсивность' : 'Strength'}: <span class="mono" data-strength-val>85%</span></label>
+        <input id="rp-strength" type="range" min="0" max="100" value="85" data-strength />
+        <button type="button" class="btn btn-primary" style="padding:7px 14px;font-size:0.86rem;" data-download>
+          {isRu ? 'Скачать JPG' : 'Download JPG'}
+        </button>
+      </div>
+    </div>
+
+    <div class="meter-box">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;">
+        <span class="meta-line" style="color:#9ba3af;">{isRu ? 'ИНДЕКС РЕАЛИЗМА (52 ФОТО)' : 'REALISM SCORE (52-PHOTO RULER)'}</span>
+        <span class="score-big" data-score>—</span>
+      </div>
+      <div style="font-size:0.82rem;color:#cbd5e1;margin:4px 0 8px;" data-scene>—</div>
+      <div class="metric-list" data-metrics></div>
+      <div data-issues></div>
+      <p style="font-size:0.78rem;color:#9ba3af;margin:10px 0 12px;">
+        {isRu
+          ? 'Нужен полный Python ISP (self-guided шумодав, видео ≤15с, EXR)?'
+          : 'Need the full Python ISP (self-guided denoise, ≤15s video, EXR)?'}
+      </p>
+      <a class="btn btn-primary" style="width:100%;font-size:0.86rem;padding:8px 12px;" href={TG_BOT_URL} target="_blank" rel="noopener">
+        {isRu ? 'HD-обработка и видео в TG / CLI' : 'HD Export & Video via TG / CLI'}
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { auditImageData, renderPhonePresetToCanvas } from '../lib/realphone-client';
+  import type { ClientPresetParams } from '../data/presets';
+
+  interface PresetEntry {
+    id: string;
+    name: string;
+    short: string;
+    client: ClientPresetParams;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-studio]').forEach((root) => {
+    const lang = root.dataset.lang || 'en';
+    const isRu = lang === 'ru';
+    const presets: PresetEntry[] = JSON.parse(root.dataset.presets || '[]');
+    let activePreset = presets.find((p) => p.id === root.dataset.defaultPreset) || presets[0];
+    let strength = 0.85;
+
+    const drop = root.querySelector<HTMLElement>('[data-drop]')!;
+    const fileInput = root.querySelector<HTMLInputElement>('[data-file]')!;
+    const beforeCanvas = root.querySelector<HTMLCanvasElement>('[data-before]')!;
+    const afterCanvas = root.querySelector<HTMLCanvasElement>('[data-after]')!;
+    const afterWrap = root.querySelector<HTMLElement>('[data-after-wrap]')!;
+    const splitLine = root.querySelector<HTMLElement>('[data-split-line]')!;
+    const splitInput = root.querySelector<HTMLInputElement>('[data-split-input]')!;
+    const rightLabel = root.querySelector<HTMLElement>('[data-right-label]')!;
+    const strengthInput = root.querySelector<HTMLInputElement>('[data-strength]')!;
+    const strengthVal = root.querySelector<HTMLElement>('[data-strength-val]')!;
+    const dlBtn = root.querySelector<HTMLButtonElement>('[data-download]')!;
+    const scoreEl = root.querySelector<HTMLElement>('[data-score]')!;
+    const sceneEl = root.querySelector<HTMLElement>('[data-scene]')!;
+    const metricsEl = root.querySelector<HTMLElement>('[data-metrics]')!;
+    const issuesEl = root.querySelector<HTMLElement>('[data-issues]')!;
+
+    const srcBuffer = document.createElement('canvas');
+
+    const updateSplit = () => {
+      const pct = Number(splitInput.value);
+      afterWrap.style.clipPath = `inset(0 0 0 ${pct}%)`;
+      splitLine.style.left = `${pct}%`;
+    };
+
+    const drawProcessed = () => {
+      if (!srcBuffer.width) return;
+      rightLabel.textContent = activePreset.short.toUpperCase();
+      renderPhonePresetToCanvas(srcBuffer, afterCanvas, activePreset.client, strength, 42);
+    };
+
+    const runAudit = () => {
+      const ctx = srcBuffer.getContext('2d', { willReadFrequently: true });
+      if (!ctx || !srcBuffer.width) return;
+      const res = auditImageData(ctx.getImageData(0, 0, srcBuffer.width, srcBuffer.height));
+      scoreEl.textContent = `${res.score}`;
+      scoreEl.style.color = res.score >= 80 ? '#4ade80' : res.score >= 55 ? '#fbbf24' : '#f87171';
+      sceneEl.textContent = isRu ? res.sceneLabelRu : res.sceneLabelEn;
+      const m = res.metrics;
+      metricsEl.innerHTML = [
+        ['p5 / p50 / p95', `${m.p5} / ${m.p50} / ${m.p95}`],
+        [isRu ? 'Тени <40' : 'Dark <40', `${m.d40}%`],
+        [isRu ? 'Пересвет ≥250' : 'Clipped ≥250', `${m.over}%`],
+        ['Sat S50 / S90', `${m.S50}% / ${m.S90}%`],
+        ['Lab b*', `${m.b > 0 ? '+' : ''}${m.b}`],
+        [isRu ? 'Резкость / Края' : 'Sharp / Edges', `${m.hf50} / ${m.edge}%`],
+      ]
+        .map(([k, v]) => `<div class="metric-kv"><span>${k}</span>${v}</div>`)
+        .join('');
+
+      issuesEl.innerHTML = res.issues.length
+        ? res.issues
+            .map(
+              (it) =>
+                `<div class="issue-item"><strong>${it.metric}=${it.actual}</strong> (${it.ref}) — ${isRu ? it.msgRu : it.msgEn}</div>`,
+            )
+            .join('')
+        : `<div class="issue-item" style="border-color:#4ade80;">${isRu ? 'Ключевые метрики попадают в эталонный коридор.' : 'Key metrics fall inside reference bounds.'}</div>`;
+    };
+
+    const loadImageElement = (img: HTMLImageElement) => {
+      const maxEdge = 960;
+      const scale = Math.min(1, maxEdge / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+      const w = Math.max(64, Math.round(img.naturalWidth * scale));
+      const h = Math.max(64, Math.round(img.naturalHeight * scale));
+      srcBuffer.width = w;
+      srcBuffer.height = h;
+      beforeCanvas.width = w;
+      beforeCanvas.height = h;
+      const sCtx = srcBuffer.getContext('2d', { willReadFrequently: true })!;
+      const bCtx = beforeCanvas.getContext('2d')!;
+      sCtx.drawImage(img, 0, 0, w, h);
+      bCtx.drawImage(img, 0, 0, w, h);
+      runAudit();
+      drawProcessed();
+    };
+
+    const loadFile = (file: File) => {
+      if (!file.type.startsWith('image/')) return;
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        loadImageElement(img);
+        URL.revokeObjectURL(url);
+      };
+      img.src = url;
+    };
+
+    drop.addEventListener('click', () => fileInput.click());
+    drop.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      drop.classList.add('dragover');
+    });
+    drop.addEventListener('dragleave', () => drop.classList.remove('dragover'));
+    drop.addEventListener('drop', (e) => {
+      e.preventDefault();
+      drop.classList.remove('dragover');
+      if (e.dataTransfer?.files?.[0]) loadFile(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files?.[0]) loadFile(fileInput.files[0]);
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-preset-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = presets.find((p) => p.id === btn.dataset.presetId);
+        if (!next) return;
+        activePreset = next;
+        root.querySelectorAll('.pill').forEach((el) => el.classList.remove('active'));
+        btn.classList.add('active');
+        drawProcessed();
+      });
+    });
+
+    strengthInput.addEventListener('input', () => {
+      strength = Number(strengthInput.value) / 100;
+      strengthVal.textContent = `${strengthInput.value}%`;
+      drawProcessed();
+    });
+
+    splitInput.addEventListener('input', updateSplit);
+
+    dlBtn.addEventListener('click', () => {
+      if (!afterCanvas.width) return;
+      const a = document.createElement('a');
+      a.download = `realphone-${activePreset.id}.jpg`;
+      a.href = afterCanvas.toDataURL('image/jpeg', activePreset.client.jpegQ);
+      a.click();
+    });
+
+    // Preload real 3D demo frame so visitors get instant value
+    const sample = new Image();
+    sample.onload = () => loadImageElement(sample);
+    sample.src = '/demos/cafe-original.jpg';
+    updateSplit();
+  });
+</script>

@@ -1,0 +1,6 @@
+# Friendly redirects & alias normalization
+/ru   /ru/   301
+/en   /en/   301
+/audit /en/tools/ai-photo-realism-audit/ 301
+/iphone /en/tools/iphone-look-filter/ 301
+/pricing /en/pricing/ 301
