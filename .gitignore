@@ -41,4 +41,7 @@ bot/.env
 bot_data/
 *.sqlite3
 .pytest_cache/
+bot-worker/node_modules/
+bot-worker/.wrangler/
+bot-worker/.dev.vars
 

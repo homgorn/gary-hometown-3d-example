@@ -1,0 +1,5 @@
+# RealPhone Lab optional heavy HTTP API worker (runs in Docker on VPS or Cloudflare Containers).
+-r requirements-realphone.txt
+fastapi>=0.115
+uvicorn[standard]>=0.32
+python-multipart>=0.0.18

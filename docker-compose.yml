@@ -1,0 +1,11 @@
+services:
+  realphone-api:
+    build: .
+    container_name: realphone-api
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      - REALPHONE_API_SECRET=${REALPHONE_API_SECRET:-change-me-strong-secret}
+      - MAX_VIDEO_SEC=15
+      - MAX_UPLOAD_BYTES=36700160

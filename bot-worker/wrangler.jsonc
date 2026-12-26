@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "realphone-bot",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-25",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "realphone-bot-db",
+      "database_id": "e8618250-3dd6-4694-9f81-56503cbc80ef"
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "realphone-bot.r00m.ru",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "WEB_APP_URL": "https://realphone.r00m.ru/tma/",
+    "WEB_SITE_URL": "https://realphone.r00m.ru",
+    "ALLOWED_ORIGINS": "https://realphone.r00m.ru,http://127.0.0.1:4321,http://127.0.0.1:4329",
+    "SIGNUP_BONUS_CREDITS": "3",
+    "PHOTO_HD_COST": "1",
+    "VIDEO_HD_COST": "5"
+  }
+}

@@ -1,0 +1,205 @@
+---
+import LiveStudio from '../components/LiveStudio.astro';
+import '../styles/global.css';
+
+const BOT_API_BASE = (import.meta.env.PUBLIC_BOT_API_URL || 'https://realphone-bot.r00m.ru').replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>RealPhone Lab — Telegram Mini App</title>
+    <meta name="description" content="RealPhone Lab Telegram Mini App: free zero-upload photo realism audit, 6 smartphone camera presets, and Telegram Stars packs." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+      .tma-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 14px;
+        background: #121417;
+        color: #f6f4ef;
+        border-bottom: 1px solid #262a30;
+        position: sticky;
+        top: 0;
+        z-index: 40;
+      }
+      .tma-packs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 14px;
+      }
+      @media (max-width: 680px) {
+        .tma-packs { grid-template-columns: 1fr; }
+      }
+      .tma-hidden { display: none !important; }
+    </style>
+  </head>
+  <body data-api={BOT_API_BASE}>
+    <header class="tma-bar">
+      <div class="brand" style="color:#f6f4ef;">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>RealPhone Lab</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="mono" style="font-size:0.82rem;background:#1f2329;padding:4px 8px;border-radius:6px;" id="tma-balance">⭐ —</span>
+        <div class="lang-switch" role="group" aria-label="Language" style="border-color:#353b44;">
+          <button type="button" id="tma-lang-en" style="border:0;background:transparent;color:#cbd5e1;padding:4px 8px;cursor:pointer;">EN</button>
+          <button type="button" id="tma-lang-ru" style="border:0;background:transparent;color:#cbd5e1;padding:4px 8px;cursor:pointer;">RU</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap" style="padding:14px 14px 36px;">
+      <h1 style="font-size:1.35rem;margin:0 0 8px;max-width:none;" id="tma-heading">RealPhone Lab Studio</h1>
+      <p class="muted" style="font-size:0.88rem;margin:0 0 12px;" id="tma-sub">
+        Zero-upload photo audit &amp; 6 calibrated smartphone presets right inside Telegram.
+      </p>
+
+      <div id="studio-en">
+        <LiveStudio lang="en" defaultPreset="iphone14_day" />
+      </div>
+      <div id="studio-ru" class="tma-hidden">
+        <LiveStudio lang="ru" defaultPreset="iphone14_day" />
+      </div>
+
+      <section class="card" style="margin-top:16px;">
+        <h2 style="font-size:1.1rem;margin:0 0 4px;" id="tma-packs-title">Telegram Stars Packs (HD &amp; Video)</h2>
+        <p class="muted" style="font-size:0.84rem;margin:0;" id="tma-packs-sub">
+          Optional one-time packs (no subscription). Browser previews stay free forever.
+        </p>
+        <div class="tma-packs">
+          <button type="button" class="btn" data-pack="starter_25">Starter · 25 HD · 150 ⭐</button>
+          <button type="button" class="btn btn-primary" data-pack="creator_100">Creator · 100 HD · 490 ⭐</button>
+          <button type="button" class="btn" data-pack="studio_300">Studio · 300 HD · 1290 ⭐</button>
+        </div>
+        <p class="meta-line" id="tma-status" style="margin:10px 0 0;"></p>
+      </section>
+    </main>
+
+    <script>
+      declare global {
+        interface Window {
+          Telegram?: {
+            WebApp?: {
+              initData: string;
+              initDataUnsafe?: { user?: { id?: number; language_code?: string } };
+              ready: () => void;
+              expand: () => void;
+              openInvoice: (url: string, cb?: (status: string) => void) => void;
+              showAlert: (message: string) => void;
+            };
+          };
+        }
+      }
+
+      const apiBase = document.body.dataset.api || '';
+      const tg = window.Telegram?.WebApp;
+      const params = new URLSearchParams(window.location.search);
+      const rawLang = params.get('lang') || tg?.initDataUnsafe?.user?.language_code || navigator.language || 'en';
+      let lang: 'en' | 'ru' = rawLang.toLowerCase().startsWith('ru') ? 'ru' : 'en';
+
+      const studioEn = document.getElementById('studio-en')!;
+      const studioRu = document.getElementById('studio-ru')!;
+      const heading = document.getElementById('tma-heading')!;
+      const sub = document.getElementById('tma-sub')!;
+      const packsTitle = document.getElementById('tma-packs-title')!;
+      const packsSub = document.getElementById('tma-packs-sub')!;
+      const balEl = document.getElementById('tma-balance')!;
+      const statusEl = document.getElementById('tma-status')!;
+      const btnEn = document.getElementById('tma-lang-en')!;
+      const btnRu = document.getElementById('tma-lang-ru')!;
+
+      function applyLang(next: 'en' | 'ru') {
+        lang = next;
+        document.documentElement.lang = next;
+        studioEn.classList.toggle('tma-hidden', next !== 'en');
+        studioRu.classList.toggle('tma-hidden', next !== 'ru');
+        btnEn.style.background = next === 'en' ? '#c84022' : 'transparent';
+        btnRu.style.background = next === 'ru' ? '#c84022' : 'transparent';
+        btnEn.style.color = next === 'en' ? '#fff' : '#cbd5e1';
+        btnRu.style.color = next === 'ru' ? '#fff' : '#cbd5e1';
+        heading.textContent = next === 'ru' ? 'Студия RealPhone Lab' : 'RealPhone Lab Studio';
+        sub.textContent =
+          next === 'ru'
+            ? 'Аудит реализма по 52 фото и 6 пресетов смартфона прямо внутри Telegram без загрузки на сервер.'
+            : 'Zero-upload 52-photo realism audit & 6 smartphone presets right inside Telegram.';
+        packsTitle.textContent = next === 'ru' ? 'Пакеты Telegram Stars (HD и видео)' : 'Telegram Stars Packs (HD & Video)';
+        packsSub.textContent =
+          next === 'ru'
+            ? 'Разовые пакеты без подписки. Превью в студии всегда бесплатно.'
+            : 'Optional one-time packs (no subscription). Studio previews stay free forever.';
+      }
+
+      btnEn.addEventListener('click', () => applyLang('en'));
+      btnRu.addEventListener('click', () => applyLang('ru'));
+      applyLang(lang);
+
+      async function loadBalance() {
+        if (!tg?.initData) {
+          balEl.textContent = lang === 'ru' ? 'Веб-превью' : 'Web preview';
+          return;
+        }
+        try {
+          const res = await fetch(`${apiBase}/api/me`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ initData: tg.initData }),
+          });
+          if (!res.ok) return;
+          const data = await res.json();
+          balEl.textContent = `${data.user.balance} ${lang === 'ru' ? 'кр.' : 'cr.'}`;
+        } catch {
+          statusEl.textContent = lang === 'ru' ? 'Не удалось загрузить баланс.' : 'Could not reach bot API.';
+        }
+      }
+
+      if (tg) {
+        tg.ready();
+        tg.expand();
+      }
+      loadBalance();
+
+      document.querySelectorAll<HTMLButtonElement>('[data-pack]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const packId = btn.dataset.pack!;
+          if (!tg?.initData) {
+            statusEl.textContent =
+              lang === 'ru'
+                ? 'Откройте студию из Telegram-бота для оплаты через Stars.'
+                : 'Open this Mini App from the Telegram bot to pay with Stars.';
+            return;
+          }
+          statusEl.textContent = lang === 'ru' ? 'Создаём счёт Stars…' : 'Creating Stars invoice…';
+          try {
+            const res = await fetch(`${apiBase}/api/create-invoice`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ initData: tg.initData, packId, lang }),
+            });
+            const data = await res.json();
+            if (!res.ok || !data.invoiceLink) {
+              statusEl.textContent = data.error || 'Invoice unavailable (set BOT_TOKEN on worker).';
+              return;
+            }
+            tg.openInvoice(data.invoiceLink, (status) => {
+              if (status === 'paid') {
+                statusEl.textContent = lang === 'ru' ? 'Оплачено! Обновляем баланс…' : 'Paid! Refreshing balance…';
+                setTimeout(loadBalance, 1500);
+              } else {
+                statusEl.textContent = `${lang === 'ru' ? 'Статус оплаты' : 'Payment status'}: ${status}`;
+              }
+            });
+          } catch {
+            statusEl.textContent = lang === 'ru' ? 'Ошибка сети при создании счёта.' : 'Network error creating invoice.';
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
