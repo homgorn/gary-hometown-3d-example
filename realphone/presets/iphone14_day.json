@@ -1,0 +1,27 @@
+{
+  "id": "iphone14_day",
+  "name_en": "iPhone 14 Pro Daylight",
+  "name_ru": "iPhone 14 Pro — Дневной",
+  "desc_en": "Crisp flagship phone look calibrated against real iPhone 14 Pro footage: subtle barrel distortion, tight 1.3px edge halos, gentle bloom, clean shot noise, and balanced local tone mapping.",
+  "desc_ru": "Флагманская картинка, откалиброванная по реальному iPhone 14 Pro: мягкая дисторсия, тонкий ореол резкости, деликатный блум, естественный шум матрицы и аккуратный HDR-тонмаппинг.",
+  "scene_type": "outdoor",
+  "default_iso": 64,
+  "default_shutter": 0.0012,
+  "default_ev": 0.0,
+  "default_ls": 0.17,
+  "jpeg_quality": 90,
+  "recompress_passes": 1,
+  "recompress_quality": 82,
+  "phone": {
+    "indoor_ev": [3.4, 4.6],
+    "lens": {"on": true, "distort": 0.006, "ca_px": 0.5, "vignette_ev": 0.3, "soft_center": 0.2, "soft_corner": 0.75},
+    "shake": {"on": true, "px": 0.6},
+    "glare": {"on": true, "strength": 0.85, "cap": 10.0, "bloom_px": [10, 40, 160, 420], "bloom_w": [0.010, 0.005, 0.003, 0.002]},
+    "sensor": {"on": true, "shot": 1.6e-05, "read_e": 5.0, "gain": 1.3, "chan": [1.7, 0.8, 1.5], "corr_px": 0.6, "temporal": 0.45, "corner": 0.35, "iso_k": 1.74, "clip": 6.0, "ccm": [[1.62, -0.52, -0.10], [-0.24, 1.50, -0.26], [0.0, -0.56, 1.56]]},
+    "nr": {"on": true, "luma": 2.4, "floor": 0.0035, "wide": 0.7, "keep": 0.4, "bright": 0.15, "iso": [80, 300], "chroma": 0.65, "chroma_eps": 0.0004, "blotch": 0.2},
+    "ltm": {"on": true, "radius": 0.07, "eps": 0.5, "shadow": 0.17, "highlight": 0.2, "pivot_lo": 0.5, "pivot_hi": 0.8, "max_from": 6.0, "black_from": 5.5, "black_to": 9.5, "black_keep": 0.9, "white_from": 2.2},
+    "tone": {"x_max": 6.0, "floor": [0.012, 0.032], "hue_keep": 0.35, "ev": [-7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 2.5, 3, 4, 5.06], "code": [0.0, 0.003, 0.012, 0.036, 0.088, 0.180, 0.318, 0.485, 0.672, 0.850, 0.915, 0.957, 0.992, 1.0]},
+    "color": {"on": true, "sat": 1.04, "blue": 1.12},
+    "sharpen": {"on": true, "r1": 0.8, "a1": 1.15, "r2": 2.6, "a2": 0.2, "core": 0.0034, "core_iso": 0.6, "lim_up": 0.18, "lim_dn": 0.15, "dark": 0.45, "grain": 0.9}
+  }
+}

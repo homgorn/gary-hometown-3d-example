@@ -1,0 +1,27 @@
+{
+  "id": "night_corridor",
+  "name_en": "Dim Corridor / Night ISO",
+  "name_ru": "Тёмный коридор / Высокий ISO",
+  "desc_en": "Authentic indoor low-light smartphone shot: lifted matte black floor (~10/255), visible ISO 1600 shot noise, chroma NR smear and subtle blotches, gentle indoor bloom, and soft shadow detail.",
+  "desc_ru": "Честный ночной или подъездный кадр на смартфон: приподнятый матовый чёрный (~10/255), живой шум ISO 1600, замыливание цветного шумодава и лёгкие пятна в тенях, мягкий блум.",
+  "scene_type": "indoor",
+  "default_iso": 1600,
+  "default_shutter": 0.02,
+  "default_ev": 0.0,
+  "default_ls": 0.42,
+  "jpeg_quality": 85,
+  "recompress_passes": 1,
+  "recompress_quality": 76,
+  "phone": {
+    "indoor_ev": [-1.0, 0.2],
+    "lens": {"on": true, "distort": 0.007, "ca_px": 0.7, "vignette_ev": 0.55, "soft_center": 0.35, "soft_corner": 0.95},
+    "shake": {"on": true, "px": 1.35},
+    "glare": {"on": true, "strength": 1.35, "cap": 10.0, "bloom_px": [12, 46, 170, 440], "bloom_w": [0.015, 0.008, 0.0045, 0.003]},
+    "sensor": {"on": true, "shot": 2.4e-05, "read_e": 7.5, "gain": 1.45, "chan": [1.85, 0.85, 1.7], "corr_px": 0.75, "temporal": 0.5, "corner": 0.55, "iso_k": 1.74, "clip": 5.5, "ccm": [[1.56, -0.46, -0.10], [-0.22, 1.48, -0.26], [0.0, -0.52, 1.52]]},
+    "nr": {"on": true, "luma": 3.4, "floor": 0.0055, "wide": 0.85, "keep": 0.32, "bright": 0.16, "iso": [120, 400], "chroma": 0.88, "chroma_eps": 0.0007, "blotch": 0.55},
+    "ltm": {"on": true, "radius": 0.08, "eps": 0.45, "shadow": 0.42, "highlight": 0.28, "pivot_lo": 0.35, "pivot_hi": 0.7, "max_from": 6.0, "black_from": 5.2, "black_to": 9.2, "black_keep": 0.82, "white_from": 2.0},
+    "tone": {"x_max": 6.0, "floor": [0.035, 0.042], "hue_keep": 0.32, "ev": [-7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 2.5, 3, 4, 5.06], "code": [0.0, 0.003, 0.012, 0.036, 0.088, 0.180, 0.318, 0.485, 0.672, 0.850, 0.915, 0.957, 0.992, 1.0]},
+    "color": {"on": true, "sat": 0.90, "blue": 1.05},
+    "sharpen": {"on": true, "r1": 0.9, "a1": 0.95, "r2": 3.0, "a2": 0.15, "core": 0.005, "core_iso": 0.7, "lim_up": 0.16, "lim_dn": 0.14, "dark": 0.32, "grain": 1.85}
+  }
+}

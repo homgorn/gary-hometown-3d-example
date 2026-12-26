@@ -1,0 +1,27 @@
+{
+  "id": "pixel8_walk",
+  "name_en": "Pixel 8 Handheld",
+  "name_ru": "Pixel 8 — С рук",
+  "desc_en": "Natural Pixel 8 video-frame character: slightly wider 1.8px edge transitions, cooler shadows, restrained saturation, light handheld motion blur, and minimal sharpening overshoot.",
+  "desc_ru": "Характер видеокадра Pixel 8: чуть более мягкие переходы границ (~1.8 px), более прохладные тени, сдержанная насыщенность, лёгкий смаз рук и минимум перешарпа.",
+  "scene_type": "outdoor",
+  "default_iso": 125,
+  "default_shutter": 0.005,
+  "default_ev": 0.0,
+  "default_ls": 0.24,
+  "jpeg_quality": 89,
+  "recompress_passes": 1,
+  "recompress_quality": 80,
+  "phone": {
+    "indoor_ev": [3.2, 4.4],
+    "lens": {"on": true, "distort": 0.008, "ca_px": 0.65, "vignette_ev": 0.35, "soft_center": 0.32, "soft_corner": 0.85},
+    "shake": {"on": true, "px": 1.1},
+    "glare": {"on": true, "strength": 0.9, "cap": 10.0, "bloom_px": [10, 40, 160, 420], "bloom_w": [0.009, 0.005, 0.003, 0.002]},
+    "sensor": {"on": true, "shot": 1.8e-05, "read_e": 5.5, "gain": 1.35, "chan": [1.65, 0.8, 1.55], "corr_px": 0.7, "temporal": 0.45, "corner": 0.4, "iso_k": 1.74, "clip": 6.0, "ccm": [[1.58, -0.48, -0.10], [-0.22, 1.48, -0.26], [-0.02, -0.54, 1.56]]},
+    "nr": {"on": true, "luma": 2.7, "floor": 0.004, "wide": 0.75, "keep": 0.35, "bright": 0.14, "iso": [80, 320], "chroma": 0.72, "chroma_eps": 0.00045, "blotch": 0.28},
+    "ltm": {"on": true, "radius": 0.075, "eps": 0.5, "shadow": 0.24, "highlight": 0.24, "pivot_lo": 0.45, "pivot_hi": 0.75, "max_from": 6.0, "black_from": 5.5, "black_to": 9.5, "black_keep": 0.88, "white_from": 2.0},
+    "tone": {"x_max": 6.0, "floor": [0.015, 0.036], "hue_keep": 0.38, "ev": [-7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 2.5, 3, 4, 5.06], "code": [0.0, 0.003, 0.012, 0.036, 0.088, 0.180, 0.318, 0.485, 0.672, 0.850, 0.915, 0.957, 0.992, 1.0]},
+    "color": {"on": true, "sat": 0.96, "blue": 1.08},
+    "sharpen": {"on": true, "r1": 0.95, "a1": 0.7, "r2": 2.8, "a2": 0.12, "core": 0.004, "core_iso": 0.65, "lim_up": 0.14, "lim_dn": 0.13, "dark": 0.4, "grain": 1.15}
+  }
+}

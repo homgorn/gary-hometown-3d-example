@@ -1,0 +1,27 @@
+{
+  "id": "subtle_raw",
+  "name_en": "Subtle Raw Realism",
+  "name_ru": "Деликатный Raw-реализм",
+  "desc_en": "Light finishing touch for Blender/Unreal renders and high-end AI product shots: removes sterile CGI perfection while preserving crisp resolution, true colors, and clean shadows.",
+  "desc_ru": "Лёгкий финиш для рендеров Blender/Unreal и аккуратных AI-снимков: снимает стерильность CGI, сохраняя высокую резкость, чистые тени и честный цвет.",
+  "scene_type": "outdoor",
+  "default_iso": 50,
+  "default_shutter": 0.001,
+  "default_ev": 0.0,
+  "default_ls": 0.12,
+  "jpeg_quality": 94,
+  "recompress_passes": 1,
+  "recompress_quality": 90,
+  "phone": {
+    "indoor_ev": [3.6, 4.8],
+    "lens": {"on": true, "distort": 0.003, "ca_px": 0.25, "vignette_ev": 0.18, "soft_center": 0.1, "soft_corner": 0.4},
+    "shake": {"on": false, "px": 0.0},
+    "glare": {"on": true, "strength": 0.55, "cap": 10.0, "bloom_px": [10, 40, 140], "bloom_w": [0.007, 0.0035, 0.002]},
+    "sensor": {"on": true, "shot": 1.0e-05, "read_e": 3.5, "gain": 1.1, "chan": [1.5, 0.8, 1.4], "corr_px": 0.5, "temporal": 0.4, "corner": 0.25, "iso_k": 1.4, "clip": 6.5, "ccm": [[1.50, -0.42, -0.08], [-0.18, 1.40, -0.22], [0.0, -0.48, 1.48]]},
+    "nr": {"on": true, "luma": 1.4, "floor": 0.0025, "wide": 0.6, "keep": 0.55, "bright": 0.1, "iso": [100, 350], "chroma": 0.45, "chroma_eps": 0.0003, "blotch": 0.08},
+    "ltm": {"on": true, "radius": 0.07, "eps": 0.5, "shadow": 0.12, "highlight": 0.15, "pivot_lo": 0.55, "pivot_hi": 0.85, "max_from": 6.0, "black_from": 5.5, "black_to": 9.5, "black_keep": 0.92, "white_from": 2.2},
+    "tone": {"x_max": 6.0, "floor": [0.008, 0.02], "hue_keep": 0.45, "ev": [-7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 2.5, 3, 4, 5.06], "code": [0.0, 0.003, 0.012, 0.036, 0.088, 0.180, 0.318, 0.485, 0.672, 0.850, 0.915, 0.957, 0.992, 1.0]},
+    "color": {"on": true, "sat": 0.98, "blue": 1.04},
+    "sharpen": {"on": true, "r1": 0.75, "a1": 0.5, "r2": 2.4, "a2": 0.08, "core": 0.003, "core_iso": 0.5, "lim_up": 0.12, "lim_dn": 0.1, "dark": 0.5, "grain": 0.55}
+  }
+}

@@ -1,0 +1,606 @@
+{
+  "source": "review/photo_stats.csv (CC BY 4.0, Gary 曹淦 — https://github.com/garycaogan/gary-hometown-3d)",
+  "total_photos": 52,
+  "categories": {
+    "doorway_backlight": {
+      "count": 7,
+      "metrics": {
+        "over": {
+          "min": 0.1,
+          "median": 3.1,
+          "max": 9.4
+        },
+        "d20": {
+          "min": 6.4,
+          "median": 48.7,
+          "max": 70.0
+        },
+        "d40": {
+          "min": 32.0,
+          "median": 67.4,
+          "max": 82.2
+        },
+        "p5": {
+          "min": 1.0,
+          "median": 2.0,
+          "max": 18.0
+        },
+        "p50": {
+          "min": 10.0,
+          "median": 20.0,
+          "max": 71.0
+        },
+        "p95": {
+          "min": 89.0,
+          "median": 164.0,
+          "max": 255.0
+        },
+        "S50": {
+          "min": 3.9,
+          "median": 17.3,
+          "max": 39.2
+        },
+        "S90": {
+          "min": 11.0,
+          "median": 37.3,
+          "max": 72.3
+        },
+        "C": {
+          "min": 1.1,
+          "median": 5.1,
+          "max": 9.8
+        },
+        "a": {
+          "min": 0.7,
+          "median": 1.2,
+          "max": 5.7
+        },
+        "b": {
+          "min": -0.7,
+          "median": 2.2,
+          "max": 8.1
+        },
+        "hf50": {
+          "min": 2.5,
+          "median": 11.0,
+          "max": 21.2
+        },
+        "edge": {
+          "min": 2.3,
+          "median": 5.0,
+          "max": 10.9
+        },
+        "empty": {
+          "min": 6.1,
+          "median": 48.8,
+          "max": 69.0
+        }
+      }
+    },
+    "indoor_hall": {
+      "count": 6,
+      "metrics": {
+        "over": {
+          "min": 0.2,
+          "median": 1.3,
+          "max": 11.4
+        },
+        "d20": {
+          "min": 5.2,
+          "median": 16.65,
+          "max": 33.9
+        },
+        "d40": {
+          "min": 12.2,
+          "median": 31.5,
+          "max": 45.8
+        },
+        "p5": {
+          "min": 7.0,
+          "median": 12.5,
+          "max": 19.0
+        },
+        "p50": {
+          "min": 54.0,
+          "median": 75.0,
+          "max": 123.0
+        },
+        "p95": {
+          "min": 167.0,
+          "median": 206.0,
+          "max": 242.0
+        },
+        "S50": {
+          "min": 13.7,
+          "median": 22.95,
+          "max": 26.7
+        },
+        "S90": {
+          "min": 39.2,
+          "median": 50.4,
+          "max": 80.8
+        },
+        "C": {
+          "min": 6.3,
+          "median": 10.7,
+          "max": 19.8
+        },
+        "a": {
+          "min": 0.5,
+          "median": 4.5,
+          "max": 16.8
+        },
+        "b": {
+          "min": 3.5,
+          "median": 6.65,
+          "max": 13.9
+        },
+        "hf50": {
+          "min": 11.0,
+          "median": 14.1,
+          "max": 72.0
+        },
+        "edge": {
+          "min": 6.7,
+          "median": 8.75,
+          "max": 22.5
+        },
+        "empty": {
+          "min": 0.0,
+          "median": 21.9,
+          "max": 29.7
+        }
+      }
+    },
+    "indoor_kitchen": {
+      "count": 4,
+      "metrics": {
+        "over": {
+          "min": 0.0,
+          "median": 1.95,
+          "max": 3.1
+        },
+        "d20": {
+          "min": 3.0,
+          "median": 16.25,
+          "max": 24.1
+        },
+        "d40": {
+          "min": 17.1,
+          "median": 25.7,
+          "max": 36.0
+        },
+        "p5": {
+          "min": 4.0,
+          "median": 7.0,
+          "max": 24.0
+        },
+        "p50": {
+          "min": 85.0,
+          "median": 86.5,
+          "max": 100.0
+        },
+        "p95": {
+          "min": 207.0,
+          "median": 215.5,
+          "max": 232.0
+        },
+        "S50": {
+          "min": 7.8,
+          "median": 15.5,
+          "max": 17.3
+        },
+        "S90": {
+          "min": 29.4,
+          "median": 31.75,
+          "max": 51.4
+        },
+        "C": {
+          "min": 5.8,
+          "median": 7.0,
+          "max": 10.9
+        },
+        "a": {
+          "min": -7.2,
+          "median": 0.45,
+          "max": 1.6
+        },
+        "b": {
+          "min": -1.1,
+          "median": 2.4,
+          "max": 11.6
+        },
+        "hf50": {
+          "min": 14.4,
+          "median": 20.25,
+          "max": 23.7
+        },
+        "edge": {
+          "min": 4.3,
+          "median": 6.05,
+          "max": 9.2
+        },
+        "empty": {
+          "min": 12.7,
+          "median": 25.5,
+          "max": 35.4
+        }
+      }
+    },
+    "outdoor_yard": {
+      "count": 7,
+      "metrics": {
+        "over": {
+          "min": 0.4,
+          "median": 2.9,
+          "max": 17.5
+        },
+        "d20": {
+          "min": 0.3,
+          "median": 5.2,
+          "max": 5.7
+        },
+        "d40": {
+          "min": 3.2,
+          "median": 12.7,
+          "max": 22.5
+        },
+        "p5": {
+          "min": 17.0,
+          "median": 19.0,
+          "max": 46.0
+        },
+        "p50": {
+          "min": 94.0,
+          "median": 124.0,
+          "max": 157.0
+        },
+        "p95": {
+          "min": 211.0,
+          "median": 227.0,
+          "max": 255.0
+        },
+        "S50": {
+          "min": 8.2,
+          "median": 18.8,
+          "max": 38.0
+        },
+        "S90": {
+          "min": 32.5,
+          "median": 37.6,
+          "max": 60.0
+        },
+        "C": {
+          "min": 5.7,
+          "median": 9.9,
+          "max": 23.4
+        },
+        "a": {
+          "min": -1.0,
+          "median": 1.7,
+          "max": 11.0
+        },
+        "b": {
+          "min": -3.8,
+          "median": 4.5,
+          "max": 10.0
+        },
+        "hf50": {
+          "min": 22.6,
+          "median": 40.2,
+          "max": 51.1
+        },
+        "edge": {
+          "min": 8.1,
+          "median": 14.7,
+          "max": 20.8
+        },
+        "empty": {
+          "min": 1.0,
+          "median": 8.0,
+          "max": 30.7
+        }
+      }
+    },
+    "ground_closeup": {
+      "count": 9,
+      "metrics": {
+        "over": {
+          "min": 0.0,
+          "median": 0.3,
+          "max": 2.7
+        },
+        "d20": {
+          "min": 0.0,
+          "median": 1.3,
+          "max": 7.3
+        },
+        "d40": {
+          "min": 0.1,
+          "median": 5.3,
+          "max": 15.3
+        },
+        "p5": {
+          "min": 17.0,
+          "median": 38.0,
+          "max": 82.0
+        },
+        "p50": {
+          "min": 97.0,
+          "median": 131.0,
+          "max": 145.0
+        },
+        "p95": {
+          "min": 173.0,
+          "median": 208.0,
+          "max": 219.0
+        },
+        "S50": {
+          "min": 4.3,
+          "median": 16.5,
+          "max": 43.5
+        },
+        "S90": {
+          "min": 27.5,
+          "median": 45.9,
+          "max": 73.7
+        },
+        "C": {
+          "min": 6.7,
+          "median": 14.5,
+          "max": 20.5
+        },
+        "a": {
+          "min": -8.6,
+          "median": -3.1,
+          "max": 8.0
+        },
+        "b": {
+          "min": -14.6,
+          "median": 8.3,
+          "max": 15.5
+        },
+        "hf50": {
+          "min": 8.0,
+          "median": 33.1,
+          "max": 103.8
+        },
+        "edge": {
+          "min": 11.6,
+          "median": 23.0,
+          "max": 31.6
+        },
+        "empty": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 3.7
+        }
+      }
+    },
+    "foliage_backlight": {
+      "count": 7,
+      "metrics": {
+        "over": {
+          "min": 0.7,
+          "median": 1.5,
+          "max": 7.2
+        },
+        "d20": {
+          "min": 0.0,
+          "median": 0.6,
+          "max": 5.9
+        },
+        "d40": {
+          "min": 0.2,
+          "median": 7.3,
+          "max": 16.3
+        },
+        "p5": {
+          "min": 18.0,
+          "median": 34.0,
+          "max": 59.0
+        },
+        "p50": {
+          "min": 90.0,
+          "median": 96.0,
+          "max": 102.0
+        },
+        "p95": {
+          "min": 188.0,
+          "median": 212.0,
+          "max": 255.0
+        },
+        "S50": {
+          "min": 11.0,
+          "median": 53.3,
+          "max": 62.4
+        },
+        "S90": {
+          "min": 32.2,
+          "median": 81.2,
+          "max": 83.5
+        },
+        "C": {
+          "min": 7.8,
+          "median": 28.3,
+          "max": 34.3
+        },
+        "a": {
+          "min": -22.1,
+          "median": -7.8,
+          "max": -0.2
+        },
+        "b": {
+          "min": 3.2,
+          "median": 21.1,
+          "max": 30.6
+        },
+        "hf50": {
+          "min": 7.4,
+          "median": 32.5,
+          "max": 78.5
+        },
+        "edge": {
+          "min": 6.6,
+          "median": 18.6,
+          "max": 24.4
+        },
+        "empty": {
+          "min": 0.0,
+          "median": 0.7,
+          "max": 7.3
+        }
+      }
+    },
+    "facade": {
+      "count": 7,
+      "metrics": {
+        "over": {
+          "min": 0.0,
+          "median": 3.1,
+          "max": 22.0
+        },
+        "d20": {
+          "min": 0.7,
+          "median": 2.8,
+          "max": 5.6
+        },
+        "d40": {
+          "min": 7.9,
+          "median": 10.1,
+          "max": 17.2
+        },
+        "p5": {
+          "min": 18.0,
+          "median": 27.0,
+          "max": 33.0
+        },
+        "p50": {
+          "min": 86.0,
+          "median": 115.0,
+          "max": 174.0
+        },
+        "p95": {
+          "min": 181.0,
+          "median": 224.0,
+          "max": 240.0
+        },
+        "S50": {
+          "min": 9.8,
+          "median": 15.3,
+          "max": 24.7
+        },
+        "S90": {
+          "min": 23.9,
+          "median": 41.6,
+          "max": 64.7
+        },
+        "C": {
+          "min": 5.4,
+          "median": 8.8,
+          "max": 13.6
+        },
+        "a": {
+          "min": -2.6,
+          "median": 0.2,
+          "max": 6.5
+        },
+        "b": {
+          "min": -7.2,
+          "median": 2.6,
+          "max": 9.0
+        },
+        "hf50": {
+          "min": 38.7,
+          "median": 48.1,
+          "max": 96.3
+        },
+        "edge": {
+          "min": 12.0,
+          "median": 18.5,
+          "max": 22.3
+        },
+        "empty": {
+          "min": 1.3,
+          "median": 9.0,
+          "max": 18.0
+        }
+      }
+    },
+    "wood_door": {
+      "count": 5,
+      "metrics": {
+        "over": {
+          "min": 0.5,
+          "median": 1.3,
+          "max": 9.0
+        },
+        "d20": {
+          "min": 1.7,
+          "median": 4.0,
+          "max": 7.4
+        },
+        "d40": {
+          "min": 7.9,
+          "median": 12.1,
+          "max": 15.9
+        },
+        "p5": {
+          "min": 6.0,
+          "median": 22.0,
+          "max": 32.0
+        },
+        "p50": {
+          "min": 69.0,
+          "median": 95.0,
+          "max": 122.0
+        },
+        "p95": {
+          "min": 172.0,
+          "median": 232.0,
+          "max": 254.0
+        },
+        "S50": {
+          "min": 10.2,
+          "median": 17.3,
+          "max": 30.6
+        },
+        "S90": {
+          "min": 34.1,
+          "median": 43.5,
+          "max": 49.0
+        },
+        "C": {
+          "min": 5.1,
+          "median": 8.4,
+          "max": 10.7
+        },
+        "a": {
+          "min": -0.3,
+          "median": 1.7,
+          "max": 5.8
+        },
+        "b": {
+          "min": 3.1,
+          "median": 6.7,
+          "max": 7.6
+        },
+        "hf50": {
+          "min": 36.1,
+          "median": 45.4,
+          "max": 66.6
+        },
+        "edge": {
+          "min": 14.0,
+          "median": 19.5,
+          "max": 20.2
+        },
+        "empty": {
+          "min": 0.0,
+          "median": 5.7,
+          "max": 6.9
+        }
+      }
+    }
+  }
+}

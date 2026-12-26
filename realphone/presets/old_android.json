@@ -1,0 +1,27 @@
+{
+  "id": "old_android",
+  "name_en": "2014 Budget Android",
+  "name_ru": "Бюджетный Android 2014",
+  "desc_en": "Stronger barrel distortion, corner CA, flatter shadows, noticeable oversharpened halos, heavier grain, and compressed 2010s mobile dynamic range.",
+  "desc_ru": "Выраженная дисторсия, хроматические аберрации по углам, более плоские тени, заметные ореолы шарпа, крупное зерно и узкий ДД смартфона 2014 года.",
+  "scene_type": "outdoor",
+  "default_iso": 400,
+  "default_shutter": 0.012,
+  "default_ev": -0.08,
+  "default_ls": 0.14,
+  "jpeg_quality": 74,
+  "recompress_passes": 2,
+  "recompress_quality": 66,
+  "phone": {
+    "indoor_ev": [2.2, 3.6],
+    "lens": {"on": true, "distort": 0.016, "ca_px": 1.3, "vignette_ev": 0.65, "soft_center": 0.48, "soft_corner": 1.35},
+    "shake": {"on": true, "px": 1.25},
+    "glare": {"on": true, "strength": 1.4, "cap": 9.0, "bloom_px": [12, 48, 180, 460], "bloom_w": [0.016, 0.008, 0.004, 0.003]},
+    "sensor": {"on": true, "shot": 2.9e-05, "read_e": 8.5, "gain": 1.55, "chan": [1.8, 0.85, 1.65], "corr_px": 0.85, "temporal": 0.45, "corner": 0.65, "iso_k": 1.74, "clip": 4.2, "ccm": [[1.52, -0.44, -0.08], [-0.20, 1.44, -0.24], [0.02, -0.50, 1.48]]},
+    "nr": {"on": true, "luma": 3.8, "floor": 0.006, "wide": 0.9, "keep": 0.28, "bright": 0.22, "iso": [60, 260], "chroma": 0.92, "chroma_eps": 0.0008, "blotch": 0.62},
+    "ltm": {"on": true, "radius": 0.085, "eps": 0.5, "shadow": 0.14, "highlight": 0.16, "pivot_lo": 0.6, "pivot_hi": 0.65, "max_from": 5.5, "black_from": 5.5, "black_to": 9.5, "black_keep": 0.92, "white_from": 2.0},
+    "tone": {"x_max": 6.0, "floor": [0.028, 0.048], "hue_keep": 0.30, "ev": [-7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 2.5, 3, 4, 5.06], "code": [0.0, 0.003, 0.012, 0.036, 0.088, 0.180, 0.318, 0.485, 0.672, 0.850, 0.915, 0.957, 0.992, 1.0]},
+    "color": {"on": true, "sat": 0.88, "blue": 0.96},
+    "sharpen": {"on": true, "r1": 1.1, "a1": 1.6, "r2": 3.2, "a2": 0.26, "core": 0.0055, "core_iso": 0.65, "lim_up": 0.26, "lim_dn": 0.22, "dark": 0.38, "grain": 2.1}
+  }
+}

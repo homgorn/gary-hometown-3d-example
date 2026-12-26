@@ -1,0 +1,27 @@
+{
+  "id": "messenger_2x",
+  "name_en": "Messenger Forwarded 2x",
+  "name_ru": "Переслано в мессенджере ×2",
+  "desc_en": "Authentic shared-on-Telegram/WhatsApp texture: natural phone optics, slight chroma subsampling bleed, double lossy JPEG re-encoding, and realistic softness that breaks sterile AI gloss.",
+  "desc_ru": "Ощущение фото, пересланного в Telegram/WhatsApp: естественная оптика телефона, двойное пережатие JPEG 4:2:0 и мягкость, убирающая стерильный пластик AI.",
+  "scene_type": "outdoor",
+  "default_iso": 200,
+  "default_shutter": 0.006,
+  "default_ev": 0.0,
+  "default_ls": 0.22,
+  "jpeg_quality": 76,
+  "recompress_passes": 3,
+  "recompress_quality": 68,
+  "phone": {
+    "indoor_ev": [2.8, 4.0],
+    "lens": {"on": true, "distort": 0.007, "ca_px": 0.6, "vignette_ev": 0.36, "soft_center": 0.35, "soft_corner": 0.9},
+    "shake": {"on": true, "px": 0.85},
+    "glare": {"on": true, "strength": 1.0, "cap": 10.0, "bloom_px": [10, 40, 160, 420], "bloom_w": [0.011, 0.006, 0.003, 0.002]},
+    "sensor": {"on": true, "shot": 1.8e-05, "read_e": 5.5, "gain": 1.35, "chan": [1.7, 0.8, 1.5], "corr_px": 0.68, "temporal": 0.45, "corner": 0.4, "iso_k": 1.74, "clip": 5.8, "ccm": [[1.60, -0.50, -0.10], [-0.24, 1.50, -0.26], [0.0, -0.54, 1.54]]},
+    "nr": {"on": true, "luma": 2.9, "floor": 0.0042, "wide": 0.75, "keep": 0.36, "bright": 0.16, "iso": [80, 320], "chroma": 0.8, "chroma_eps": 0.0005, "blotch": 0.3},
+    "ltm": {"on": true, "radius": 0.07, "eps": 0.5, "shadow": 0.22, "highlight": 0.22, "pivot_lo": 0.5, "pivot_hi": 0.8, "max_from": 6.0, "black_from": 5.5, "black_to": 9.5, "black_keep": 0.9, "white_from": 2.2},
+    "tone": {"x_max": 6.0, "floor": [0.016, 0.036], "hue_keep": 0.35, "ev": [-7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 2.5, 3, 4, 5.06], "code": [0.0, 0.003, 0.012, 0.036, 0.088, 0.180, 0.318, 0.485, 0.672, 0.850, 0.915, 0.957, 0.992, 1.0]},
+    "color": {"on": true, "sat": 0.95, "blue": 1.06},
+    "sharpen": {"on": true, "r1": 0.9, "a1": 1.05, "r2": 2.8, "a2": 0.18, "core": 0.004, "core_iso": 0.6, "lim_up": 0.19, "lim_dn": 0.16, "dark": 0.42, "grain": 1.25}
+  }
+}
