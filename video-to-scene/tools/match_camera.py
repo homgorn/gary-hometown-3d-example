@@ -12,6 +12,7 @@
 
 合格的标准：近处的东西差在画面宽度的 2% 以内，远处的墙角、柱子 3% 以内。个别点差得很远又怎么都压不下来，多半是 AI 把那个东西画歪了，
 把它的 weight 调小，别为了它把整个机位带偏。"""
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -28,8 +29,17 @@ SOFT = 0.012      # 误差以画面宽度的 1.2% 为一个单位，再大就按
 
 
 def load(path):
-    task = json.load(open(path, encoding="utf-8"))
-    img = cv2.imread(str(ROOT / task["image"]))
+    task_path = Path(path)
+    if not task_path.is_file():
+        raise FileNotFoundError(f"Task JSON not found: {task_path}")
+    task = json.load(open(task_path, encoding="utf-8"))
+    img_path = ROOT / task["image"]
+    if not img_path.is_file():
+        raise FileNotFoundError(f"Reference image not found: {img_path}")
+    buf = np.fromfile(str(img_path), dtype=np.uint8)
+    img = cv2.imdecode(buf, cv2.IMREAD_COLOR)
+    if img is None:
+        raise ValueError(f"Failed to decode image: {img_path}")
     task["size"] = img.shape[1::-1]
     return task, img
 
@@ -104,14 +114,20 @@ def show(task, q):
 
 def draw(task, img, q, out):
     rows, seen, _ = errors(task, q)
-    for row, at in zip(rows, seen):
+    for idx, (row, at) in enumerate(zip(rows, seen), start=1):
         u, v = [at[k] if row[2][k] is None else row[2][k] for k in (0, 1)]
         cv2.line(img, (int(u), int(v)), (int(at[0]), int(at[1])), (255, 255, 255), 1, cv2.LINE_AA)
         cv2.circle(img, (int(u), int(v)), 7, (80, 255, 80), 2, cv2.LINE_AA)
         cv2.drawMarker(img, (int(at[0]), int(at[1])), (60, 60, 255), cv2.MARKER_TILTED_CROSS, 13, 2, cv2.LINE_AA)
+        label = f"#{idx}"
+        cv2.putText(img, label, (int(u) + 9, int(v) - 6), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (0, 0, 0), 3, cv2.LINE_AA)
+        cv2.putText(img, label, (int(u) + 9, int(v) - 6), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (80, 255, 80), 1, cv2.LINE_AA)
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    cv2.imwrite(str(out), img, [cv2.IMWRITE_JPEG_QUALITY, 92])
+    ok, enc = cv2.imencode(out.suffix or ".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 92] if out.suffix.lower() in (".jpg", ".jpeg", "") else [])
+    if not ok:
+        raise RuntimeError(f"Failed to encode output image: {out}")
+    enc.tofile(str(out))
     print(out)
 
 
@@ -126,14 +142,21 @@ def drop_test(task):
 
 
 def main():
-    if len(sys.argv) < 2:
-        sys.exit(__doc__)
-    task, img = load(sys.argv[1])
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("task", help="Path to match JSON file (e.g. examples/cafe_match.json)")
+    ap.add_argument("--draw", help="Write annotated verification image with numbered points")
+    ap.add_argument("--drop", action="store_true", help="Leave-one-out stability check")
+    args = ap.parse_args()
+    try:
+        task, img = load(args.task)
+    except (FileNotFoundError, ValueError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        sys.exit(1)
     q = solve(task)
     show(task, q)
-    if "--draw" in sys.argv:
-        draw(task, img, q, sys.argv[sys.argv.index("--draw") + 1])
-    if "--drop" in sys.argv:
+    if args.draw:
+        draw(task, img, q, args.draw)
+    if args.drop:
         drop_test(task)
 
 

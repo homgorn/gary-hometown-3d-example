@@ -1,49 +1,52 @@
-# Old Home, Jiangnan
+# RealPhone Lab & Old Home in Jiangnan (English Guide)
 
-A 46-second single take: someone back in the village for the holidays gets up from the table, walks out into the yard, looks up at the persimmon tree, and walks back into the kitchen. It looks like casual phone footage. Every frame is a 3D scene rendered in Blender. Claude Opus 5.6 wrote all the code for the scene, the camera and the sound; no image or video generation model was used.
+[Hub](README.md) · [Русский](README.ru.md) · [中文原版](README.zh.md) · [Code Review](CODE_REVIEW.md)
 
-[**Watch it on X**](https://x.com/GaryAIytb/status/2135698097284194445) · [中文](README.md)
+This fork extends [garycaogan/gary-hometown-3d](https://github.com/garycaogan/gary-hometown-3d) with:
+1. **`realphone/`** — A standalone, CPU-first, MIT-licensed Python package turning upstream `post/phone.py` and `review/tools/stats.py` into an SDR photo (`.jpg/.png/.webp`), short video (`.mp4/.mov/.webm`), `.exr`, and quantitative **Realism Audit** engine with **6 calibrated presets**.
+2. **`web/`** — An Astro 5 static service site built for **Cloudflare Workers with Static Assets** (`realphone.r00m.ru`) featuring a **zero-upload browser studio**, real Python-generated before/after sliders, bilingual `/en/` + `/ru/` pages, and full SEO + **GEO** optimization (`llms.txt`, `llms-full.txt`, JSON-LD, `hreflang`, `robots.txt` allowing all AI search/retrieval crawlers).
+3. **`bot/`** — A decoupled **Telegram Bot** backend with SQLite ledger, idempotent **Telegram Stars (`XTR`)** billing, automatic credit refunds on failures, and 10-minute temp cleanup.
+4. **Windows & Cross-Platform Fixes** — [`bl.py`](bl.py) and [`v2s.py`](v2s.py) Python launchers, Unicode-safe image I/O, fixed `.rsplit('/review/')` Windows path bugs in `review/tools/`, fixed `post/README.md` broken link, and hardened `video-to-scene/tools/match_camera.py` (`argparse`, missing-file error, labeled `--draw`).
 
-![Preview](docs/images/preview.webp)
-
-**New in this repository:** [video-to-scene/](video-to-scene/README.en.md) takes the opposite route. It starts from an AI-generated video, solves the camera, and rebuilds the place as a 3D scene you can walk through and export to a game engine. It comes with a complete internet café and a simulated building collapse.
-
-![AI frame on the left, 3D scene on the right](docs/images/v2s_side.jpg)
-
-The rest of this page is about Old Home. This repository has the whole project: scene code, camera path, lighting, the phone-look post-processing, sound, and the scripts plus a step-by-step guide for rendering on several cloud GPUs. The code comments and most documents are in Chinese.
-
-## What we worked on
-
-- **The place.** An old farmhouse, kitchen, courtyard and persimmon tree in rural Zhejiang, more than 5,000 objects, built in Python. All the Chinese furniture and household things are our own models.
-- **Light measured against about fifty real photos.** Real shadows were nearly two stops lighter than ours, and slightly blue where ours were yellow. Fixing that made the biggest difference of all five versions.
-- **A phone, not an eye.** The exposure lags when you walk outside, then settles; there is sensor noise, smeary noise reduction, sharpening halos and compression, checked against real iPhone and Pixel footage.
-- **Rendering on nine cloud GPUs.** 1,380 frames in about three hours on preemptible T4s, which pick up where a reclaimed machine left off. GPU time came to about $34 including test renders; cross-region traffic is billed separately.
-- **Blind tests.** We mixed 12 evenly spaced frames with real phone photos and asked AI judges that had not worked on the film. They spotted all 12. What gave it away, and what is still wrong, is in [docs/我们做的调整.md](docs/我们做的调整.md) (Chinese). We have not tested it on people.
-
-## Run it
-
-You need Blender 5.2 LTS, Python 3.10+ and about 3 GB of disk space. It has run on macOS and Linux; Windows is untested.
+## Local Setup & CLI
 
 ```bash
-git clone https://github.com/garycaogan/gary-hometown-3d.git && cd gary-hometown-3d
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python tools/ph.py need          # Poly Haven assets, CC0, about 480 MB
-curl -LO https://github.com/garycaogan/gary-hometown-3d/releases/download/v1.0/scene-tex.zip && unzip -q scene-tex.zip
-
-# one small picture of the table first
-./bl preview --mods house_in,hall --cam 0,4.52,1.22 --look -0.03,3.65,0.98 --res 480x270 --spp 16 --out out/table.jpg
-# then frames from the film, with the whole scene
-./bl shots --frames 60,720,960 --res 960x540 --spp 64 --out out/shots
+pip install -r requirements-realphone.txt pytest
+python -m realphone presets --lang en
+python -m realphone photo input.jpg out.jpg --preset iphone14_day --strength 0.85 --compare cmp.jpg
+python -m realphone audit input.jpg --lang en --json
+python -m realphone video clip.mp4 out.mp4 --preset pixel8_walk --max-sec 15
 ```
 
-Set `BLENDER=/path/to/blender` if it is not found. Building the whole scene is tight on 16 GB of RAM; 1080p frames need close to 10 GB of VRAM. For the full film, follow [docs/云渲染.md](docs/云渲染.md) (Chinese, but the commands read on their own).
+For linear `.exr` frames (Blender Cycles), install `OpenEXR>=3.3` and run `python -m realphone exr frame.exr out.jpg` or use upstream `post/phone.py`.
 
-To just look around, download `laojia.blend` (916 MB, textures packed) from [Releases](https://github.com/garycaogan/gary-hometown-3d/releases), open it and press numpad 0.
+## Six Calibrated Presets
 
-## Licence and thanks
+- `iphone14_day` — Flagship daylight, subtle distortion, ~1.3px edge transition, gentle bloom.
+- `pixel8_walk` — Natural handheld 1080p look, cooler shadows, restrained saturation.
+- `night_corridor` — Dim indoor ISO 1600, matte lifted black floor (~10/255), chroma NR smear.
+- `messenger_2x` — Shared Telegram/WhatsApp triple-pass lossy JPEG 4:2:0 softness.
+- `old_android` — Stronger CA/vignette, crunchy halos, compressed 2010s dynamic range.
+- `subtle_raw` — Light optical finish preserving crisp resolution for Blender/Unreal portfolios.
 
-Code is MIT. The scene file, textures and documents are CC BY 4.0; see [LICENSE-场景和文档.md](LICENSE-场景和文档.md). Eight of the 34 sound recordings carry only an uploader's public-domain label, so the repository links to them instead of including any audio.
+## Upstream Blender 5.2 Workflows (Windows-Ready)
 
-Inspired by [backyard-pov](https://github.com/RezAIT00/agent-demos/tree/main/prompts/backyard-pov) by [Rez](https://x.com/RezAIT00). Thanks to Blender, Poly Haven, the Cleveland Museum of Art and the people who recorded the sounds; names are in [CREDITS.md](CREDITS.md).
+Download heavy scene files (`laojia.blend`, `scene-tex.zip`, `cafe.blend`, `cafe.glb`, `cafe-tex.zip`) from [upstream Releases](https://github.com/garycaogan/gary-hometown-3d/releases), then run:
 
-Made by [Gary 曹淦](https://github.com/garycaogan), [@GaryAIytb](https://x.com/GaryAIytb) on X.
+```bash
+python bl.py which
+python bl.py preview --mods house_in,hall --cam 0,4.52,1.22 --look -0.03,3.65,0.98 --res 480x270 --spp 16 --out out/table.jpg
+python v2s.py match examples/cafe_match.json --draw out/match.jpg
+```
+
+Note: Building and rendering full 1080p Cycles animations (1,380 frames) needs ~10 GB VRAM (cloud T4s cost Gary ~$11 final / ~$34 with tests). See [docs/en/adjustments-and-ruler.md](docs/en/adjustments-and-ruler.md) and [docs/云渲染.md](docs/云渲染.md).
+
+## Cloudflare Deployment & Telegram Bot
+
+- Web deploy guide: [docs/en/cloudflare-deploy.md](docs/en/cloudflare-deploy.md)
+- Telegram bot guide: [bot/README.md](bot/README.md)
+- SDD / Spec Kit docs: [`.specify/memory/constitution.md`](.specify/memory/constitution.md), [`specs/001-realphone-mvp/`](specs/001-realphone-mvp/spec.md), [`specs/002-cloudflare-web-seo-geo/`](specs/002-cloudflare-web-seo-geo/spec.md)
+
+## Credits & License
+
+Code is **MIT** ([LICENSE](LICENSE), `Copyright (c) 2026 Gary (曹淦)`). Scenes, textures, docs, `review/photo_stats.csv`, and demo frames are **CC BY 4.0** ([LICENSE-场景和文档.md](LICENSE-场景和文档.md)) — attribution: *«江南老家，Gary 曹淦» / «照着 AI 视频建三维，Gary 曹淦»*, https://github.com/garycaogan/gary-hometown-3d.

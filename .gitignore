@@ -32,3 +32,13 @@ __pycache__/
 *.glb
 *.npz
 *.zip
+# RealPhone Lab & Cloudflare web build artifacts
+web/node_modules/
+web/dist/
+web/.astro/
+web/.wrangler/
+bot/.env
+bot_data/
+*.sqlite3
+.pytest_cache/
+

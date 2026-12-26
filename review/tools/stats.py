@@ -3,11 +3,15 @@
  S     HSV 饱和度中位 / 90 分位   Ch Lab 彩度均值 / 95 分位   ab 平均色偏（a*红绿 b*黄蓝）
  hf    亮度高频能量（拉普拉斯标准差，按 64 块取中位 / 90 分位）    ent 局部梯度方向熵"""
 import sys, os, numpy as np, cv2
-sys.path.insert(0, __import__('os').path.abspath(__file__).rsplit('/review/', 1)[0] + '/tools')
+from pathlib import Path
+from PIL import Image, ImageOps
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
 def load(p, L=960):
-    if p.endswith('.exr'):
+    if str(p).endswith('.exr'):
         import exr, tonemap; im = (tonemap.tm(exr.read(p))[..., ::-1] * 255 + .5).astype('u1')
-    else: im = cv2.imread(p)
+    else:
+        im = np.asarray(ImageOps.exif_transpose(Image.open(p)).convert('RGB'))[..., ::-1].copy()
     h, w = im.shape[:2]; s = L / max(h, w); return cv2.resize(im, (round(w * s), round(h * s)), interpolation=cv2.INTER_AREA) if s < 1 else im
 def st(im):
     Y = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).astype('f4'); hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV); lab = cv2.cvtColor(im.astype('f4') / 255, cv2.COLOR_BGR2LAB); C = np.hypot(lab[..., 1], lab[..., 2])

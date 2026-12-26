@@ -1,6 +1,8 @@
 """52 张尺子照片全量一遍：review/photo_stats.csv，并按类打印区间"""
-import sys, os, csv, glob, cv2, numpy as np; sys.path.insert(0, os.path.dirname(__file__)); from stats import load, st
-B = os.path.abspath(__file__).rsplit('/review/', 1)[0]; D = B + '/ref/photos'; O = B + '/review/photo_stats.csv'; rows = []
+import sys, os, csv, glob, cv2, numpy as np
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent)); from stats import load, st
+B = Path(__file__).resolve().parents[2]; D = B / 'ref' / 'photos'; O = B / 'review' / 'photo_stats.csv'; rows = []
 def clut(im):
     g = cv2.GaussianBlur(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), (0, 0), 1.); e = cv2.Canny(g, 25, 70) > 0; b = 48; h, w = e.shape; t = np.array([e[y:y + b, x:x + b].mean() for y in range(0, h - b + 1, b) for x in range(0, w - b + 1, b)]); return e.mean() * 100, (t < .01).mean() * 100
 K = ['over', 'd20', 'd40', 'p5', 'p50', 'p95', 'S50', 'S90', 'C', 'a', 'b', 'hf50', 'edge', 'empty']

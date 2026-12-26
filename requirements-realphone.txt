@@ -1,0 +1,6 @@
+# Core RealPhone Lab runtime (CPU-only, SDR photo/video + Realism Audit).
+# OpenEXR is optional — only needed for `realphone exr` and Blender `post/phone.py`.
+numpy>=1.24
+scipy>=1.12
+opencv-python-headless>=4.8
+Pillow>=10

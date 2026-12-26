@@ -1,6 +1,8 @@
 """影子边界两侧的明暗和颜色差（贴着边取样，材质差互相抵掉）。
  v(图, x0,y0,x1,y1, 方向, 间隙, 厚度)：逐列/逐行找最陡的一处明暗跳变，取边两侧各一条，回中位数。坐标按图的宽 1920 算。"""
-import sys, cv2, numpy as np; sys.path.insert(0, __import__('os').path.abspath(__file__).rsplit('/review/', 1)[0] + '/tools')
+import sys, cv2, numpy as np
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
 W = np.array([.2126, .7152, .0722])
 def lin(p):
     if p.endswith('.exr'): import exr; return exr.read(p).astype('f4')
