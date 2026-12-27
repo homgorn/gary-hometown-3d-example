@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Walkable3DViewer from '../../../components/Walkable3DViewer.astro';
+import FaqList from '../../../components/FaqList.astro';
+import { absUrl, breadcrumbSchema, faqSchema, webAppSchema } from '../../../lib/seo';
+
+const faq = [
+  {
+    q: 'Which 3D and Gaussian Splatting formats can I drop into the viewer?',
+    a: 'You can drop .GLB, .GLTF, .PLY, .SPLAT, .SPZ, .KSPLAT, and .SOG files locally — plus optional companion *.lights.json files exported by gary-hometown-3d (video-to-scene). Powered by Three.js and World Labs Spark.',
+  },
+  {
+    q: 'Why does the built-in scene use procedural geometry instead of bundling the 60 MB cafe.glb?',
+    a: 'Cloudflare Workers Static Assets enforce a 25 MiB per-file cap. The built-in walkthrough loads instantaneously from the exact centimeter coordinates in video-to-scene/scene/cafe/blocks.py, and you can drag-and-drop the full 60 MB cafe.glb + cafe.lights.json locally from the upstream v1.1 Release with zero upload.',
+  },
+  {
+    q: 'How do you make photorealistic video scans walkable like a game?',
+    a: 'Production pipelines pair 3D Gaussian Splatting (.spz/.sog/.rad) for photoreal visuals with a simplified invisible collision proxy mesh for WASD movement, gravity, and wall-sliding.',
+  },
+];
+---
+<BaseLayout
+  title="Walkable 3D & Gaussian Splatting Viewer (.GLB / .SPZ / .PLY) | RealPhone Lab"
+  description="Free zero-upload browser 3D walkthrough viewer powered by Three.js + World Labs Spark. Walk inside the Jiangnan Café layout with WASD or drop any .GLB, .PLY, .SPZ, or .SPLAT file."
+  lang="en"
+  pathEn="/en/showcase/3d-viewer/"
+  pathRu="/ru/showcase/3d-prosmotr/"
+  schemas={[
+    webAppSchema('en', absUrl('/en/showcase/3d-viewer/')),
+    faqSchema(faq),
+    breadcrumbSchema([
+      { name: 'Home', url: '/en/' },
+      { name: '3D & 3DGS Viewer', url: '/en/showcase/3d-viewer/' },
+    ]),
+  ]}
+>
+  <section class="wrap hero">
+    <Breadcrumbs items={[{ name: 'Home', href: '/en/' }, { name: '3D & 3DGS Viewer' }]} />
+    <span class="eyebrow">Three.js + World Labs Spark · Zero-Upload WebGL2</span>
+    <h1>Walkable 3D &amp; Gaussian Splatting Viewer</h1>
+    <p class="lead">
+      Walk around inside the exact-coordinate Jiangnan Internet Café (<code>blocks.py</code>, Day / Late-Night lighting) using <strong>WASD</strong> and mouse drag — or drop any local <strong>.GLB, .GLTF, .PLY, .SPLAT, .SPZ</strong> file (plus optional <code>cafe.lights.json</code>).
+    </p>
+    <Walkable3DViewer lang="en" />
+  </section>
+
+  <section class="section">
+    <div class="wrap grid-2">
+      <div class="card">
+        <h2>Try the full 60 MB textured Café locally</h2>
+        <p class="muted">Download <code>cafe.glb</code> (60 MB) and <code>cafe.lights.json</code> (14 KB) from the upstream Release (CC BY 4.0, Gary 曹淦) and drop both files directly into the stage above.</p>
+        <a class="btn btn-primary" href="https://github.com/garycaogan/gary-hometown-3d/releases/tag/v1.1" target="_blank" rel="noopener">Open upstream v1.1 Release →</a>
+      </div>
+      <div class="card">
+        <h2>2026 Video-to-Walkable-3D Stack</h2>
+        <p class="muted">Want to turn your own room video or product photo into a walkable world? Our research covers <strong>Blender 5.3 native 3DGS</strong>, <strong>SuperSplat</strong>, <strong>PlayCanvas</strong>, <strong>TRELLIS.2 (MIT)</strong>, <strong>HunyuanWorld 2.0</strong>, and <strong>RealityScan 2.0</strong>.</p>
+        <a class="btn" href="https://github.com/homgorn/gary-hometown-3d-example/blob/main/docs/research/2026-12-walkable-3d-and-3dgs.md" target="_blank" rel="noopener">Read saved research &amp; roadmap →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>FAQ</h2>
+      <FaqList items={faq} />
+    </div>
+  </section>
+</BaseLayout>

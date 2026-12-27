@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Walkable3DViewer from '../../../components/Walkable3DViewer.astro';
+import FaqList from '../../../components/FaqList.astro';
+import { absUrl, breadcrumbSchema, faqSchema, webAppSchema } from '../../../lib/seo';
+
+const faq = [
+  {
+    q: 'Какие форматы 3D и Gaussian Splatting можно открыть?',
+    a: 'Перетащите локальные файлы .GLB, .GLTF, .PLY, .SPLAT, .SPZ, .KSPLAT или .SOG — плюс опциональный файл света *.lights.json из gary-hometown-3d (video-to-scene). Движок: Three.js + World Labs Spark.',
+  },
+  {
+    q: 'Почему по умолчанию открыта процедурная сцена, а не 60 МБ cafe.glb?',
+    a: 'У Cloudflare Workers Static Assets лимит 25 МБ на один файл. Встроенная прогулка мгновенно строится по реальным координатам из video-to-scene/scene/cafe/blocks.py, а полный 60 МБ cafe.glb + cafe.lights.json можно скачать с релиза и перетащить сюда локально без загрузки на сервер.',
+  },
+  {
+    q: 'Как делают фотореалистичные сцены из видео, чтобы ходить внутри как в игре?',
+    a: 'Используется гибрид: 3D Gaussian Splatting (.spz/.sog/.rad) даёт фотокачество, а невидимый упрощённый collision-mesh (пол и стены) обеспечивает WASD, гравитацию и коллизии.',
+  },
+];
+---
+<BaseLayout
+  title="Интерактивный 3D и 3DGS вьюер с ходьбой (GLB / SPZ / PLY) | RealPhone Lab"
+  description="Бесплатный браузерный 3D-просмотрщик на Three.js + World Labs Spark без загрузки на сервер: прогулка WASD по кафе из blocks.py или любой ваш .GLB, .PLY, .SPZ, .SPLAT."
+  lang="ru"
+  pathEn="/en/showcase/3d-viewer/"
+  pathRu="/ru/showcase/3d-prosmotr/"
+  schemas={[
+    webAppSchema('ru', absUrl('/ru/showcase/3d-prosmotr/')),
+    faqSchema(faq),
+    breadcrumbSchema([
+      { name: 'Главная', url: '/ru/' },
+      { name: '3D / 3DGS Просмотр', url: '/ru/showcase/3d-prosmotr/' },
+    ]),
+  ]}
+>
+  <section class="wrap hero">
+    <Breadcrumbs items={[{ name: 'Главная', href: '/ru/' }, { name: '3D / 3DGS Просмотр' }]} />
+    <span class="eyebrow">Three.js + World Labs Spark · WebGL2 без загрузки</span>
+    <h1>Интерактивный 3D и Gaussian Splatting просмотрщик</h1>
+    <p class="lead">
+      Походите внутри интернет-кафе Цзяннань по точным координатам (<code>blocks.py</code>, свет день / поздняя ночь) через <strong>WASD</strong> и мышь — или перетащите любой локальный <strong>.GLB, .GLTF, .PLY, .SPLAT, .SPZ</strong> (+ опционально <code>cafe.lights.json</code>).
+    </p>
+    <Walkable3DViewer lang="ru" />
+  </section>
+
+  <section class="section">
+    <div class="wrap grid-2">
+      <div class="card">
+        <h2>Полноразмерное кафе (60 МБ GLB) локально</h2>
+        <p class="muted">Скачайте <code>cafe.glb</code> (60 МБ) и <code>cafe.lights.json</code> (14 КБ) из оригинального релиза v1.1 (CC BY 4.0, Gary 曹淦) и перетащите оба файла прямо в окно выше.</p>
+        <a class="btn btn-primary" href="https://github.com/garycaogan/gary-hometown-3d/releases/tag/v1.1" target="_blank" rel="noopener">Открыть релиз v1.1 →</a>
+      </div>
+      <div class="card">
+        <h2>Дип-рисёрч 2026: видео → 3D-мир</h2>
+        <p class="muted">Как перевести своё видео или фото в фотореалистичный 3D: <strong>Blender 5.3 (нативный 3DGS)</strong>, <strong>SuperSplat</strong>, <strong>PlayCanvas</strong>, <strong>TRELLIS.2 (MIT)</strong>, <strong>HunyuanWorld 2.0</strong> и <strong>RealityScan 2.0</strong>.</p>
+        <a class="btn" href="https://github.com/homgorn/gary-hometown-3d-example/blob/main/docs/research/2026-12-walkable-3d-and-3dgs.md" target="_blank" rel="noopener">Читать сохранённый рисёрч →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Вопросы и ответы</h2>
+      <FaqList items={faq} />
+    </div>
+  </section>
+</BaseLayout>

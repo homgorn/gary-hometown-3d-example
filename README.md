@@ -8,7 +8,9 @@ A Windows-ready, bilingual (**EN + RU**) fork of [garycaogan/gary-hometown-3d](h
 | --- | --- | --- |
 | **[`realphone/`](realphone/)** | Standalone SDR photo (`.jpg/.png/.webp`), short video (`.mp4/.mov`), `.exr`, and 52-photo **Realism Audit** engine + 6 calibrated presets | Pure Python, NumPy, OpenCV, Pillow, optional `ffmpeg` / `OpenEXR` |
 | **[`web/`](web/)** | Bilingual **EN + RU** service site for **Cloudflare Workers Static Assets** (`realphone.r00m.ru`) with zero-upload browser studio, full SEO + **GEO** (`llms.txt`, JSON-LD, `hreflang`, all AI crawlers allowed) | Astro 5, TypeScript, Canvas 2D |
-| **[`bot/`](bot/)** | Offline-tested **Telegram Bot** core with SQLite credit ledger, idempotent **Telegram Stars (`XTR`)** billing, atomic failure refunds & 10-min TTL cleanup | Python + optional `aiogram 3` |
+| **[`bot-worker/`](bot-worker/)** | Serverless **Telegram Bot** + Mini App API (`grammY` + **Cloudflare D1** `realphone-bot-db` + **Stars `XTR`** + HMAC `initData` auth) — live at `realphone-bot.r00m.ru` | TypeScript, Cloudflare Workers Free |
+| **[`api/`](api/) & [`Dockerfile`](Dockerfile)** | Optional heavy Python HD/video HTTP backend (`ffmpeg` + bearer auth + TTL cleanup) for VPS or Cloudflare Containers | FastAPI, Docker |
+| **[`docs/wiki/`](docs/wiki/) & [`ROADMAP.md`](ROADMAP.md)** | Versioned Wiki, Dec 2026 [Walkable 3D & 3DGS research](docs/research/2026-12-walkable-3d-and-3dgs.md), and Options А / Б / В / Г roadmap | Markdown + D1 DB |
 | **[`bl.py`](bl.py) / [`v2s.py`](v2s.py)** | Cross-platform Windows / macOS / Linux Python launchers replacing upstream Bash-only `./bl` and `video-to-scene/v2s` | Python stdlib + Blender 5.2 LTS |
 | **[`.specify/`](.specify/) & [`specs/`](specs/)** | Spec-Driven Development (**GitHub Spec Kit**) constitution, monetization specs, plans, and TDD tasks | Spec Kit |
 

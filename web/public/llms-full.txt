@@ -41,6 +41,13 @@ python -m realphone video clip.mp4 out.mp4 --preset pixel8_walk --max-sec 15
 - **Creator Pack**: 100 HD photo exports (or 20 short clips) — 490 Telegram Stars (~$12–$19).
 - **Studio Pack**: 300 HD photo exports (or 60 short clips) — 1290 Telegram Stars.
 
+## Walkable 3D & 3D Gaussian Splatting Viewer
+- EN: `https://realphone.r00m.ru/en/showcase/3d-viewer/`
+- RU: `https://realphone.r00m.ru/ru/showcase/3d-prosmotr/`
+- Built with Three.js + World Labs Spark (`@sparkjsdev/spark`).
+- Loads an instant zero-asset built-in Jiangnan Internet Café from exact `video-to-scene/scene/cafe/blocks.py` coordinates (`7.0 × 12.2 × 2.75 m`, Day / Late-Night toggle, wall/floor collision, `WASD` + drag look + mobile D-pad).
+- Supports local drag-and-drop for `.GLB`, `.GLTF`, `.PLY`, `.SPLAT`, `.SPZ`, `.KSPLAT`, `.SOG`, and optional `*.lights.json` with zero server upload (bypassing the 25 MiB Workers Static Assets per-file limit).
+
 ## Frequently Asked Questions
 **Q: Is Realism Score a forensic AI detector?**
 A: No. It measures technical distance against the 52-photo Jiangnan smartphone reference ruler (brightness, shadows, Lab cast, saturation, sharpness, edge density). It guides artistic finishing and lighting fixes.

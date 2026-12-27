@@ -44,4 +44,5 @@ bot_data/
 bot-worker/node_modules/
 bot-worker/.wrangler/
 bot-worker/.dev.vars
+.wrangler/
 

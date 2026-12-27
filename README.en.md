@@ -41,6 +41,15 @@ python v2s.py match examples/cafe_match.json --draw out/match.jpg
 
 Note: Building and rendering full 1080p Cycles animations (1,380 frames) needs ~10 GB VRAM (cloud T4s cost Gary ~$11 final / ~$34 with tests). See [docs/en/adjustments-and-ruler.md](docs/en/adjustments-and-ruler.md) and [docs/云渲染.md](docs/云渲染.md).
 
+## Links & Roadmap
+
+- Live Site & Browser Studio: `https://realphone.r00m.ru/en/`
+- Walkable 3D & 3DGS Viewer (`WASD`, `.GLB`/`.SPZ`/`.PLY`): `https://realphone.r00m.ru/en/showcase/3d-viewer/`
+- Telegram Mini App: `https://realphone.r00m.ru/tma/`
+- Serverless Bot API (`grammY` + D1 `realphone-bot-db`): `https://realphone-bot.r00m.ru/api/health` · `/api/roadmap`
+- Deep Research (Dec 2026 Walkable 3D & 3DGS): [docs/research/2026-12-walkable-3d-and-3dgs.md](docs/research/2026-12-walkable-3d-and-3dgs.md)
+- Roadmap (Options А / Б / В / Г): [ROADMAP.md](ROADMAP.md) · Wiki: [docs/wiki/Home.md](docs/wiki/Home.md)
+
 ## Cloudflare Deployment & Telegram Bot
 
 - Web deploy guide: [docs/en/cloudflare-deploy.md](docs/en/cloudflare-deploy.md)

@@ -40,6 +40,15 @@ python v2s.py match examples/cafe_match.json --draw out/match.jpg
 
 Примечание: полный рендер 1380 кадров в Cycles 1080p требует ~10 ГБ VRAM (на 9 облачных T4 у автора вышло ~$11 за финал / ~$34 с тестами).
 
+## Живые ссылки, вики и роадмап
+
+- Сайт и браузерная студия: `https://realphone.r00m.ru/ru/`
+- Интерактивный 3D / 3DGS вьюер (`WASD`, `.GLB`/`.SPZ`/`.PLY`): `https://realphone.r00m.ru/ru/showcase/3d-prosmotr/`
+- Telegram Mini App: `https://realphone.r00m.ru/tma/`
+- Серверлесс-бот API (`grammY` + D1 `realphone-bot-db`): `https://realphone-bot.r00m.ru/api/health` · `/api/roadmap`
+- Дип-рисёрч (дек. 2026, видео → 3D с ходьбой и 3DGS): [docs/research/2026-12-walkable-3d-and-3dgs.md](docs/research/2026-12-walkable-3d-and-3dgs.md)
+- Роадмап (варианты А / Б / В / Г): [ROADMAP.md](ROADMAP.md) · Вики: [docs/wiki/Home.ru.md](docs/wiki/Home.ru.md)
+
 ## Документация и деплой
 
 - Разбор правок и линейка из 52 фото: [docs/ru/adjustments-and-ruler.md](docs/ru/adjustments-and-ruler.md)

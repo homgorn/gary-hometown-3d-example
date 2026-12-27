@@ -17,6 +17,7 @@
 - [Camera Presets](https://realphone.r00m.ru/en/presets/): Six calibrated presets (`iphone14-day`, `pixel8-walk`, `night-corridor`, `messenger-2x`, `old-android`, `subtle-raw`).
 - [Real Photo Light Ruler Guide](https://realphone.r00m.ru/en/guides/real-photo-light-ruler/): Empirical luminance, shadow, saturation, and sharpness tables from 52 real photographs.
 - [Pricing](https://realphone.r00m.ru/en/pricing/): Free browser studio & audit; Starter (150 Telegram Stars / ~$3–$5), Creator (490 Stars / ~$12–$19), Studio (1290 Stars).
+- [Walkable 3D & 3DGS Viewer](https://realphone.r00m.ru/en/showcase/3d-viewer/): Free browser walkthrough powered by Three.js + World Labs Spark — walk the Jiangnan Café (`WASD`) or drop local `.GLB`, `.PLY`, `.SPLAT`, `.SPZ`, `.SOG` files.
 - [FAQ](https://realphone.r00m.ru/en/faq/): Technical, pricing, privacy, and licensing answers.
 
 ## Tools & Pages (Russian)
@@ -24,6 +25,7 @@
 - [Аудит реализма фото](https://realphone.r00m.ru/ru/tools/audit-realnosti-foto/): Количественный разбор по 52 реальным снимкам.
 - [Эффект снято на iPhone](https://realphone.r00m.ru/ru/tools/effekt-iphone-na-foto/): Оптика, шум ISO, локальный тон-маппинг и мягкое сжатие.
 - [Линейка реальных фото (гайд)](https://realphone.r00m.ru/ru/guides/linejka-realnyh-foto/): Таблицы реальных замеров света, теней, цвета Lab и резкости.
+- [3D / 3DGS Вьюер с ходьбой](https://realphone.r00m.ru/ru/showcase/3d-prosmotr/): Бесплатная прогулка WASD по кафе из `blocks.py` и загрузка локальных `.GLB`, `.PLY`, `.SPLAT`, `.SPZ` на Three.js + Spark.
 - [Тарифы](https://realphone.r00m.ru/ru/pricing/): Бесплатный веб-аудит и превью; пакеты HD-экспорта и видео через Telegram Stars.
 
 ## Extended Reference

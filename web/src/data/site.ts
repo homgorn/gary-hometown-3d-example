@@ -11,17 +11,17 @@ export const NAV_LINKS: Record<Lang, { label: string; href: string }[]> = {
     { label: 'Studio', href: '/en/' },
     { label: 'Audit', href: '/en/tools/ai-photo-realism-audit/' },
     { label: 'Presets', href: '/en/presets/' },
+    { label: '3D Viewer', href: '/en/showcase/3d-viewer/' },
     { label: 'Light Ruler', href: '/en/guides/real-photo-light-ruler/' },
     { label: 'Pricing', href: '/en/pricing/' },
-    { label: 'FAQ', href: '/en/faq/' },
   ],
   ru: [
     { label: 'Студия', href: '/ru/' },
     { label: 'Аудит', href: '/ru/tools/audit-realnosti-foto/' },
     { label: 'Пресеты', href: '/ru/presets/' },
-    { label: 'Линейка фото', href: '/ru/guides/linejka-realnyh-foto/' },
+    { label: '3D-тур', href: '/ru/showcase/3d-prosmotr/' },
+    { label: 'Линейка', href: '/ru/guides/linejka-realnyh-foto/' },
     { label: 'Тарифы', href: '/ru/pricing/' },
-    { label: 'FAQ', href: '/ru/faq/' },
   ],
 };
 

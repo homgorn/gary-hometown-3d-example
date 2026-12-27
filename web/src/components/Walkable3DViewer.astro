@@ -1,0 +1,573 @@
+---
+import type { Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isRu = lang === 'ru';
+---
+
+<section class="viewer-shell" data-viewer3d data-lang={lang} aria-label={isRu ? 'Интерактивный 3D и 3DGS просмотрщик' : 'Interactive 3D & 3DGS Viewer'}>
+  <div class="viewer-toolbar">
+    <div class="viewer-btns">
+      <button type="button" class="pill active" data-mode="builtin">
+        {isRu ? 'Кафе (blocks.py)' : 'Café (blocks.py)'}
+      </button>
+      <button type="button" class="pill" data-light="day">
+        {isRu ? 'День / Вечер' : 'Day / Evening'}
+      </button>
+      <button type="button" class="pill" data-light="night">
+        {isRu ? 'Поздняя ночь' : 'Late Night'}
+      </button>
+      <button type="button" class="pill" data-reset>
+        {isRu ? 'Сброс позиции' : 'Reset Spawn'}
+      </button>
+      <label class="pill" style="cursor:pointer;background:#c84022;border-color:#c84022;color:#fff;">
+        {isRu ? 'Открыть .GLB / .SPZ / .PLY / .SPLAT' : 'Open .GLB / .SPZ / .PLY / .SPLAT'}
+        <input type="file" accept=".glb,.gltf,.ply,.splat,.spz,.ksplat,.sog,.json" multiple hidden data-open-file />
+      </label>
+    </div>
+    <div class="mono" style="font-size:0.76rem;color:#cbd5e1;" data-status>
+      {isRu ? 'Загрузка сцены…' : 'Loading scene…'}
+    </div>
+  </div>
+
+  <div class="viewer-stage" data-stage>
+    <div class="viewer-hud-top mono">
+      <span data-scene-label>{isRu ? 'Интернет-кафе Цзяннань · 7.0×12.2×2.75 м' : 'Jiangnan Internet Café · 7.0×12.2×2.75 m'}</span>
+      <span data-pos>x=0.0 y=1.55 z=0.0</span>
+    </div>
+
+    <div class="viewer-hud-help">
+      <span>
+        {isRu
+          ? 'WASD / Стрелки — ходьба · Зажмите мышь и тяните — обзор · Shift — шаг быстрее · Перетащите .glb/.spz/.ply/.splat прямо сюда'
+          : 'WASD / Arrows — walk · Drag mouse — look · Shift — sprint · Drop .glb/.spz/.ply/.splat right here'}
+      </span>
+    </div>
+
+    <div class="viewer-touch" aria-label={isRu ? 'Мобильное управление' : 'Touch controls'}>
+      <button type="button" data-move="forward" aria-label="Forward">▲</button>
+      <div style="display:flex;gap:6px;">
+        <button type="button" data-move="left" aria-label="Left">◀</button>
+        <button type="button" data-move="back" aria-label="Back">▼</button>
+        <button type="button" data-move="right" aria-label="Right">▶</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="viewer-footer-note">
+    <span>
+      {isRu
+        ? '100% локально в браузере (WebGL2 · Three.js + World Labs Spark). Файлы не загружаются на сервер — лимит 25 МБ Cloudflare обходится полностью.'
+        : '100% local in browser (WebGL2 · Three.js + World Labs Spark). Files never leave your device — zero upload latency or size caps.'}
+    </span>
+    <span class="mono" data-format-info>Three.js · Spark 3DGS</span>
+  </div>
+</section>
+
+<style>
+  .viewer-shell {
+    background: #121417;
+    color: #f6f4ef;
+    border-radius: 14px;
+    border: 1px solid #262a30;
+    overflow: hidden;
+  }
+  .viewer-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border-bottom: 1px solid #262a30;
+    background: #16191e;
+  }
+  .viewer-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .viewer-stage {
+    position: relative;
+    width: 100%;
+    height: min(68vh, 580px);
+    min-height: 360px;
+    background: #0c0e11;
+    cursor: grab;
+    touch-action: none;
+    overflow: hidden;
+  }
+  .viewer-stage.dragging { cursor: grabbing; }
+  .viewer-stage.drop-active { outline: 3px dashed #c84022; outline-offset: -6px; }
+  .viewer-stage :global(canvas) {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+  }
+  .viewer-hud-top {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.74rem;
+    color: #e2e8f0;
+    pointer-events: none;
+    z-index: 4;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  }
+  .viewer-hud-top span {
+    background: rgba(12, 14, 17, 0.76);
+    padding: 3px 8px;
+    border-radius: 5px;
+    text-shadow: none;
+  }
+  .viewer-hud-help {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    right: 12px;
+    font-size: 0.76rem;
+    color: #cbd5e1;
+    background: rgba(12, 14, 17, 0.72);
+    padding: 5px 10px;
+    border-radius: 6px;
+    pointer-events: none;
+    z-index: 4;
+    max-width: max-content;
+  }
+  .viewer-touch {
+    position: absolute;
+    right: 12px;
+    bottom: 46px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    z-index: 5;
+  }
+  .viewer-touch button {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(18, 20, 23, 0.72);
+    color: #f6f4ef;
+    font-size: 0.85rem;
+    cursor: pointer;
+    touch-action: none;
+  }
+  .viewer-touch button:active { background: #c84022; border-color: #c84022; }
+  .viewer-footer-note {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    font-size: 0.8rem;
+    color: #9ba3af;
+    background: #16191e;
+    border-top: 1px solid #262a30;
+  }
+</style>
+
+<script>
+  import * as THREE from 'three';
+  import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+  import { SparkRenderer, SplatMesh } from '@sparkjsdev/spark';
+
+  interface LampRow {
+    name: string;
+    type: string;
+    watt: number;
+    color: [number, number, number];
+    matrix: number[][];
+    size?: [number, number];
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-viewer3d]').forEach((root) => {
+    const isRu = root.dataset.lang === 'ru';
+    const stage = root.querySelector<HTMLElement>('[data-stage]')!;
+    const statusEl = root.querySelector<HTMLElement>('[data-status]')!;
+    const sceneLabelEl = root.querySelector<HTMLElement>('[data-scene-label]')!;
+    const posEl = root.querySelector<HTMLElement>('[data-pos]')!;
+    const fileInput = root.querySelector<HTMLInputElement>('[data-open-file]')!;
+    const formatInfoEl = root.querySelector<HTMLElement>('[data-format-info]')!;
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(stage.clientWidth, stage.clientHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    stage.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x101318);
+    scene.fog = new THREE.FogExp2(0x101318, 0.032);
+
+    const camera = new THREE.PerspectiveCamera(65, Math.max(1, stage.clientWidth) / Math.max(1, stage.clientHeight), 0.05, 500);
+    const spark = new SparkRenderer({ renderer });
+    scene.add(spark);
+
+    // Coordinate map: Blender Z-up (x, y, z) -> Three.js Y-up (x, z, -y)
+    const b2tBox = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number) => ({
+      sx: Math.abs(x1 - x0),
+      sy: Math.abs(z1 - z0),
+      sz: Math.abs(y1 - y0),
+      cx: (x0 + x1) * 0.5,
+      cy: (z0 + z1) * 0.5,
+      cz: -(y0 + y1) * 0.5,
+    });
+
+    const builtinGroup = new THREE.Group();
+    const customGroup = new THREE.Group();
+    const lampGroup = new THREE.Group();
+    const customLampGroup = new THREE.Group();
+    scene.add(builtinGroup, customGroup, lampGroup, customLampGroup);
+
+    const monitorMats: THREE.MeshStandardMaterial[] = [];
+    const ceilingLampMeshes: THREE.MeshStandardMaterial[] = [];
+
+    function addBox(parent: THREE.Object3D, coords: [number, number, number, number, number, number], mat: THREE.Material) {
+      const b = b2tBox(...coords);
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(b.sx, b.sy, b.sz), mat);
+      mesh.position.set(b.cx, b.cy, b.cz);
+      parent.add(mesh);
+      return mesh;
+    }
+
+    // Exact Jiangnan Internet Café layout from video-to-scene/scene/cafe/blocks.py
+    function buildBuiltinCafe() {
+      const H = 2.75;
+      const floorMat = new THREE.MeshStandardMaterial({ color: 0x3b3f46, roughness: 0.72, metalness: 0.05 });
+      const wallMat = new THREE.MeshStandardMaterial({ color: 0xc2b294, roughness: 0.92 });
+      const dadoMat = new THREE.MeshStandardMaterial({ color: 0x5c3624, roughness: 0.7 });
+      const ceilMat = new THREE.MeshStandardMaterial({ color: 0x262422, roughness: 0.95 });
+      const deskMat = new THREE.MeshStandardMaterial({ color: 0x8b6239, roughness: 0.58 });
+      const chairMat = new THREE.MeshStandardMaterial({ color: 0x4b1d1b, roughness: 0.65 });
+      const colMat = new THREE.MeshStandardMaterial({ color: 0x8e8372, roughness: 0.88 });
+      const crtMat = new THREE.MeshStandardMaterial({ color: 0xcac2ae, roughness: 0.62 });
+      const lcdMat = new THREE.MeshStandardMaterial({ color: 0x1a1d22, roughness: 0.45 });
+      const fridgeMat = new THREE.MeshStandardMaterial({ color: 0xe6f0ff, emissive: 0x5c8ad6, emissiveIntensity: 0.45, roughness: 0.25 });
+
+      addBox(builtinGroup, [0, -1.6, -0.1, 7.0, 10.6, 0], floorMat);
+      addBox(builtinGroup, [0, -1.6, H, 7.0, 10.6, H + 0.1], ceilMat);
+      addBox(builtinGroup, [-0.2, -1.6, 0, 0, 10.6, H], wallMat);
+      addBox(builtinGroup, [7.0, -1.6, 0, 7.2, 10.6, H], wallMat);
+      addBox(builtinGroup, [0, 10.6, 0, 7.0, 10.8, H], wallMat);
+      addBox(builtinGroup, [0, -1.8, 0, 7.0, -1.6, H], wallMat);
+      // Wainscoting dado strip
+      addBox(builtinGroup, [0.005, -1.6, 0, 0.03, 10.6, 1.1], dadoMat);
+      addBox(builtinGroup, [6.97, -1.6, 0, 6.995, 10.6, 1.1], dadoMat);
+      addBox(builtinGroup, [0, 10.57, 0, 7.0, 10.595, 1.1], dadoMat);
+      // Structural beam & pillar
+      addBox(builtinGroup, [0, 4.7, 2.45, 7.0, 5.3, H], colMat);
+      addBox(builtinGroup, [3.55, 5.15, 0, 4.10, 5.70, H], colMat);
+      // Subtle floor grid so motion reads crisp
+      const grid = new THREE.GridHelper(12.2, 24, 0x595e66, 0x2c3037);
+      grid.position.set(3.5, 0.004, -4.5);
+      builtinGroup.add(grid);
+
+      // Desks, counter, drink fridge
+      addBox(builtinGroup, [0.02, 0.25, 0.72, 0.80, 10.25, 0.75], deskMat);
+      addBox(builtinGroup, [2.75, 1.3, 0.72, 3.48, 9.3, 0.75], deskMat);
+      addBox(builtinGroup, [3.52, 1.3, 0.72, 4.25, 9.3, 0.75], deskMat);
+      addBox(builtinGroup, [6.20, 2.3, 0.72, 6.98, 9.3, 0.75], deskMat);
+      addBox(builtinGroup, [4.4, -0.6, 0, 6.6, 0.1, 1.10], deskMat);
+      addBox(builtinGroup, [3.3, -1.55, 0, 4.1, -0.95, 1.95], fridgeMat);
+      // Door frame silhouette
+      addBox(builtinGroup, [4.6, -1.62, 0, 6.0, -1.55, 2.2], new THREE.MeshStandardMaterial({ color: 0x212936, emissive: 0x162436, emissiveIntensity: 0.4 }));
+
+      // West row (10 seats, CRT at index 2 per blocks.py!)
+      const palette = [0x3b82f6, 0x22c55e, 0xf59e0b, 0x8b5cf6, 0x38bdf8, 0xef4444];
+      for (let i = 0; i < 10; i++) {
+        const sy = 0.75 + i;
+        addBox(builtinGroup, [0.20, sy - 0.22, 0.82, i === 2 ? 0.52 : 0.42, sy + 0.22, 1.20], i === 2 ? crtMat : lcdMat);
+        const scrMat = new THREE.MeshStandardMaterial({ color: 0x111111, emissive: palette[i % palette.length], emissiveIntensity: 1.35, roughness: 0.2 });
+        monitorMats.push(scrMat);
+        addBox(builtinGroup, [i === 2 ? 0.521 : 0.421, sy - 0.19, 0.85, i === 2 ? 0.535 : 0.435, sy + 0.19, 1.17], scrMat);
+        addBox(builtinGroup, [0.92, sy - 0.27, 0.42, 1.45, sy + 0.27, 0.50], chairMat);
+        addBox(builtinGroup, [1.36, sy - 0.24, 0.50, 1.45, sy + 0.24, 1.12], chairMat);
+      }
+
+      // Middle row (8 seats)
+      for (let i = 0; i < 8; i++) {
+        const sy = 1.8 + i;
+        addBox(builtinGroup, [3.00, sy - 0.22, 0.82, 3.10, sy + 0.22, 1.18], lcdMat);
+        const scrMat = new THREE.MeshStandardMaterial({ color: 0x111111, emissive: palette[(i + 2) % palette.length], emissiveIntensity: 1.2, roughness: 0.2 });
+        monitorMats.push(scrMat);
+        addBox(builtinGroup, [2.98, sy - 0.19, 0.85, 2.999, sy + 0.19, 1.15], scrMat);
+        addBox(builtinGroup, [2.05, sy - 0.27, 0.42, 2.58, sy + 0.27, 0.50], chairMat);
+        addBox(builtinGroup, [2.05, sy - 0.24, 0.50, 2.14, sy + 0.24, 1.12], chairMat);
+      }
+
+      // Ceiling fluorescent fixtures
+      for (const yPos of [1.2, 4.0, 7.2, 9.5]) {
+        for (const xPos of [1.8, 5.2]) {
+          const lm = new THREE.MeshStandardMaterial({ color: 0xfff3d8, emissive: 0xffdfab, emissiveIntensity: 1.5 });
+          ceilingLampMeshes.push(lm);
+          addBox(builtinGroup, [xPos - 0.55, yPos - 0.08, H - 0.04, xPos + 0.55, yPos + 0.08, H], lm);
+        }
+      }
+    }
+
+    function applyLighting(mode: 'day' | 'night') {
+      lampGroup.clear();
+      const isNight = mode === 'night';
+      const hemi = new THREE.HemisphereLight(isNight ? 0x2d4570 : 0xdde8ff, isNight ? 0x1a1510 : 0x5c4a38, isNight ? 0.45 : 1.05);
+      lampGroup.add(hemi);
+      for (const [i, yPos] of [1.2, 4.0, 7.2, 9.5].entries()) {
+        const power = isNight ? (i === 1 ? 6.0 : 1.6) : 14.0;
+        const pLight = new THREE.PointLight(isNight ? 0x9ab8ff : 0xffdfb0, power, 14, 1.6);
+        pLight.position.set(2.6, 2.55, -yPos);
+        lampGroup.add(pLight);
+      }
+      ceilingLampMeshes.forEach((m, idx) => {
+        m.emissiveIntensity = isNight ? (idx % 3 === 0 ? 0.9 : 0.12) : 1.5;
+      });
+      monitorMats.forEach((m) => {
+        m.emissiveIntensity = isNight ? 2.4 : 1.25;
+      });
+      renderer.toneMappingExposure = isNight ? 0.85 : 1.05;
+      scene.background = new THREE.Color(isNight ? 0x090b10 : 0x161b24);
+      root.querySelectorAll<HTMLButtonElement>('[data-light]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.light === mode);
+      });
+    }
+
+    buildBuiltinCafe();
+    applyLighting('day');
+
+    // Walk state (Blender cafe spawn near south end looking north down west row)
+    let isBuiltin = true;
+    let spawn = { pos: new THREE.Vector3(1.85, 1.55, -0.4), yaw: 0.22, pitch: -0.08 };
+    let bounds = { minX: 0.28, maxX: 6.72, minZ: -10.25, maxZ: 1.32, minY: 0.6, maxY: 2.5 };
+    let yaw = spawn.yaw;
+    let pitch = spawn.pitch;
+    let activeUrls: string[] = [];
+
+    function resetSpawn() {
+      camera.position.copy(spawn.pos);
+      yaw = spawn.yaw;
+      pitch = spawn.pitch;
+      camera.rotation.order = 'YXZ';
+      camera.rotation.y = yaw;
+      camera.rotation.x = pitch;
+    }
+    resetSpawn();
+
+    // Movement & look handlers
+    const keys = new Set<string>();
+    const touchMove = new Set<string>();
+    window.addEventListener('keydown', (e) => {
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
+        if (document.activeElement === document.body || stage.contains(document.activeElement)) {
+          e.preventDefault();
+        }
+      }
+      keys.add(e.code);
+    });
+    window.addEventListener('keyup', (e) => keys.delete(e.code));
+
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+    stage.addEventListener('pointerdown', (e) => {
+      if ((e.target as HTMLElement).closest('.viewer-touch')) return;
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      stage.classList.add('dragging');
+    });
+    window.addEventListener('pointerup', () => {
+      dragging = false;
+      stage.classList.remove('dragging');
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      yaw -= dx * 0.0045;
+      pitch = Math.max(-1.42, Math.min(1.42, pitch - dy * 0.0045));
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-move]').forEach((btn) => {
+      const dir = btn.dataset.move!;
+      const on = (e: Event) => { e.preventDefault(); touchMove.add(dir); };
+      const off = () => touchMove.delete(dir);
+      btn.addEventListener('pointerdown', on);
+      btn.addEventListener('pointerup', off);
+      btn.addEventListener('pointerleave', off);
+      btn.addEventListener('pointercancel', off);
+    });
+
+    function clearCustom() {
+      customGroup.clear();
+      customLampGroup.clear();
+      activeUrls.forEach((u) => URL.revokeObjectURL(u));
+      activeUrls = [];
+    }
+
+    function applyLightsJson(lamps: LampRow[]) {
+      customLampGroup.clear();
+      const hemi = new THREE.HemisphereLight(0xdce8ff, 0x3a322a, 0.55);
+      customLampGroup.add(hemi);
+      for (const row of lamps.slice(0, 24)) {
+        const m = row.matrix;
+        const bx = m[0]?.[3] ?? 0;
+        const by = m[1]?.[3] ?? 0;
+        const bz = m[2]?.[3] ?? 2;
+        const col = new THREE.Color(row.color?.[0] ?? 1, row.color?.[1] ?? 1, row.color?.[2] ?? 1);
+        const intensity = Math.max(0.2, Math.min(30, (row.watt || 20) * 0.08));
+        const pt = new THREE.PointLight(col, intensity, 18, 1.5);
+        pt.position.set(bx, bz, -by);
+        customLampGroup.add(pt);
+      }
+    }
+
+    async function loadUserFiles(fileList: FileList | File[]) {
+      const files = Array.from(fileList);
+      const sceneFile = files.find((f) => /\.(glb|gltf|ply|splat|spz|ksplat|sog)$/i.test(f.name));
+      const lightsFile = files.find((f) => /\.json$/i.test(f.name));
+
+      if (lightsFile && !sceneFile) {
+        const txt = await lightsFile.text();
+        applyLightsJson(JSON.parse(txt));
+        statusEl.textContent = isRu ? `Загружены лампы: ${lightsFile.name}` : `Loaded lights: ${lightsFile.name}`;
+        return;
+      }
+      if (!sceneFile) {
+        statusEl.textContent = isRu ? 'Поддерживаются .glb .gltf .ply .splat .spz .ksplat .sog .json' : 'Supported: .glb .gltf .ply .splat .spz .ksplat .sog .json';
+        return;
+      }
+
+      clearCustom();
+      builtinGroup.visible = false;
+      lampGroup.visible = false;
+      customGroup.visible = true;
+      customLampGroup.visible = true;
+      isBuiltin = false;
+      statusEl.textContent = isRu ? `Загрузка ${sceneFile.name}…` : `Loading ${sceneFile.name}…`;
+
+      const url = URL.createObjectURL(sceneFile);
+      activeUrls.push(url);
+      const ext = sceneFile.name.split('.').pop()?.toLowerCase() || '';
+
+      try {
+        if (ext === 'glb' || ext === 'gltf') {
+          const loader = new GLTFLoader();
+          const gltf = await loader.loadAsync(url);
+          customGroup.add(gltf.scene);
+          const box = new THREE.Box3().setFromObject(gltf.scene);
+          const center = box.getCenter(new THREE.Vector3());
+          const size = box.getSize(new THREE.Vector3());
+          spawn = { pos: new THREE.Vector3(center.x, Math.max(1.5, box.min.y + 1.55), center.z + Math.max(2, size.z * 0.35)), yaw: 0, pitch: -0.05 };
+          bounds = { minX: -200, maxX: 200, minZ: -200, maxZ: 200, minY: -50, maxY: 100 };
+          customLampGroup.add(new THREE.HemisphereLight(0xf1f5f9, 0x334155, 1.1));
+          const dir = new THREE.DirectionalLight(0xfff1dc, 1.2);
+          dir.position.set(6, 10, 8);
+          customLampGroup.add(dir);
+          formatInfoEl.textContent = `GLB · ${(sceneFile.size / 1e6).toFixed(1)} MB`;
+        } else {
+          const splat = new SplatMesh({ url });
+          splat.quaternion.set(1, 0, 0, 0); // Flip standard OpenCV/PLY Y-down to Three.js Y-up
+          customGroup.add(splat);
+          spawn = { pos: new THREE.Vector3(0, 0.4, 3.2), yaw: 0, pitch: 0 };
+          bounds = { minX: -200, maxX: 200, minZ: -200, maxZ: 200, minY: -50, maxY: 100 };
+          formatInfoEl.textContent = `Spark 3DGS (${ext.toUpperCase()}) · ${(sceneFile.size / 1e6).toFixed(1)} MB`;
+        }
+        if (lightsFile) {
+          applyLightsJson(JSON.parse(await lightsFile.text()));
+        }
+        sceneLabelEl.textContent = sceneFile.name;
+        statusEl.textContent = isRu ? `Готово: ${sceneFile.name}` : `Ready: ${sceneFile.name}`;
+        resetSpawn();
+      } catch (err) {
+        statusEl.textContent = `${isRu ? 'Ошибка чтения файла' : 'Failed to load file'}: ${err instanceof Error ? err.message : String(err)}`;
+      }
+    }
+
+    root.querySelector<HTMLButtonElement>('[data-mode="builtin"]')?.addEventListener('click', () => {
+      clearCustom();
+      builtinGroup.visible = true;
+      lampGroup.visible = true;
+      isBuiltin = true;
+      spawn = { pos: new THREE.Vector3(1.85, 1.55, -0.4), yaw: 0.22, pitch: -0.08 };
+      bounds = { minX: 0.28, maxX: 6.72, minZ: -10.25, maxZ: 1.32, minY: 0.6, maxY: 2.5 };
+      sceneLabelEl.textContent = isRu ? 'Интернет-кафе Цзяннань · 7.0×12.2×2.75 м' : 'Jiangnan Internet Café · 7.0×12.2×2.75 m';
+      formatInfoEl.textContent = 'Three.js · Spark 3DGS';
+      statusEl.textContent = isRu ? 'Встроенная сцена активна' : 'Built-in scene ready';
+      resetSpawn();
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-light]').forEach((b) => {
+      b.addEventListener('click', () => applyLighting(b.dataset.light as 'day' | 'night'));
+    });
+    root.querySelector<HTMLButtonElement>('[data-reset]')?.addEventListener('click', resetSpawn);
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files?.length) loadUserFiles(fileInput.files);
+    });
+
+    stage.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      stage.classList.add('drop-active');
+    });
+    stage.addEventListener('dragleave', () => stage.classList.remove('drop-active'));
+    stage.addEventListener('drop', (e) => {
+      e.preventDefault();
+      stage.classList.remove('drop-active');
+      if (e.dataTransfer?.files?.length) loadUserFiles(e.dataTransfer.files);
+    });
+
+    const onResize = () => {
+      const w = Math.max(1, stage.clientWidth);
+      const h = Math.max(1, stage.clientHeight);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    };
+    window.addEventListener('resize', onResize);
+
+    statusEl.textContent = isRu ? 'Готово — используйте WASD' : 'Ready — use WASD';
+    let lastTime = performance.now();
+    const forward = new THREE.Vector3();
+    const right = new THREE.Vector3();
+
+    renderer.setAnimationLoop((now) => {
+      const dt = Math.min(0.05, (now - lastTime) * 0.001);
+      lastTime = now;
+      camera.rotation.order = 'YXZ';
+      camera.rotation.y = yaw;
+      camera.rotation.x = pitch;
+
+      const sprint = keys.has('ShiftLeft') || keys.has('ShiftRight') ? 2.1 : 1.0;
+      const speed = (isBuiltin ? 2.8 : 4.2) * sprint * dt;
+      forward.set(-Math.sin(yaw), 0, -Math.cos(yaw));
+      right.set(Math.cos(yaw), 0, -Math.sin(yaw));
+
+      if (keys.has('KeyW') || keys.has('ArrowUp') || touchMove.has('forward')) camera.position.addScaledVector(forward, speed);
+      if (keys.has('KeyS') || keys.has('ArrowDown') || touchMove.has('back')) camera.position.addScaledVector(forward, -speed);
+      if (keys.has('KeyD') || keys.has('ArrowRight') || touchMove.has('right')) camera.position.addScaledVector(right, speed);
+      if (keys.has('KeyA') || keys.has('ArrowLeft') || touchMove.has('left')) camera.position.addScaledVector(right, -speed);
+      if (keys.has('KeyE')) camera.position.y += speed;
+      if (keys.has('KeyQ')) camera.position.y -= speed;
+
+      // Bounding collision inside room / floor clamp
+      camera.position.x = Math.max(bounds.minX, Math.min(bounds.maxX, camera.position.x));
+      camera.position.z = Math.max(bounds.minZ, Math.min(bounds.maxZ, camera.position.z));
+      camera.position.y = Math.max(bounds.minY, Math.min(bounds.maxY, camera.position.y));
+
+      posEl.textContent = `x=${camera.position.x.toFixed(1)} y=${camera.position.y.toFixed(2)} z=${camera.position.z.toFixed(1)}`;
+      renderer.render(scene, camera);
+    });
+  });
+</script>

@@ -228,6 +228,28 @@ export default {
       );
     }
 
+    if (url.pathname === "/api/roadmap" && request.method === "GET") {
+      try {
+        const [roadmap, research, scenes] = await Promise.all([
+          env.DB.prepare("SELECT * FROM roadmap_items ORDER BY phase, id").all(),
+          env.DB.prepare("SELECT * FROM research_docs ORDER BY updated_at DESC, id").all(),
+          env.DB.prepare("SELECT * FROM viewer_scenes ORDER BY is_builtin DESC, id").all(),
+        ]);
+        return json(
+          {
+            ok: true,
+            roadmap: roadmap.results,
+            research: research.results,
+            scenes: scenes.results,
+          },
+          200,
+          cors,
+        );
+      } catch (err) {
+        return json({ ok: false, error: err instanceof Error ? err.message : "db_error" }, 500, cors);
+      }
+    }
+
     // Mini App: get user profile & credit balance (HMAC verified)
     if (url.pathname === "/api/me" && request.method === "POST") {
       if (!env.BOT_TOKEN) return json({ error: "bot_not_configured" }, 503, cors);
