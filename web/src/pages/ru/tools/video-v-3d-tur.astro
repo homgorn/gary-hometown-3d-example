@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import FaqList from '../../../components/FaqList.astro';
+import { absUrl, breadcrumbSchema, faqSchema, webAppSchema } from '../../../lib/seo';
+
+const BOT_API_BASE = (import.meta.env.PUBLIC_BOT_API_URL || 'https://realphone-bot.r00m.ru').replace(/\/$/, '');
+
+const faq = [
+  {
+    q: 'Как работает связка «видео комнаты → 3DGS-тур»?',
+    a: 'Воркер на RunPod вырезает ключевые кадры и прогоняет ByteDance Depth Anything 3 (DA3NESTED-GIANT-LARGE с infer_gs=True): за один проход получаются позы камер, глубина, 3D Gaussian Splat (.ply) и прокси-меш (.glb) без медленного COLMAP.',
+  },
+  {
+    q: 'Как выглядит готовый 3D-тур для клиента?',
+    a: 'Каждая задача создаёт ссылку realphone.r00m.ru/tour/?id=<slug> на Three.js + World Labs Spark 2.0 с ходьбой WASD / стрелками, обзором мышью, мобильным D-pad и кнопками скачивания .PLY/.GLB.',
+  },
+  {
+    q: 'Сколько стоит один 3DGS-тур?',
+    a: '300 кредитов за комнату (900 Telegram Stars в пакете vid2tour_1, либо 1× Studio 300). При ошибке или таймауте GPU кредиты возвращаются автоматически.',
+  },
+  {
+    q: 'Зачем отдельно включать Cloudflare R2?',
+    a: 'У Workers Static Assets лимит 25 МБ на один файл, а 3DGS-сцены комнат весят 30–120 МБ. Воркеры заливают их напрямую в R2, откуда /tour/ стримит сцену без ограничений.',
+  },
+];
+---
+<BaseLayout
+  title="Видео комнаты в 3DGS-тур по ссылке (DA3 + Spark) | RealPhone Lab"
+  description="Превратите обход комнаты на видео в интерактивный 3D Gaussian Splatting тур по ссылке на базе Depth Anything 3, gsplat, Cloudflare R2 и World Labs Spark."
+  lang="ru"
+  pathEn="/en/tools/video-to-3d-tour/"
+  pathRu="/ru/tools/video-v-3d-tur/"
+  schemas={[
+    webAppSchema('ru', absUrl('/ru/tools/video-v-3d-tur/')),
+    faqSchema(faq),
+    breadcrumbSchema([
+      { name: 'Главная', url: '/ru/' },
+      { name: 'Видео в 3DGS-тур', url: '/ru/tools/video-v-3d-tur/' },
+    ]),
+  ]}
+>
+  <section class="wrap hero">
+    <Breadcrumbs items={[{ name: 'Главная', href: '/ru/' }, { name: 'Видео в 3DGS-тур' }]} />
+    <span class="eyebrow">Вариант В · Depth Anything 3 + 3DGS + Cloudflare R2 + Spark</span>
+    <h1>Видео комнаты → 3DGS-тур по ссылке</h1>
+    <p class="lead">
+      Передайте ссылку на видео обхода комнаты (15–60 с, HTTPS) и получите готовую ссылку (<code>/tour/?id=…</code>), где можно ходить внутри через <strong>WASD</strong> или тач-управление — для недвижимости, аренды, интерьеров и VFX.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="/tour/?demo=cafe&lang=ru">Открыть демо-тур →</a>
+      <a class="btn" href="/tma/?lang=ru">Telegram Mini App</a>
+      <a class="btn" href="/ru/showcase/3d-prosmotr/">Локальный .PLY / .SPZ вьюер</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid-2">
+      <div class="card">
+        <h2>Статус пайплайна и запуск тура</h2>
+        <p class="meta-line" id="v-health-ru">Проверяем состояние bot-worker…</p>
+        <form id="v-form-ru" style="display:grid;gap:10px;margin-top:12px;" data-api={BOT_API_BASE}>
+          <label style="display:grid;gap:4px;font-size:0.88rem;font-weight:600;">
+            Публичная HTTPS-ссылка на видео (.mp4 / .mov / .webm, ≤120 МБ)
+            <input type="url" name="inputUrl" required placeholder="https://example.com/apartment-walk.mp4" style="padding:9px 11px;border:1px solid var(--line);border-radius:8px;font:inherit;" />
+          </label>
+          <div class="grid-2" style="gap:10px;">
+            <label style="display:grid;gap:4px;font-size:0.84rem;font-weight:600;">
+              Название тура (опционально)
+              <input type="text" name="title" maxlength="80" placeholder="Лофт-студия" style="padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;" />
+            </label>
+            <label style="display:grid;gap:4px;font-size:0.84rem;font-weight:600;">
+              Кадров (8–64)
+              <input type="number" name="maxFrames" value="36" min="8" max="64" style="padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;" />
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary" style="justify-self:start;">Собрать 3DGS-тур (300 кр. · 900 ⭐)</button>
+          <p class="meta-line" id="v-result-ru" style="margin:0;">
+            Продакшн-запуск подписывается через <code>initData</code> в Telegram Mini App. На веб-странице можно проверить статус API напрямую.
+          </p>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Стек и просмотр по ссылке</h2>
+        <ul style="margin:0;padding-left:18px;display:grid;gap:6px;">
+          <li><strong>GPU-воркер:</strong> <code>gpu-workers/video-3dgs/Dockerfile</code> (DA3 <code>infer_gs=True</code> → <code>.ply</code> + прокси <code>.glb</code> + превью)</li>
+          <li><strong>Публичный маршрут:</strong> <code>/tour/?id=&lt;slug&gt;</code> (Three.js + World Labs Spark 2.0 + кнопка копирования ссылки)</li>
+          <li><strong>API метаданных:</strong> <code>GET /api/assets/&lt;slug&gt;</code> (сид-демо: <code>cafe-demo</code>)</li>
+          <li><strong>Без лимита 25 МБ:</strong> тяжёлые сценки стримятся напрямую из R2, минуя Static Assets</li>
+          <li><strong>Автовозврат:</strong> вебхук RunPod <code>FAILED</code> / <code>TIMED_OUT</code> атомарно возвращает 300 кредитов</li>
+        </ul>
+        <p style="margin:12px 0 0;">
+          <a class="btn" href="https://github.com/homgorn/gary-hometown-3d-example/tree/main/gpu-workers/video-3dgs" target="_blank" rel="noopener">Открыть Dockerfile DA3 / 3DGS →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Вопросы и ответы</h2>
+      <FaqList items={faq} />
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('v-form-ru') as HTMLFormElement;
+    const apiBase = form.dataset.api!;
+    const healthEl = document.getElementById('v-health-ru')!;
+    const resultEl = document.getElementById('v-result-ru')!;
+
+    fetch(`${apiBase}/api/health`)
+      .then((r) => r.json())
+      .then((d) => {
+        const gpu = d.runpod_3dgs_configured ? 'RunPod 3DGS АКТИВЕН' : 'RunPod 3DGS ждёт ключей';
+        const r2 = d.r2_configured ? 'R2 АКТИВЕН' : 'R2 не включён';
+        healthEl.textContent = `Воркер ОК · ${gpu} · ${r2}`;
+      })
+      .catch(() => {
+        healthEl.textContent = 'Не удалось связаться с bot-worker.';
+      });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const tgInit = (window as unknown as { Telegram?: { WebApp?: { initData?: string } } }).Telegram?.WebApp?.initData || '';
+      resultEl.textContent = 'Отправляем запрос…';
+      try {
+        const res = await fetch(`${apiBase}/api/gen/video-to-tour`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            initData: tgInit,
+            inputUrl: String(fd.get('inputUrl') || ''),
+            title: String(fd.get('title') || ''),
+            maxFrames: Number(fd.get('maxFrames') || 36),
+          }),
+        });
+        const data = await res.json();
+        if (res.status === 503 && data.error === 'gpu_backend_not_configured') {
+          resultEl.textContent = `Бэкенд готов — ожидает секреты: ${(data.needs || []).join(', ')}.`;
+        } else if (res.status === 401) {
+          resultEl.textContent = 'Откройте запуск из Telegram Mini App (/tma/) для подписи initData.';
+        } else if (res.ok && data.jobId) {
+          resultEl.textContent = `Задача в очереди: ${data.jobId}. Статус: ${apiBase}/api/gen/status?jobId=${data.jobId}`;
+        } else {
+          resultEl.textContent = `HTTP ${res.status}: ${data.error || 'request_failed'}`;
+        }
+      } catch {
+        resultEl.textContent = 'Сетевая ошибка при обращении к realphone-bot.';
+      }
+    });
+  </script>
+</BaseLayout>

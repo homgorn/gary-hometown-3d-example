@@ -8,8 +8,8 @@
     "deploy": "wrangler deploy",
     "typecheck": "tsc --noEmit",
     "test": "node --test test/*.test.mjs",
-    "d1:migrate:local": "wrangler d1 execute realphone-bot-db --local --file=migrations/0001_init.sql && wrangler d1 execute realphone-bot-db --local --file=migrations/0002_roadmap_and_research.sql",
-    "d1:migrate:remote": "wrangler d1 execute realphone-bot-db --remote --file=migrations/0001_init.sql && wrangler d1 execute realphone-bot-db --remote --file=migrations/0002_roadmap_and_research.sql"
+    "d1:migrate:local": "wrangler d1 execute realphone-bot-db --local --file=migrations/0001_init.sql && wrangler d1 execute realphone-bot-db --local --file=migrations/0002_roadmap_and_research.sql && wrangler d1 execute realphone-bot-db --local --file=migrations/0003_gen3d_jobs.sql",
+    "d1:migrate:remote": "wrangler d1 execute realphone-bot-db --remote --file=migrations/0001_init.sql && wrangler d1 execute realphone-bot-db --remote --file=migrations/0002_roadmap_and_research.sql && wrangler d1 execute realphone-bot-db --remote --file=migrations/0003_gen3d_jobs.sql"
   },
   "dependencies": {
     "grammy": "^1.36.0"

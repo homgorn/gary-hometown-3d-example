@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import FaqList from '../../../components/FaqList.astro';
+import { absUrl, breadcrumbSchema, faqSchema, webAppSchema } from '../../../lib/seo';
+
+const BOT_API_BASE = (import.meta.env.PUBLIC_BOT_API_URL || 'https://realphone-bot.r00m.ru').replace(/\/$/, '');
+
+const faq = [
+  {
+    q: 'How does Video → Walkable 3DGS Room Tour work?',
+    a: 'The RunPod worker extracts keyframes from your room walkthrough video, runs ByteDance Depth Anything 3 (DA3NESTED-GIANT-LARGE with infer_gs=True) to recover camera poses, depth, a 3D Gaussian Splat (.ply), and a proxy mesh (.glb) in one forward pass — bypassing slow COLMAP SfM.',
+  },
+  {
+    q: 'What does a finished room tour look like?',
+    a: 'Every completed job publishes a shareable URL at realphone.r00m.ru/tour/?id=<slug> powered by Three.js and World Labs Spark 2.0 with WASD/Arrow movement, mouse-drag look, mobile D-pad, and direct .PLY/.GLB downloads.',
+  },
+  {
+    q: 'How much does one 3DGS room tour cost?',
+    a: '300 credits per room (900 Telegram Stars via vid2tour_1, or 1× Studio 300 pack). Failed or timed-out jobs trigger an automatic D1 refund.',
+  },
+  {
+    q: 'Why does Cloudflare R2 need to be enabled separately?',
+    a: 'Cloudflare Workers Static Assets enforce a 25 MiB per-file cap. Room 3DGS scenes (.ply/.spz) easily reach 30–120 MB, so workers upload directly to R2 and return public asset URLs streamed by /tour/.',
+  },
+];
+---
+<BaseLayout
+  title="Video to Walkable 3DGS Room Tour (DA3 + Spark) | RealPhone Lab"
+  description="Turn a room walkthrough video into a shareable walkable 3D Gaussian Splatting tour link powered by Depth Anything 3, gsplat, Cloudflare R2, and World Labs Spark."
+  lang="en"
+  pathEn="/en/tools/video-to-3d-tour/"
+  pathRu="/ru/tools/video-v-3d-tur/"
+  schemas={[
+    webAppSchema('en', absUrl('/en/tools/video-to-3d-tour/')),
+    faqSchema(faq),
+    breadcrumbSchema([
+      { name: 'Home', url: '/en/' },
+      { name: 'Video to 3DGS Tour', url: '/en/tools/video-to-3d-tour/' },
+    ]),
+  ]}
+>
+  <section class="wrap hero">
+    <Breadcrumbs items={[{ name: 'Home', href: '/en/' }, { name: 'Video to 3DGS Tour' }]} />
+    <span class="eyebrow">Option В · Depth Anything 3 + 3DGS + Cloudflare R2 + Spark</span>
+    <h1>Video → Walkable 3DGS Room Tour</h1>
+    <p class="lead">
+      Upload a walkthrough clip (15–60s HTTPS URL) and generate a shareable browser tour link (<code>/tour/?id=…</code>) where anyone can walk inside the room with <strong>WASD</strong> or mobile touch controls — ideal for real estate, rentals, interiors, and VFX scouting.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="/tour/?demo=cafe">Launch Live Demo Tour →</a>
+      <a class="btn" href="/tma/">Open Telegram Mini App</a>
+      <a class="btn" href="/en/showcase/3d-viewer/">Drop Local .PLY / .SPZ</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid-2">
+      <div class="card">
+        <h2>Pipeline Status &amp; Tour Dispatch</h2>
+        <p class="meta-line" id="v-health">Checking bot-worker health…</p>
+        <form id="v-form" style="display:grid;gap:10px;margin-top:12px;" data-api={BOT_API_BASE}>
+          <label style="display:grid;gap:4px;font-size:0.88rem;font-weight:600;">
+            Public HTTPS video URL (.mp4 / .mov / .webm, ≤120 MB)
+            <input type="url" name="inputUrl" required placeholder="https://example.com/apartment-walk.mp4" style="padding:9px 11px;border:1px solid var(--line);border-radius:8px;font:inherit;" />
+          </label>
+          <div class="grid-2" style="gap:10px;">
+            <label style="display:grid;gap:4px;font-size:0.84rem;font-weight:600;">
+              Tour title (optional)
+              <input type="text" name="title" maxlength="80" placeholder="Studio Loft Tour" style="padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;" />
+            </label>
+            <label style="display:grid;gap:4px;font-size:0.84rem;font-weight:600;">
+              Keyframes (8–64)
+              <input type="number" name="maxFrames" value="36" min="8" max="64" style="padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;" />
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary" style="justify-self:start;">Build 3DGS Tour (300 cr · 900 ⭐)</button>
+          <p class="meta-line" id="v-result" style="margin:0;">
+            Note: production dispatch authenticates through Telegram Mini App <code>initData</code>. On web preview, inspect the live API response.
+          </p>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Stack &amp; Shareable Viewer</h2>
+        <ul style="margin:0;padding-left:18px;display:grid;gap:6px;">
+          <li><strong>GPU Worker:</strong> <code>gpu-workers/video-3dgs/Dockerfile</code> (DA3 <code>infer_gs=True</code> → <code>.ply</code> + proxy <code>.glb</code> + thumbnail)</li>
+          <li><strong>Shareable Route:</strong> <code>/tour/?id=&lt;slug&gt;</code> (Three.js + World Labs Spark 2.0 + Copy Link)</li>
+          <li><strong>API Metadata:</strong> <code>GET /api/assets/&lt;slug&gt;</code> (seeded demo: <code>cafe-demo</code>)</li>
+          <li><strong>Zero 25 MiB cap:</strong> Heavy splats stream directly from R2 instead of Workers Static Assets</li>
+          <li><strong>Auto-refund:</strong> Any RunPod <code>FAILED</code> / <code>TIMED_OUT</code> webhook refunds 300 credits atomically</li>
+        </ul>
+        <p style="margin:12px 0 0;">
+          <a class="btn" href="https://github.com/homgorn/gary-hometown-3d-example/tree/main/gpu-workers/video-3dgs" target="_blank" rel="noopener">View DA3 / 3DGS Dockerfile →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>FAQ</h2>
+      <FaqList items={faq} />
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('v-form') as HTMLFormElement;
+    const apiBase = form.dataset.api!;
+    const healthEl = document.getElementById('v-health')!;
+    const resultEl = document.getElementById('v-result')!;
+
+    fetch(`${apiBase}/api/health`)
+      .then((r) => r.json())
+      .then((d) => {
+        const gpu = d.runpod_3dgs_configured ? 'RunPod 3DGS LIVE' : 'RunPod 3DGS pending key';
+        const r2 = d.r2_configured ? 'R2 LIVE' : 'R2 pending enable';
+        healthEl.textContent = `Worker OK · ${gpu} · ${r2}`;
+      })
+      .catch(() => {
+        healthEl.textContent = 'Worker unreachable from this browser.';
+      });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const tgInit = (window as unknown as { Telegram?: { WebApp?: { initData?: string } } }).Telegram?.WebApp?.initData || '';
+      resultEl.textContent = 'Sending request…';
+      try {
+        const res = await fetch(`${apiBase}/api/gen/video-to-tour`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            initData: tgInit,
+            inputUrl: String(fd.get('inputUrl') || ''),
+            title: String(fd.get('title') || ''),
+            maxFrames: Number(fd.get('maxFrames') || 36),
+          }),
+        });
+        const data = await res.json();
+        if (res.status === 503 && data.error === 'gpu_backend_not_configured') {
+          resultEl.textContent = `Backend ready — awaiting secrets: ${(data.needs || []).join(', ')}.`;
+        } else if (res.status === 401) {
+          resultEl.textContent = 'Open this flow inside Telegram Mini App (/tma/) to authenticate with initData.';
+        } else if (res.ok && data.jobId) {
+          resultEl.textContent = `Queued job ${data.jobId}. Poll ${apiBase}/api/gen/status?jobId=${data.jobId}`;
+        } else {
+          resultEl.textContent = `HTTP ${res.status}: ${data.error || 'request_failed'}`;
+        }
+      } catch {
+        resultEl.textContent = 'Network error contacting realphone-bot worker.';
+      }
+    });
+  </script>
+</BaseLayout>

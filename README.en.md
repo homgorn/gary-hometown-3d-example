@@ -45,6 +45,8 @@ Note: Building and rendering full 1080p Cycles animations (1,380 frames) needs ~
 
 - Live Site & Browser Studio: `https://realphone.r00m.ru/en/`
 - Walkable 3D & 3DGS Viewer (`WASD`, `.GLB`/`.SPZ`/`.PLY`): `https://realphone.r00m.ru/en/showcase/3d-viewer/`
+- Photo → 3D `.GLB` (Option Б, TRELLIS.2 MIT): `https://realphone.r00m.ru/en/tools/photo-to-3d/`
+- Video → 3DGS Room Tour (Option В, DA3 + Spark): `https://realphone.r00m.ru/en/tools/video-to-3d-tour/` · Demo: `https://realphone.r00m.ru/tour/?demo=cafe`
 - Telegram Mini App: `https://realphone.r00m.ru/tma/`
 - Serverless Bot API (`grammY` + D1 `realphone-bot-db`): `https://realphone-bot.r00m.ru/api/health` · `/api/roadmap`
 - Deep Research (Dec 2026 Walkable 3D & 3DGS): [docs/research/2026-12-walkable-3d-and-3dgs.md](docs/research/2026-12-walkable-3d-and-3dgs.md)

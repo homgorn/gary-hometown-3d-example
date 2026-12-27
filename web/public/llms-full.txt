@@ -39,7 +39,15 @@ python -m realphone video clip.mp4 out.mp4 --preset pixel8_walk --max-sec 15
 - **Free**: Unlimited client-side Realism Audit, instant browser preview, watermarked Telegram preview.
 - **Starter Pack**: 25 HD photo exports (or 5 short clips) — 150 Telegram Stars (~$3–$5).
 - **Creator Pack**: 100 HD photo exports (or 20 short clips) — 490 Telegram Stars (~$12–$19).
-- **Studio Pack**: 300 HD photo exports (or 60 short clips) — 1290 Telegram Stars.
+- **Studio Pack**: 300 credits (HD exports, video clips, TRELLIS.2 `.GLB` assets, or 1× 3DGS tour) — 1290 Telegram Stars.
+- **Photo → 3D .GLB (`img2glb_1`)**: 25 credits — 75 Telegram Stars (Microsoft TRELLIS.2-4B MIT on RunPod Serverless + R2).
+- **Video → 3DGS Room Tour (`vid2tour_1`)**: 300 credits — 900 Telegram Stars (Depth Anything 3 `infer_gs=True` + R2 + `/tour/?id=<slug>` Spark viewer).
+
+## Generative 3D MVP Routes (Options Б & В)
+- Photo → .GLB: `https://realphone.r00m.ru/en/tools/photo-to-3d/` and `https://realphone.r00m.ru/ru/tools/foto-v-3d/`
+- Video → 3DGS Tour: `https://realphone.r00m.ru/en/tools/video-to-3d-tour/` and `https://realphone.r00m.ru/ru/tools/video-v-3d-tur/`
+- Shareable Tour Viewer: `https://realphone.r00m.ru/tour/?demo=cafe` (and `/tour/?id=<slug>` backed by `GET https://realphone-bot.r00m.ru/api/assets/<slug>`)
+- Status transparency: Cloudflare Worker control plane, D1 `gen_jobs`/`published_assets`, webhook auth, and RunPod Dockerfiles (`gpu-workers/trellis2/`, `gpu-workers/video-3dgs/`) are deployed. Paid GPU jobs return HTTP 503 (`gpu_backend_not_configured`) until `RUNPOD_API_KEY`, endpoint IDs, webhook secret, and Cloudflare R2 are enabled.
 
 ## Walkable 3D & 3D Gaussian Splatting Viewer
 - EN: `https://realphone.r00m.ru/en/showcase/3d-viewer/`

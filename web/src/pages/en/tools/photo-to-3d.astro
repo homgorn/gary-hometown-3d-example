@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import FaqList from '../../../components/FaqList.astro';
+import { absUrl, breadcrumbSchema, faqSchema, webAppSchema } from '../../../lib/seo';
+
+const BOT_API_BASE = (import.meta.env.PUBLIC_BOT_API_URL || 'https://realphone-bot.r00m.ru').replace(/\/$/, '');
+
+const faq = [
+  {
+    q: 'Which model powers Photo → 3D .GLB?',
+    a: 'Microsoft TRELLIS.2-4B (O-Voxel), released under the permissive MIT License. It produces PBR-textured .GLB meshes (albedo, roughness, metalness) ready for Blender, Unreal Engine, Three.js, and e-commerce viewers.',
+  },
+  {
+    q: 'How much does one .GLB generation cost?',
+    a: '25 credits per asset (75 Telegram Stars via the img2glb_1 pack, or mix credits inside Studio 300). If a GPU job fails or times out, D1 automatically refunds all 25 credits.',
+  },
+  {
+    q: 'Why can the GPU button show "unconfigured"?',
+    a: 'The Cloudflare Worker control plane, D1 ledger, RunPod webhook verification, and Dockerfile are live at $0/mo. Live paid GPU inference activates as soon as RUNPOD_API_KEY, RUNPOD_TRELLIS_ENDPOINT_ID, RUNPOD_WEBHOOK_SECRET, and Cloudflare R2 are connected.',
+  },
+  {
+    q: 'Can I open generated .GLB files right in the browser?',
+    a: 'Yes. Completed jobs publish a shareable /tour/?id=<slug> link rendered by Three.js + World Labs Spark, or you can drop any local .GLB into the free Walkable 3D Viewer.',
+  },
+];
+---
+<BaseLayout
+  title="Photo to 3D .GLB Generator (TRELLIS.2 MIT) | RealPhone Lab"
+  description="Turn a single product or prop photo into a PBR-textured 3D .GLB mesh via Microsoft TRELLIS.2 (MIT) on RunPod Serverless, Telegram Stars, and Cloudflare R2."
+  lang="en"
+  pathEn="/en/tools/photo-to-3d/"
+  pathRu="/ru/tools/foto-v-3d/"
+  schemas={[
+    webAppSchema('en', absUrl('/en/tools/photo-to-3d/')),
+    faqSchema(faq),
+    breadcrumbSchema([
+      { name: 'Home', url: '/en/' },
+      { name: 'Photo to 3D .GLB', url: '/en/tools/photo-to-3d/' },
+    ]),
+  ]}
+>
+  <section class="wrap hero">
+    <Breadcrumbs items={[{ name: 'Home', href: '/en/' }, { name: 'Photo to 3D .GLB' }]} />
+    <span class="eyebrow">Option Б · Microsoft TRELLIS.2-4B (MIT) · RunPod Serverless</span>
+    <h1>Photo → PBR 3D <code>.GLB</code> Generator</h1>
+    <p class="lead">
+      Submit a clean product or object photo (HTTPS URL) and receive a decimated, PBR-textured <strong>.GLB</strong> mesh ready for Blender, Unity, Unreal, or our shareable <strong>/tour/</strong> viewer. Powered by <strong>TRELLIS.2 (MIT)</strong>, <strong>Cloudflare R2</strong>, and atomic <strong>Telegram Stars (XTR)</strong> billing.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="/tma/">Open Telegram Mini App →</a>
+      <a class="btn" href="/en/showcase/3d-viewer/">Open Local .GLB Viewer</a>
+      <a class="btn" href="/tour/?demo=cafe">Try /tour/?demo=cafe</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid-2">
+      <div class="card">
+        <h2>Pipeline Status &amp; Dispatch</h2>
+        <p class="meta-line" id="b-health">Checking bot-worker health…</p>
+        <form id="b-form" style="display:grid;gap:10px;margin-top:12px;" data-api={BOT_API_BASE}>
+          <label style="display:grid;gap:4px;font-size:0.88rem;font-weight:600;">
+            Public HTTPS image URL (.png / .jpg / .webp)
+            <input type="url" name="inputUrl" required placeholder="https://example.com/product.png" style="padding:9px 11px;border:1px solid var(--line);border-radius:8px;font:inherit;" />
+          </label>
+          <div class="grid-2" style="gap:10px;">
+            <label style="display:grid;gap:4px;font-size:0.84rem;font-weight:600;">
+              Title (optional)
+              <input type="text" name="title" maxlength="80" placeholder="Ceramic Mug" style="padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;" />
+            </label>
+            <label style="display:grid;gap:4px;font-size:0.84rem;font-weight:600;">
+              Seed
+              <input type="number" name="seed" value="42" min="0" max="999999" style="padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;" />
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary" style="justify-self:start;">Generate .GLB (25 cr · 75 ⭐)</button>
+          <p class="meta-line" id="b-result" style="margin:0;">
+            Note: authenticated dispatch runs with Telegram Mini App <code>initData</code>. On web preview, inspect the API response directly.
+          </p>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Architecture &amp; Self-Host Worker</h2>
+        <ul style="margin:0;padding-left:18px;display:grid;gap:6px;">
+          <li><strong>Control plane:</strong> <code>realphone-bot.r00m.ru</code> (<code>POST /api/gen/photo-to-glb</code>, <code>POST /webhooks/runpod</code>)</li>
+          <li><strong>Atomic ledger:</strong> Cloudflare D1 <code>gen_jobs</code> + <code>published_assets</code> (auto-refund on fail/timeout)</li>
+          <li><strong>GPU Worker:</strong> <code>gpu-workers/trellis2/Dockerfile</code> (A40 / L40S / A100 ≥24 GB VRAM, MIT)</li>
+          <li><strong>Output cap:</strong> Decimated ~200k faces, 2048 px PBR textures → uploaded directly to Cloudflare R2</li>
+          <li><strong>SSRF guard:</strong> HTTPS-only, private/loopback hostnames rejected in both Worker &amp; Python handler</li>
+        </ul>
+        <p style="margin:12px 0 0;">
+          <a class="btn" href="https://github.com/homgorn/gary-hometown-3d-example/tree/main/gpu-workers/trellis2" target="_blank" rel="noopener">View TRELLIS.2 Dockerfile →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>FAQ</h2>
+      <FaqList items={faq} />
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('b-form') as HTMLFormElement;
+    const apiBase = form.dataset.api!;
+    const healthEl = document.getElementById('b-health')!;
+    const resultEl = document.getElementById('b-result')!;
+
+    fetch(`${apiBase}/api/health`)
+      .then((r) => r.json())
+      .then((d) => {
+        const gpu = d.runpod_trellis_configured ? 'RunPod LIVE' : 'RunPod pending key';
+        const r2 = d.r2_configured ? 'R2 LIVE' : 'R2 pending enable';
+        healthEl.textContent = `Worker OK · ${gpu} · ${r2}`;
+      })
+      .catch(() => {
+        healthEl.textContent = 'Worker unreachable from this browser.';
+      });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const tgInit = (window as unknown as { Telegram?: { WebApp?: { initData?: string } } }).Telegram?.WebApp?.initData || '';
+      resultEl.textContent = 'Sending request…';
+      try {
+        const res = await fetch(`${apiBase}/api/gen/photo-to-glb`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            initData: tgInit,
+            inputUrl: String(fd.get('inputUrl') || ''),
+            title: String(fd.get('title') || ''),
+            seed: Number(fd.get('seed') || 42),
+          }),
+        });
+        const data = await res.json();
+        if (res.status === 503 && data.error === 'gpu_backend_not_configured') {
+          resultEl.textContent = `Backend ready — awaiting secrets: ${(data.needs || []).join(', ')}.`;
+        } else if (res.status === 401) {
+          resultEl.textContent = 'Open this flow inside Telegram Mini App (/tma/) to authenticate with initData.';
+        } else if (res.ok && data.jobId) {
+          resultEl.textContent = `Queued job ${data.jobId}. Poll ${apiBase}/api/gen/status?jobId=${data.jobId}`;
+        } else {
+          resultEl.textContent = `HTTP ${res.status}: ${data.error || 'request_failed'}`;
+        }
+      } catch {
+        resultEl.textContent = 'Network error contacting realphone-bot worker.';
+      }
+    });
+  </script>
+</BaseLayout>

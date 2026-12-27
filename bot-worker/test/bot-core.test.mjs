@@ -63,7 +63,31 @@ test("validateTelegramInitData accepts valid signature and rejects tampering, wr
 
 test("catalog returns expected Telegram Stars packs", async () => {
   const { STARS_PACKS, getPack } = await loadTsModule("src/catalog.ts");
-  assert.equal(STARS_PACKS.length, 3);
+  assert.equal(STARS_PACKS.length, 5);
   assert.equal(getPack("creator_100")?.stars, 490);
+  assert.equal(getPack("img2glb_1")?.stars, 75);
+  assert.equal(getPack("vid2tour_1")?.stars, 900);
   assert.equal(getPack("missing"), undefined);
+});
+
+test("security helpers block SSRF URLs and compare secrets safely", async () => {
+  const { timingSafeEqual, validatePublicHttpsUrl } = await loadTsModule("src/security.ts");
+  assert.equal(timingSafeEqual("abc123", "abc123"), true);
+  assert.equal(timingSafeEqual("abc123", "abc124"), false);
+  assert.equal(timingSafeEqual("abc", "abcd"), false);
+
+  assert.equal(validatePublicHttpsUrl("https://example.com/room.mp4").ok, true);
+  assert.equal(validatePublicHttpsUrl("http://example.com/room.mp4").ok, false);
+  assert.equal(validatePublicHttpsUrl("https://127.0.0.1/a.png").ok, false);
+  assert.equal(validatePublicHttpsUrl("https://192.168.1.10/a.png").ok, false);
+  assert.equal(validatePublicHttpsUrl("https://localhost:8080/x").ok, false);
+});
+
+test("buildRunPodPayload formats webhook async job correctly", async () => {
+  const { buildRunPodPayload } = await loadTsModule("src/runpod.ts");
+  const p = buildRunPodPayload({ image_url: "https://example.com/x.png" }, "https://realphone-bot.r00m.ru/webhooks/runpod");
+  assert.deepEqual(p, {
+    input: { image_url: "https://example.com/x.png" },
+    webhook: "https://realphone-bot.r00m.ru/webhooks/runpod",
+  });
 });

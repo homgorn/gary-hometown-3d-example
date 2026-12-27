@@ -44,6 +44,8 @@ python v2s.py match examples/cafe_match.json --draw out/match.jpg
 
 - Сайт и браузерная студия: `https://realphone.r00m.ru/ru/`
 - Интерактивный 3D / 3DGS вьюер (`WASD`, `.GLB`/`.SPZ`/`.PLY`): `https://realphone.r00m.ru/ru/showcase/3d-prosmotr/`
+- Фото → 3D `.GLB` (Вариант Б, TRELLIS.2 MIT): `https://realphone.r00m.ru/ru/tools/foto-v-3d/`
+- Видео → 3DGS-тур (Вариант В, DA3 + Spark): `https://realphone.r00m.ru/ru/tools/video-v-3d-tur/` · Демо: `https://realphone.r00m.ru/tour/?demo=cafe&lang=ru`
 - Telegram Mini App: `https://realphone.r00m.ru/tma/`
 - Серверлесс-бот API (`grammY` + D1 `realphone-bot-db`): `https://realphone-bot.r00m.ru/api/health` · `/api/roadmap`
 - Дип-рисёрч (дек. 2026, видео → 3D с ходьбой и 3DGS): [docs/research/2026-12-walkable-3d-and-3dgs.md](docs/research/2026-12-walkable-3d-and-3dgs.md)

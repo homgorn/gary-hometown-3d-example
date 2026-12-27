@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import FaqList from '../../../components/FaqList.astro';
+import { absUrl, breadcrumbSchema, faqSchema, webAppSchema } from '../../../lib/seo';
+
+const BOT_API_BASE = (import.meta.env.PUBLIC_BOT_API_URL || 'https://realphone-bot.r00m.ru').replace(/\/$/, '');
+
+const faq = [
+  {
+    q: 'Какая модель превращает фото в 3D .GLB?',
+    a: 'Microsoft TRELLIS.2-4B (O-Voxel) под свободной лицензией MIT. На выходе — PBR-текстурированный меш .GLB (albedo, roughness, metalness) для Blender, Unreal Engine, Three.js и маркетплейсов.',
+  },
+  {
+    q: 'Сколько стоит одна генерация .GLB?',
+    a: '25 кредитов за объект (75 Telegram Stars в пакете img2glb_1, либо из пакета Studio 300). Если GPU-задача упадёт или выйдет по таймауту, D1 автоматически вернёт все 25 кредитов.',
+  },
+  {
+    q: 'Почему сейчас отображается статус "ожидает ключей GPU"?',
+    a: 'Серверлесс-контур на Cloudflare Workers, таблицы D1, проверка вебхуков RunPod и Dockerfile уже в продакшене за $0/мес. Платный инференс включится сразу после подключения RUNPOD_API_KEY, RUNPOD_TRELLIS_ENDPOINT_ID, RUNPOD_WEBHOOK_SECRET и Cloudflare R2.',
+  },
+  {
+    q: 'Можно ли открыть готовый .GLB прямо в браузере?',
+    a: 'Да. Завершённая задача публикует ссылку /tour/?id=<slug> на Three.js + World Labs Spark, а локальные .GLB можно бесплатно открыть перетаскиванием в 3D-вьюере.',
+  },
+];
+---
+<BaseLayout
+  title="Фото в 3D .GLB генератор (TRELLIS.2 MIT) | RealPhone Lab"
+  description="Превратите одно фото товара или предмета в 3D-меш .GLB с PBR-текстурами через Microsoft TRELLIS.2 (MIT), RunPod Serverless, Telegram Stars и Cloudflare R2."
+  lang="ru"
+  pathEn="/en/tools/photo-to-3d/"
+  pathRu="/ru/tools/foto-v-3d/"
+  schemas={[
+    webAppSchema('ru', absUrl('/ru/tools/foto-v-3d/')),
+    faqSchema(faq),
+    breadcrumbSchema([
+      { name: 'Главная', url: '/ru/' },
+      { name: 'Фото в 3D .GLB', url: '/ru/tools/foto-v-3d/' },
+    ]),
+  ]}
+>
+  <section class="wrap hero">
+    <Breadcrumbs items={[{ name: 'Главная', href: '/ru/' }, { name: 'Фото в 3D .GLB' }]} />
+    <span class="eyebrow">Вариант Б · Microsoft TRELLIS.2-4B (MIT) · RunPod Serverless</span>
+    <h1>Фото → 3D-объект <code>.GLB</code> с PBR-текстурами</h1>
+    <p class="lead">
+      Отправьте HTTPS-ссылку на фото товара или предмета и получите оптимизированный <strong>.GLB</strong>-меш для Blender, Unity, Unreal или шаринг-просмотрщика <strong>/tour/</strong>. Ядро — <strong>TRELLIS.2 (MIT)</strong>, хранение — <strong>Cloudflare R2</strong>, оплата — <strong>Telegram Stars (XTR)</strong>.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="/tma/?lang=ru">Открыть Telegram Mini App →</a>
+      <a class="btn" href="/ru/showcase/3d-prosmotr/">Открыть локальный .GLB вьюер</a>
+      <a class="btn" href="/tour/?demo=cafe&lang=ru">Демо /tour/?demo=cafe</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid-2">
+      <div class="card">
+        <h2>Статус пайплайна и запуск</h2>
+        <p class="meta-line" id="b-health-ru">Проверяем состояние bot-worker…</p>
+        <form id="b-form-ru" style="display:grid;gap:10px;margin-top:12px;" data-api={BOT_API_BASE}>
+          <label style="display:grid;gap:4px;font-size:0.88rem;font-weight:600;">
+            Публичная HTTPS-ссылка на фото (.png / .jpg / .webp)
+            <input type="url" name="inputUrl" required placeholder="https://example.com/product.png" style="padding:9px 11px;border:1px solid var(--line);border-radius:8px;font:inherit;" />
+          </label>
+          <div class="grid-2" style="gap:10px;">
+            <label style="display:grid;gap:4px;font-size:0.84rem;font-weight:600;">
+              Название (опционально)
+              <input type="text" name="title" maxlength="80" placeholder="Керамическая кружка" style="padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;" />
+            </label>
+            <label style="display:grid;gap:4px;font-size:0.84rem;font-weight:600;">
+              Seed
+              <input type="number" name="seed" value="42" min="0" max="999999" style="padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;" />
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary" style="justify-self:start;">Сгенерировать .GLB (25 кр. · 75 ⭐)</button>
+          <p class="meta-line" id="b-result-ru" style="margin:0;">
+            Авторизованный запуск выполняется через <code>initData</code> внутри Telegram Mini App. На сайте можно проверить статус API напрямую.
+          </p>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Архитектура и свой GPU-воркер</h2>
+        <ul style="margin:0;padding-left:18px;display:grid;gap:6px;">
+          <li><strong>Контроллер:</strong> <code>realphone-bot.r00m.ru</code> (<code>POST /api/gen/photo-to-glb</code>, <code>POST /webhooks/runpod</code>)</li>
+          <li><strong>Биллинг и D1:</strong> таблицы <code>gen_jobs</code> и <code>published_assets</code> (автовозврат кредитов при сбое)</li>
+          <li><strong>GPU-воркер:</strong> <code>gpu-workers/trellis2/Dockerfile</code> (A40 / L40S / A100 ≥24 ГБ VRAM, MIT)</li>
+          <li><strong>Экспорт:</strong> ~200k треугольников, PBR-текстуры 2048 px → прямая загрузка в Cloudflare R2</li>
+          <li><strong>Защита SSRF:</strong> только публичный HTTPS, приватные адреса и localhost блокируются</li>
+        </ul>
+        <p style="margin:12px 0 0;">
+          <a class="btn" href="https://github.com/homgorn/gary-hometown-3d-example/tree/main/gpu-workers/trellis2" target="_blank" rel="noopener">Открыть Dockerfile TRELLIS.2 →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Вопросы и ответы</h2>
+      <FaqList items={faq} />
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('b-form-ru') as HTMLFormElement;
+    const apiBase = form.dataset.api!;
+    const healthEl = document.getElementById('b-health-ru')!;
+    const resultEl = document.getElementById('b-result-ru')!;
+
+    fetch(`${apiBase}/api/health`)
+      .then((r) => r.json())
+      .then((d) => {
+        const gpu = d.runpod_trellis_configured ? 'RunPod АКТИВЕН' : 'RunPod ждёт ключей';
+        const r2 = d.r2_configured ? 'R2 АКТИВЕН' : 'R2 не включён';
+        healthEl.textContent = `Воркер ОК · ${gpu} · ${r2}`;
+      })
+      .catch(() => {
+        healthEl.textContent = 'Не удалось связаться с bot-worker.';
+      });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const tgInit = (window as unknown as { Telegram?: { WebApp?: { initData?: string } } }).Telegram?.WebApp?.initData || '';
+      resultEl.textContent = 'Отправляем запрос…';
+      try {
+        const res = await fetch(`${apiBase}/api/gen/photo-to-glb`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            initData: tgInit,
+            inputUrl: String(fd.get('inputUrl') || ''),
+            title: String(fd.get('title') || ''),
+            seed: Number(fd.get('seed') || 42),
+          }),
+        });
+        const data = await res.json();
+        if (res.status === 503 && data.error === 'gpu_backend_not_configured') {
+          resultEl.textContent = `Бэкенд готов — ожидает секреты: ${(data.needs || []).join(', ')}.`;
+        } else if (res.status === 401) {
+          resultEl.textContent = 'Откройте запуск из Telegram Mini App (/tma/) для подписи initData.';
+        } else if (res.ok && data.jobId) {
+          resultEl.textContent = `Задача в очереди: ${data.jobId}. Статус: ${apiBase}/api/gen/status?jobId=${data.jobId}`;
+        } else {
+          resultEl.textContent = `HTTP ${res.status}: ${data.error || 'request_failed'}`;
+        }
+      } catch {
+        resultEl.textContent = 'Сетевая ошибка при обращении к realphone-bot.';
+      }
+    });
+  </script>
+</BaseLayout>

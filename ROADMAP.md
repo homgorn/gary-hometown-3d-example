@@ -18,15 +18,19 @@
 - [ ] Verify `realphone.r00m.ru` in Google Search Console & Yandex.Webmaster; enable IndexNow + Cloudflare Web Analytics
 - [ ] Optionally deploy `Dockerfile` (`api/server.py`) to VPS (\$3–\$5/mo) or Cloudflare Containers for paid HD video (`≤15s`)
 
-### Phase 3 — Photo → 3D Object MVP (Option Б)
-- [ ] Wrap **Microsoft TRELLIS / TRELLIS.2** (MIT License) on RunPod / Modal serverless GPU (`~$0.05–$0.20/asset`)
-- [ ] Expose `/v1/img2glb` → store `.glb` in **Cloudflare R2** (bypasses 25 MiB Static Assets cap)
-- [ ] Open generated `.glb` directly inside `realphone.r00m.ru` Walkable 3D Viewer & charge **$1–$5/SKU** (Telegram Stars / Stripe)
+### Phase 3 — Photo → 3D Object MVP (Option Б) — *In Progress (Control Plane Shipped)*
+- [x] Spec Kit SDD (`specs/005-photo-to-glb-trellis/spec.md`) + D1 migration `0003_gen3d_jobs.sql` (`gen_jobs`, `published_assets`)
+- [x] Worker endpoints (`POST /api/gen/photo-to-glb`, `GET /api/gen/status`, `POST /webhooks/runpod` constant-time auth + auto-refund, `GET /api/assets/:slug`) & Stars pack `img2glb_1` (25 cr / 75 ⭐)
+- [x] RunPod Serverless worker Dockerfile (`gpu-workers/trellis2/`, Microsoft TRELLIS.2-4B MIT) + offline pytest
+- [x] Bilingual pages (`/en/tools/photo-to-3d/`, `/ru/tools/foto-v-3d/`) + TMA pack buttons
+- [ ] Enable Cloudflare R2 (`realphone-3d-assets`) + deploy RunPod endpoint + set `RUNPOD_*` secrets for live GPU billing
 
-### Phase 4 — Video → Walkable 3DGS Room Tour (Option В)
-- [ ] Cloud GPU pipeline: **VGGT / Depth Anything 3** (pose + depth) → **`gsplat`** (3DGS) → auto-simplified collision proxy mesh → `.spz`/`.sog`
-- [ ] Hosted shareable tour URLs (`*.r00m.ru/tour/<id>/`) backed by R2 + **Three.js + Spark 2.0** or **PlayCanvas**
-- [ ] Target vertical: real estate / rentals / interiors (**$19–$79 per listing**)
+### Phase 4 — Video → Walkable 3DGS Room Tour (Option В) — *In Progress (Control Plane & Viewer Shipped)*
+- [x] Spec Kit SDD (`specs/006-video-to-3dgs-tour/spec.md`) + shareable `/tour/?id=<slug>` & `/tour/?demo=cafe` viewer (Three.js + Spark 2.0 + Copy Link)
+- [x] Worker endpoint (`POST /api/gen/video-to-tour`) & Stars pack `vid2tour_1` (300 cr / 900 ⭐)
+- [x] RunPod Serverless worker Dockerfile (`gpu-workers/video-3dgs/`, ByteDance Depth Anything 3 `infer_gs=True`) + offline pytest
+- [x] Bilingual pages (`/en/tools/video-to-3d-tour/`, `/ru/tools/video-v-3d-tur/`)
+- [ ] Enable Cloudflare R2 + deploy RunPod DA3 endpoint + set `RUNPOD_*` secrets; add collision proxy auto-extraction + `gsplat` refinement pass
 
 ### Phase 5 — Ecosystem & Growth
 - [ ] Single-file HTML Point-Picker for `video-to-scene/tools/match_camera.py`

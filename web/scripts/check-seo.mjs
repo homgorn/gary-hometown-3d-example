@@ -36,7 +36,8 @@ for (const file of htmlFiles) {
   const h1Count = (html.match(/<h1[\s>]/gi) || []).length;
   if (h1Count !== 1) errors.push(`${rel}: expected 1 <h1>, found ${h1Count}`);
 
-  if (rel !== '404.html' && rel !== 'tma/index.html') {
+  const isAppRoute = rel === 'tma/index.html' || rel === 'tour/index.html';
+  if (rel !== '404.html' && !isAppRoute) {
     if (!/<link[^>]+rel="canonical"[^>]+href="https?:\/\/[^"]+"/i.test(html)) errors.push(`${rel}: missing canonical`);
     for (const lang of ['en', 'ru', 'x-default']) {
       if (!new RegExp(`hreflang="${lang}"`, 'i').test(html)) {
@@ -57,7 +58,7 @@ for (const file of htmlFiles) {
       errors.push(`${rel}: invalid JSON-LD block #${ldCount}: ${err.message}`);
     }
   }
-  if (ldCount === 0 && rel !== 'tma/index.html') errors.push(`${rel}: missing JSON-LD structured data`);
+  if (ldCount === 0 && !isAppRoute) errors.push(`${rel}: missing JSON-LD structured data`);
 
   // Verify internal href/src targets exist in dist/
   const refRegex = /(?:href|src)="(\/[^"#?]*)"/gi;

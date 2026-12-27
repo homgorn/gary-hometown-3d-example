@@ -74,10 +74,17 @@ const BOT_API_BASE = (import.meta.env.PUBLIC_BOT_API_URL || 'https://realphone-b
           Optional one-time packs (no subscription). Browser previews stay free forever.
         </p>
         <div class="tma-packs">
-          <button type="button" class="btn" data-pack="starter_25">Starter · 25 HD · 150 ⭐</button>
-          <button type="button" class="btn btn-primary" data-pack="creator_100">Creator · 100 HD · 490 ⭐</button>
-          <button type="button" class="btn" data-pack="studio_300">Studio · 300 HD · 1290 ⭐</button>
+          <button type="button" class="btn" data-pack="starter_25" id="pack-starter">Starter · 25 HD · 150 ⭐</button>
+          <button type="button" class="btn btn-primary" data-pack="creator_100" id="pack-creator">Creator · 100 HD · 490 ⭐</button>
+          <button type="button" class="btn" data-pack="studio_300" id="pack-studio">Studio · 300 cr · 1290 ⭐</button>
+          <button type="button" class="btn" data-pack="img2glb_1" id="pack-img2glb">Photo → .GLB · 75 ⭐</button>
+          <button type="button" class="btn" data-pack="vid2tour_1" id="pack-vid2tour">Video → 3DGS Tour · 900 ⭐</button>
+          <a class="btn" href="/tour/?demo=cafe" id="pack-demo-tour">Demo 3D Tour →</a>
         </div>
+        <p class="meta-line" id="tma-3d-links" style="margin:10px 0 0;">
+          <a href="/en/tools/photo-to-3d/" id="tma-link-b">Photo → .GLB (TRELLIS.2 MIT)</a> ·
+          <a href="/en/tools/video-to-3d-tour/" id="tma-link-v">Video → 3DGS Tour (DA3 + Spark)</a>
+        </p>
         <p class="meta-line" id="tma-status" style="margin:10px 0 0;"></p>
       </section>
     </main>
@@ -129,11 +136,36 @@ const BOT_API_BASE = (import.meta.env.PUBLIC_BOT_API_URL || 'https://realphone-b
           next === 'ru'
             ? 'Аудит реализма по 52 фото и 6 пресетов смартфона прямо внутри Telegram без загрузки на сервер.'
             : 'Zero-upload 52-photo realism audit & 6 smartphone presets right inside Telegram.';
-        packsTitle.textContent = next === 'ru' ? 'Пакеты Telegram Stars (HD и видео)' : 'Telegram Stars Packs (HD & Video)';
+        packsTitle.textContent = next === 'ru' ? 'Пакеты Telegram Stars (HD, 3D и туры)' : 'Telegram Stars Packs (HD, 3D & Tours)';
         packsSub.textContent =
           next === 'ru'
             ? 'Разовые пакеты без подписки. Превью в студии всегда бесплатно.'
             : 'Optional one-time packs (no subscription). Studio previews stay free forever.';
+        const pStarter = document.getElementById('pack-starter');
+        const pCreator = document.getElementById('pack-creator');
+        const pStudio = document.getElementById('pack-studio');
+        const pGlb = document.getElementById('pack-img2glb');
+        const pTour = document.getElementById('pack-vid2tour');
+        const pDemo = document.getElementById('pack-demo-tour') as HTMLAnchorElement | null;
+        const lB = document.getElementById('tma-link-b') as HTMLAnchorElement | null;
+        const lV = document.getElementById('tma-link-v') as HTMLAnchorElement | null;
+        if (pStarter) pStarter.textContent = next === 'ru' ? 'Старт · 25 HD · 150 ⭐' : 'Starter · 25 HD · 150 ⭐';
+        if (pCreator) pCreator.textContent = next === 'ru' ? 'Креатор · 100 HD · 490 ⭐' : 'Creator · 100 HD · 490 ⭐';
+        if (pStudio) pStudio.textContent = next === 'ru' ? 'Студия · 300 кр. · 1290 ⭐' : 'Studio · 300 cr · 1290 ⭐';
+        if (pGlb) pGlb.textContent = next === 'ru' ? 'Фото → .GLB · 75 ⭐' : 'Photo → .GLB · 75 ⭐';
+        if (pTour) pTour.textContent = next === 'ru' ? 'Видео → 3DGS-тур · 900 ⭐' : 'Video → 3DGS Tour · 900 ⭐';
+        if (pDemo) {
+          pDemo.textContent = next === 'ru' ? 'Демо 3D-тур →' : 'Demo 3D Tour →';
+          pDemo.href = next === 'ru' ? '/tour/?demo=cafe&lang=ru' : '/tour/?demo=cafe';
+        }
+        if (lB) {
+          lB.textContent = next === 'ru' ? 'Фото → .GLB (TRELLIS.2 MIT)' : 'Photo → .GLB (TRELLIS.2 MIT)';
+          lB.href = next === 'ru' ? '/ru/tools/foto-v-3d/' : '/en/tools/photo-to-3d/';
+        }
+        if (lV) {
+          lV.textContent = next === 'ru' ? 'Видео → 3DGS-тур (DA3 + Spark)' : 'Video → 3DGS Tour (DA3 + Spark)';
+          lV.href = next === 'ru' ? '/ru/tools/video-v-3d-tur/' : '/en/tools/video-to-3d-tour/';
+        }
       }
 
       btnEn.addEventListener('click', () => applyLang('en'));

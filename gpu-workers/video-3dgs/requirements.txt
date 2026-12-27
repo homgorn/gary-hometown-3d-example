@@ -1,0 +1,8 @@
+runpod>=1.7
+boto3>=1.35
+requests>=2.32
+opencv-python-headless>=4.8
+numpy>=1.24
+Pillow>=10
+torch>=2.4
+# Installed in Dockerfile: Depth Anything 3 (direct DA3NESTED-GIANT-LARGE infer_gs=True) + optional gsplat
